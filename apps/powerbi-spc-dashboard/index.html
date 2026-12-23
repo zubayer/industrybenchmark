@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<!--
+  AFTER THE POWER BI REPORT IS BUILT, change these and nothing else:
+  1. Delete the <p class="status"> block.
+  2. In each <figure>, point src at images/page1.png, page2.png or page3.png and
+     describe the screenshot in alt. Delete the <figcaption>.
+  3. Check that every number in the text matches the screenshots.
+  4. Under "Files", add: <li><a href="exports/dashboard.pdf">The report as a PDF</a></li>
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Control charts for defects and shaft diameter, and a downtime Pareto, planned for Power BI on made-up manufacturing data.">
+<title>Power BI Control Chart Dashboard</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>Power BI Control Chart Dashboard</h1>
+  <p>A three-page quality report for two machining lines: defects, shaft diameter and downtime. All data is made up.</p>
+  <p class="status"><strong>In progress:</strong> the Power BI report is not built yet. The data, formulas and build guide are ready. The pictures below are previews drawn from the same data, not Power BI screenshots.</p>
+</header>
+<main>
+  <section>
+    <h2>Page 1: is the defect rate changing?</h2>
+    <figure>
+      <img src="images/preview_defects.svg" width="720" height="534" alt="Preview p chart of line B's daily defect rate. It stays near 2.7% until late September, then 16 days go above the upper limit.">
+      <figcaption>Placeholder for the Power BI screenshot</figcaption>
+    </figure>
+    <p>Line B ran at 2.7% defective. From September 29 the rate keeps breaking the upper limit, so something changed. Line A has one lone point just over its limit and no run, which can happen by chance.</p>
+    <p class="note">A p chart plots the share of defective units per day. Its limits widen on days with fewer units checked.</p>
+  </section>
+  <section>
+    <h2>Page 2: is the shaft diameter drifting?</h2>
+    <figure>
+      <img src="images/preview_diameter.svg" width="720" height="534" alt="Preview xbar chart of line B's daily mean diameter. It holds at 25.000 mm, then climbs from early September to about 25.03 mm.">
+      <figcaption>Placeholder for the Power BI screenshot</figcaption>
+    </figure>
+    <p>Line B's mean diameter creeps up, the way it might with a wearing tool. Eight days in a row above the center line give the first warning on September 14. The first point beyond the limits comes two weeks later, on September 28.</p>
+    <p class="note">An xbar chart plots the mean of a small sample, here 5 shafts a day.</p>
+  </section>
+  <section>
+    <h2>Page 3: where do the lost minutes go?</h2>
+    <figure>
+      <img src="images/preview_downtime.svg" width="720" height="614" alt="Preview Pareto of downtime. Changeover leads with 11,083 minutes, then breakdown, jam, material wait and quality hold. Daily totals are below it.">
+      <figcaption>Placeholder for the Power BI screenshot</figcaption>
+    </figure>
+    <p>Changeovers take half of the 21,959 minutes lost. With breakdowns they make up 68%, so those two come first.</p>
+    <p class="note">A Pareto chart ranks causes from largest to smallest.</p>
+  </section>
+  <section>
+    <h2>What the signals mean</h2>
+    <dl>
+      <dt>Beyond the limits</dt>
+      <dd>One point outside 3 standard errors from the center line. A stable process rarely does this, so look for a special cause that day.</dd>
+      <dt>Run on one side</dt>
+      <dd>Eight or more points in a row above, or below, the center line. The process has likely moved, even if no single point looks alarming.</dd>
+    </dl>
+    <p>The limits come from the first 60 days and then stay fixed, so a later problem cannot hide by widening them. They describe what the process does, not what the customer allows.</p>
+  </section>
+  <section>
+    <h2>Files</h2>
+    <ul>
+      <li><a href="data/inspections.csv">Inspections</a>, <a href="data/measurements.csv">measurements</a>, <a href="data/downtime.csv">downtime</a> and <a href="data/calendar.csv">calendar</a> data (CSV)</li>
+      <li><a href="docs/DATA.md">Data dictionary</a>: every column and what was planted in the data</li>
+      <li><a href="powerbi/measures.dax.md">Measures</a>: every formula in plain words</li>
+      <li><a href="docs/BUILD_ON_PC.md">Build guide</a>: how the report goes together in Power BI Desktop</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>By Zubayer. The control charts will use the free <a href="https://github.com/AUS-DOH-Safety-and-Quality/PowerBI-SPC">PowerBI-SPC</a> visual by the Western Australia Department of Health (GPL-3.0), which is not included here.</p>
+</footer>
+</body>
+</html>

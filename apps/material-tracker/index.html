@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Track purchase orders and deliveries: what is late, what is due in the next 7 days, on-time delivery by supplier, and a list of what to ask each supplier.">
+<title>Delivery and Material Tracker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Delivery and Material Tracker</h1>
+  <p>See what is late, what is due next, and which suppliers keep their promises.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div class="notice" id="example-note" hidden>
+    <p><strong>This is a made-up example.</strong> Try anything. Changes here aren’t kept.</p>
+    <button type="button" id="leave-example" class="solid">Start my own</button>
+  </div>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" id="tab-lines" aria-controls="panel-lines" aria-selected="false" tabindex="-1">Lines</button>
+    <button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="false" tabindex="-1">Ask suppliers</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <form id="form" class="card form" novalidate hidden>
+    <h2 id="form-heading" tabindex="-1"></h2>
+    <p class="error" id="form-full-error" role="alert" hidden></p>
+    <div id="form-fields" class="fields"></div>
+    <div class="actions">
+      <button type="submit" class="big primary">Save</button>
+      <button type="button" id="form-cancel">Cancel</button>
+      <button type="button" id="form-delete">Delete</button>
+    </div>
+    <datalist id="suppliers"></datalist>
+  </form>
+
+  <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <p class="kicker" id="overview-name"></p>
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+    <dl class="tiles" id="tiles"></dl>
+    <div class="columns" id="lists">
+      <section class="card" aria-labelledby="late-title">
+        <h2 id="late-title">Overdue</h2>
+        <p class="hint" id="late-none" hidden>Nothing is overdue.</p>
+        <ul id="late" class="rows"></ul>
+        <p class="hint" id="late-more" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="soon-title">
+        <h2 id="soon-title">Due in the next 7 days</h2>
+        <p class="hint" id="soon-range"></p>
+        <ul id="soon" class="rows"></ul>
+        <p class="hint" id="soon-more" hidden></p>
+      </section>
+    </div>
+    <section class="card" id="by-supplier-card" aria-labelledby="by-supplier-title">
+      <h2 id="by-supplier-title">On time by supplier, lowest first</h2>
+      <p class="hint">The share of lines that arrived by the promised date. Overdue lines count as misses. A percentage from one or two lines says little.</p>
+      <table id="by-supplier" class="bars"></table>
+    </section>
+    <section class="card" id="by-status-card" aria-labelledby="by-status-title">
+      <h2 id="by-status-title">Lines by status</h2>
+      <p class="hint" id="owner-hint"></p>
+      <table id="by-status" class="bars"></table>
+    </section>
+    <details class="card">
+      <summary>How these numbers are worked out</summary>
+      <ul>
+        <li><strong>Days late</strong> = the day it arrived minus the promised day, in calendar days. For a line that isn’t here, today takes the place of the arrival. Early and on time are 0.</li>
+        <li><strong>Overdue</strong> starts the day after the promised day. Due today is not late yet.</li>
+        <li><strong>On time</strong> = lines that arrived by the promised day ÷ lines that arrived or are overdue. If overdue lines were left out, a supplier who never delivers would look perfect.</li>
+        <li><strong>Partial</strong> means some of it is here. The line stays open, and can become overdue, until the rest arrives.</li>
+        <li><strong>Average days late</strong> covers every line that counts, with 0 for the ones on time. The note under it gives the average of the late lines alone.</li>
+        <li><strong>Without a promised date</strong> a line can’t be late or on time, so it isn’t counted. Ask the supplier for a date.</li>
+      </ul>
+    </details>
+    <div class="actions" id="print-overview"><button type="button" class="print">Print this overview</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-lines" aria-labelledby="tab-lines" hidden>
+    <p class="answer" id="lines-answer"></p>
+    <p class="answer-note no-print">One line is one item on a purchase order (PO). 4501-2 is line 2 of PO 4501.</p>
+    <div class="bar">
+      <button type="button" id="add-line" class="big primary">Add a line</button>
+      <div class="field"><label for="find">Find</label><input id="find" type="search" autocomplete="off" placeholder="PO, item or supplier"></div>
+      <div class="field"><label for="show">Show</label><select id="show"></select></div>
+      <div class="field"><label for="order">Order</label><select id="order"></select></div>
+    </div>
+    <p class="hint" id="lines-empty" role="status"></p>
+    <ul id="lines" class="rows card"></ul>
+    <div id="lines-table" class="card scroll"><table></table></div>
+    <section class="card no-print" aria-labelledby="file-title">
+      <h2 id="file-title">The lines as a spreadsheet</h2>
+      <p class="hint">Save them as CSV, edit them in Excel or Google Sheets, and read the file back. A row with a PO and line that are already here replaces that line. A row without a line number becomes a new one. Dates like 3/4/2026 are read as March 4.</p>
+      <div class="actions">
+        <button type="button" id="save-csv">Save as CSV</button>
+        <label class="file-button">Read a CSV<input type="file" id="read-csv" accept=".csv,text/csv"></label>
+        <button type="button" class="print">Print the lines</button>
+      </div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden>
+    <p class="answer" id="ask-answer"></p>
+    <p class="answer-note" id="ask-note">Copy the text into an email. It lists what is overdue, due in the next 7 days, or has no promised date.</p>
+    <div class="card" id="ask-card">
+      <div class="field"><label for="ask-supplier">Supplier</label><select id="ask-supplier"></select></div>
+      <p class="hint" id="ask-hint"></p>
+      <label for="ask-text">Text</label>
+      <textarea id="ask-text" rows="16" readonly></textarea>
+      <div class="actions"><button type="button" id="ask-copy" class="primary">Copy the text</button></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+    <section class="card" aria-labelledby="name-title">
+      <h2 id="name-title">Job</h2>
+      <form id="name-form" novalidate>
+        <div class="field"><label for="name">Name of the job or project, shown on the overview</label><input id="name" type="text" autocomplete="off" maxlength="80" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <div class="actions"><button type="submit">Save the name</button></div>
+      </form>
+      <p class="hint">Then add lines under Lines, one by one or from a CSV file.</p>
+    </section>
+    <section class="card" aria-labelledby="where-title">
+      <h2 id="where-title">Your entries</h2>
+      <p id="where"></p>
+      <div class="actions"><button type="button" id="delete-all">Delete everything</button></div>
+    </section>
+    <button type="button" id="see-example" class="link">See the made-up example</button>
+  </section>
+</main>
+<footer>
+  <p>The example is made up. Days are calendar days, on this device’s own calendar.</p>
+</footer>
+</body>
+</html>

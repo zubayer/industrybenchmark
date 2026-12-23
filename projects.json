@@ -1,0 +1,256 @@
+[
+ {
+  "group": "People, lines and layout",
+  "projects": [
+   {
+    "id": "queue-staffing-lab",
+    "name": "Queue Staffing Lab",
+    "line": "How many people a counter, help desk or dock needs.",
+    "status": "tool",
+    "like": "A highway. Half full, it flows. Nearly full, one tap on the brakes jams it for ages. Servers need some free time for the same reason.",
+    "notes": [
+     "It opens with a made-up help desk you can change."
+    ],
+    "tests": "24 of 24",
+    "icon": "<path class=\"y\" d=\"M50 10h14v24H50z\"/><circle cx=\"10\" cy=\"22\" r=\"5\"/><circle cx=\"24\" cy=\"22\" r=\"5\"/><circle cx=\"38\" cy=\"22\" r=\"5\"/>"
+   },
+   {
+    "id": "line-balance-lab",
+    "name": "Line Balance Lab",
+    "line": "Shares assembly work so every station keeps up.",
+    "status": "tool",
+    "like": "Three friends packing lunches. The lunches come out only as fast as the friend with the most to do.",
+    "notes": [
+     "It opens with a made-up line you can change."
+    ],
+    "tests": "23 of 23",
+    "icon": "<path d=\"M8 20h10v18H8zM24 14h10v24H24z\"/><path class=\"y\" d=\"M40 10h10v28H40z\"/><path d=\"M56 24h10v14H56zM3 7h66\" />"
+   },
+   {
+    "id": "layout-flow-analyzer",
+    "name": "Layout Flow Analyzer",
+    "line": "How far material travels, and which departments to swap.",
+    "status": "tool",
+    "like": "Your kitchen. You go from the fridge to the sink all day, so they belong close together.",
+    "notes": [
+     "It opens with a made-up plant you can change."
+    ],
+    "tests": "21 of 21",
+    "icon": "<path d=\"M6 6h20v14H6zM46 6h20v14H46z\"/><path class=\"y\" d=\"M46 28h20v12H46z\"/><path d=\"M26 13h20M16 20v14h30M40 30l6 4-6 4\"/>"
+   },
+   {
+    "id": "capacity-loading-planner",
+    "name": "Capacity Loading Planner",
+    "line": "Whether a week of orders fits your people and machines.",
+    "status": "tool",
+    "like": "Packing a suitcase. Before you travel you check whether the clothes fit, and which pocket is already full.",
+    "notes": [
+     "It is the Capacity tab of Time Study Studio, so that tool is inside this box too."
+    ],
+    "tests": "15 of 15",
+    "icon": "<path d=\"M6 7h34v8H6zM6 30h26v8H6z\"/><path class=\"y\" d=\"M6 18h58v9H6z\"/><path d=\"M50 3v38\"/>",
+    "start": "#capacity"
+   },
+   {
+    "id": "shift-scheduler",
+    "name": "Shift Scheduler",
+    "line": "Who works when next week, with every shift covered.",
+    "status": "sample",
+    "like": "A chore chart in a shared apartment. Someone has to cook every evening, and nobody should always get the bad nights.",
+    "notes": [
+     "The full app is a Python program, and its code is in this project’s folder. This page shows saved results for eight made-up people, so other teams can’t be entered here."
+    ],
+    "tests": "98 of 98",
+    "icon": "<path d=\"M6 6h60v32H6zM6 17h60M6 27h60M21 6v32M36 6v32M51 6v32\"/><path class=\"y\" d=\"M21 6h15v11H21zM36 17h15v10H36zM6 27h15v11H6z\"/>"
+   }
+  ]
+ },
+ {
+  "group": "Quality and uptime",
+  "projects": [
+   {
+    "id": "capability-check",
+    "name": "Capability Check",
+    "line": "Whether a process is steady and stays inside its limits.",
+    "status": "tool",
+    "like": "Parking in a garage every evening. You ask whether you park the same way each time, and whether the car fits between the walls.",
+    "notes": [
+     "It is part of SPC Studio (Statistical Process Control), so the control charts are inside this box too."
+    ],
+    "tests": "23 of 23",
+    "icon": "<path class=\"y\" d=\"M12 37c14 0 14-29 24-29s10 29 24 29z\"/><path d=\"M14 4v36M58 4v36M4 37h64\"/>"
+   },
+   {
+    "id": "pfmea-8d-tracker",
+    "name": "PFMEA and 8D Tracker",
+    "line": "What could go wrong first, and how to fix what did.",
+    "status": "tool",
+    "like": "Making a home safe for a toddler. You go room by room and ask how bad, how often, and whether you would notice in time.",
+    "notes": [
+     "PFMEA is process failure mode and effects analysis. 8D is eight disciplines, a way to solve a problem step by step."
+    ],
+    "tests": "32 of 32",
+    "icon": "<path class=\"y\" d=\"M20 6l16 30H4z\"/><path class=\"k\" d=\"M20 17v9M20 30v1\"/><path d=\"M44 10h24M44 21h24M44 32h16\"/>"
+   },
+   {
+    "id": "downtime-log",
+    "name": "Downtime Log",
+    "line": "Log machine stops and see what costs the most time.",
+    "status": "tool",
+    "like": "A long drive. You ask how much of the time the wheels turned, how fast you went, and how many miles were in the right direction.",
+    "notes": [
+     "It works out OEE (Overall Equipment Effectiveness), the usual score for how well a machine is used."
+    ],
+    "tests": "24 of 24",
+    "icon": "<path d=\"M4 15h20v14H4zM36 15h32v14H36z\"/><path class=\"y\" d=\"M24 11h12v22H24z\"/><path d=\"M4 38h64\"/>"
+   },
+   {
+    "id": "green-belt-test-picker",
+    "name": "Green Belt Test Picker",
+    "line": "A quiz on picking the right Lean Six Sigma tool.",
+    "status": "tool",
+    "like": "A doctor choosing a test. The machine does the measuring, but someone has to know which test the symptoms call for.",
+    "notes": [
+     "All 50 situations are made up. The answers were checked with an AI assistant, not by a human expert."
+    ],
+    "tests": "26 of 26",
+    "icon": "<path d=\"M28 4h16v11H28zM36 15v7M14 29v-7h44v7M6 29h16v11H6z\"/><path class=\"y\" d=\"M50 29h16v11H50z\"/>"
+   },
+   {
+    "id": "powerbi-spc-dashboard",
+    "name": "Power BI Control Chart Dashboard",
+    "line": "Preview of a quality report, with the guide to build it.",
+    "status": "preview",
+    "like": "Your drive to work. A 34-minute day isn’t news. Eight slow days in a row mean that something changed.",
+    "notes": [
+     "The Power BI report itself is not built yet. The data, the formulas and the build guide are ready, and the pictures are previews drawn from the same data."
+    ],
+    "tests": "28 of 28",
+    "icon": "<path d=\"M4 8h64M4 36h64\"/><path d=\"M6 26l12-6 12 5 12-7 11-12 13 14\"/><circle class=\"y\" cx=\"53\" cy=\"6\" r=\"4.5\"/>"
+   }
+  ]
+ },
+ {
+  "group": "Projects and money",
+  "projects": [
+   {
+    "id": "critical-path-planner",
+    "name": "Critical Path Planner",
+    "line": "Which activities decide the finish date.",
+    "status": "tool",
+    "like": "Cooking a big dinner. Thaw, roast, rest, carve decides when everyone eats. A faster salad changes nothing.",
+    "notes": [
+     "It opens with a made-up project you can change."
+    ],
+    "tests": "29 of 29",
+    "icon": "<path d=\"M12 22L34 9l26 13M12 22l22 13 26-13\"/><circle class=\"y\" cx=\"11\" cy=\"22\" r=\"6\"/><circle class=\"y\" cx=\"34\" cy=\"9\" r=\"6\"/><circle cx=\"34\" cy=\"35\" r=\"6\" class=\"b\"/><circle class=\"y\" cx=\"61\" cy=\"22\" r=\"6\"/>"
+   },
+   {
+    "id": "project-controls-tracker",
+    "name": "Project Controls Tracker",
+    "line": "What is waiting, and whether cost and schedule hold.",
+    "status": "tool",
+    "like": "Paying a painter for ten rooms. The bank account can look fine while you are behind and each room costs more than agreed.",
+    "notes": [
+     "It keeps RFI (request for information), submittal and change order logs, a punch list and earned value."
+    ],
+    "tests": "31 of 31",
+    "icon": "<path d=\"M5 4v35h63\"/><path d=\"M6 37c22-2 24-26 60-28\"/><path stroke-dasharray=\"4 3\" d=\"M6 38c26-1 28-17 42-20\"/><circle class=\"y\" cx=\"49\" cy=\"18\" r=\"4.5\"/>"
+   },
+   {
+    "id": "capital-request-builder",
+    "name": "Capital Request Builder",
+    "line": "Whether a machine pays off, on one page for a manager.",
+    "status": "tool",
+    "like": "Buying a coffee machine to stop paying at the café. The question is how many cups it takes to earn its price back.",
+    "notes": [
+     "Taking training costs off in the first year is a tax assumption that nobody has checked. Ask someone in finance before using a result."
+    ],
+    "tests": "29 of 29",
+    "icon": "<path d=\"M4 25h64M8 25h9v15H8zM32 17h9v8h-9zM44 11h9v14h-9z\"/><path d=\"M20 21h9v4h-9z\"/><path class=\"y\" d=\"M56 5h9v20h-9z\"/>"
+   }
+  ]
+ },
+ {
+  "group": "Supply and delivery",
+  "projects": [
+   {
+    "id": "inventory-policy-lab",
+    "name": "Inventory Policy Lab",
+    "line": "How much to order, when, and how much spare to keep.",
+    "status": "tool",
+    "like": "Milk at home. You don’t buy one glass at a time or forty cartons, and you keep a spare in case guests come.",
+    "notes": [
+     "It opens with a made-up item you can change."
+    ],
+    "tests": "36 of 36",
+    "icon": "<path d=\"M5 8l18 26V8l18 26V8l18 26V8\"/><path stroke-dasharray=\"4 3\" d=\"M3 26h66\"/><circle class=\"y\" cx=\"17.5\" cy=\"26\" r=\"4.5\"/>"
+   },
+   {
+    "id": "material-tracker",
+    "name": "Delivery and Material Tracker",
+    "line": "Which ordered items are late, and who keeps promises.",
+    "status": "tool",
+    "like": "A potluck dinner. Each guest promises a dish by 6 PM, and you keep the list on the fridge and call the late ones.",
+    "notes": [
+     "The on-time share counts an overdue item as a miss."
+    ],
+    "tests": "21 of 21",
+    "icon": "<path d=\"M4 9h38v23H4z\"/><path class=\"y\" d=\"M42 16h14l10 9v7H42z\"/><circle class=\"b\" cx=\"16\" cy=\"34\" r=\"5\"/><circle class=\"b\" cx=\"54\" cy=\"34\" r=\"5\"/>"
+   },
+   {
+    "id": "supplier-scorecard",
+    "name": "Supplier Scorecard",
+    "line": "Scores suppliers your way, and finds the lowest total cost.",
+    "status": "tool",
+    "like": "Choosing a restaurant for a group. Price, distance and food all count, but not equally, and you decide how much.",
+    "notes": [
+     "It can read the file that the Delivery and Material Tracker saves."
+    ],
+    "tests": "26 of 26",
+    "icon": "<path class=\"y\" d=\"M16 6h50v8H16z\"/><path d=\"M16 19h36v8H16zM16 32h26v8H16zM6 10h2M6 23h2M6 36h2\"/>"
+   },
+   {
+    "id": "delivery-route-planner",
+    "name": "Delivery Route Planner",
+    "line": "Which van goes where, in what order, and when.",
+    "status": "sample",
+    "like": "Saturday errands. The post office closes at noon and the trunk is small, so you shuffle the list until the trip is short.",
+    "notes": [
+     "The full app is a Python program, and its code is in this project’s folder. This page shows saved results for 25 made-up stops, so new routes can’t be planned here."
+    ],
+    "tests": "123 of 123",
+    "icon": "<path d=\"M36 23L12 9 8 32l28-9 25-14 5 24z\"/><circle class=\"b\" cx=\"12\" cy=\"9\" r=\"4\"/><circle class=\"b\" cx=\"8\" cy=\"32\" r=\"4\"/><circle class=\"b\" cx=\"61\" cy=\"9\" r=\"4\"/><circle class=\"b\" cx=\"65\" cy=\"33\" r=\"4\"/><path class=\"y\" d=\"M29 16h14v14H29z\"/>"
+   }
+  ]
+ },
+ {
+  "group": "Behind the scenes",
+  "projects": [
+   {
+    "id": "rendercv-resumes",
+    "name": "RenderCV Resumes",
+    "line": "One master resume that builds a clean PDF per job type.",
+    "status": "private",
+    "like": "A family recipe with sticky notes. The recipe stays the same, and a note says what changes for each guest.",
+    "notes": [
+     "It holds a real work history, so its files are private and only this description is shown."
+    ],
+    "tests": "87 of 87",
+    "icon": "<path d=\"M20 3h24l8 8v30H20z\"/><path d=\"M26 14h14M26 21h20\"/><path class=\"y\" d=\"M30 29h14v11H30z\"/><path d=\"M33 29v-3a4 4 0 018 0v3\"/>"
+   },
+   {
+    "id": "repo-maintenance",
+    "name": "Repo Maintenance",
+    "line": "Upkeep for two earlier apps, Markdown Lab and EcoCalc.",
+    "status": "progress",
+    "like": "A car service. Nothing new gets built, but worn parts are replaced before they fail.",
+    "notes": [
+     "This is upkeep and not a tool, so there is nothing to open."
+    ],
+    "tests": "",
+    "icon": "<path d=\"M8 5h22v34H8zM42 5h22v34H42z\"/><path d=\"M14 13h10M14 20h10M48 13h10M48 20h10\"/><path class=\"y\" d=\"M29 26h14v8H29z\"/>"
+   }
+  ]
+ }
+]

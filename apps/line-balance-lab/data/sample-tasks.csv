@@ -1,0 +1,13 @@
+id,description,time,predecessors
+A,Fit weight in base,10,
+B,Fit rubber feet,12,A
+C,Fit switch in base,23,A
+D,Feed cord through base,16,A
+E,Wire the switch,34,C;D
+F,Assemble arm joints,28,
+G,Thread cord through arm,21,E;F
+H,Bolt arm to base,17,G
+I,Wire lamp socket,28,G
+J,Fit shade,10,I
+K,Test lamp,15,H;J
+L,Clean and pack,22,B;K

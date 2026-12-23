@@ -1,0 +1,202 @@
+:root {
+  color-scheme: light dark;
+  --page: #f5f6f8;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #5c5c5c;
+  --line: #dcdfe4;
+  --field-line: #85898f;
+  --accent: #1b64be;
+  --on-accent: #ffffff;
+  --picked: #e4effc;
+  --notice: #fff4d6;
+  --notice-text: #4a3500;
+  --error: #b3261e;
+  --bar: #257de0;
+}
+:root.paper { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.paper) {
+    --page: #101113;
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #ababab;
+    --line: #35383d;
+    --field-line: #7b8087;
+    --accent: #84b9f3;
+    --on-accent: #101113;
+    --picked: #1d3048;
+    --notice: #3a2e10;
+    --notice-text: #ffe3a1;
+    --error: #ff9d94;
+    --bar: #338ced;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.page-head, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.page-head { padding-top: 1.5rem; }
+h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.page-head p { margin: .35rem 0 0; color: var(--muted); }
+h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+footer { padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: .875rem; }
+
+a { color: var(--accent); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 1.25rem 0 1rem; border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--text); font-weight: 600; }
+
+.card { min-width: 0; margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.hint { max-width: 46rem; margin: .25rem 0 .5rem; color: var(--muted); font-size: .9rem; }
+.answer { margin: 1.25rem 0 .25rem; font-size: 1.3rem; line-height: 1.35; font-weight: 600; }
+.answer-note { max-width: 46rem; margin: 0 0 1rem; }
+.notice { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: 8px; background: var(--notice); color: var(--notice-text); }
+
+input, select, textarea, button { font: inherit; color: inherit; }
+input:not([type="file"]), select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem .6rem;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+[aria-invalid="true"] { border-color: var(--error) !important; }
+.error { margin: .2rem 0 0; color: var(--error); font-size: .875rem; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .9rem; }
+.actions button, .big, .solid { min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--field-line); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.actions button:hover, .big:hover, .solid:hover { border-color: var(--accent); color: var(--accent); }
+.tabs button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; vertical-align: bottom; }
+th:first-child, td:first-child { padding-left: 0; text-align: left; }
+td { white-space: nowrap; }
+tbody th { font-weight: 400; vertical-align: baseline; }
+details summary { min-height: 32px; cursor: pointer; }
+details ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+
+button.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.actions button.primary:hover, .big.primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+.file-button { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--field-line); border-radius: 6px; cursor: pointer; }
+.file-button:hover { border-color: var(--accent); color: var(--accent); }
+.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-button:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.status { margin: .75rem 0 .5rem; }
+.link { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1rem; }
+.columns > * { min-width: 0; }
+@media (min-width: 56rem) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.field { min-width: 0; margin: 0 0 .75rem; }
+.field label { display: block; margin-bottom: .2rem; font-size: .9rem; }
+input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; }
+
+
+.big { min-height: 52px; padding: .5rem 1.25rem; font-size: 1.05rem; font-weight: 600; }
+.notice p { margin: 0 0 .5rem; }
+.notice .solid { background: transparent; border-color: currentColor; }
+.kicker { margin: 1.25rem 0 0; color: var(--muted); }
+.kicker + .answer { margin-top: .1rem; }
+
+/* one list or one form at a time, so a phone shows either in full */
+.bar { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem 1rem; margin: 0 0 1rem; }
+.bar .big { flex: 1 1 14rem; max-width: 24rem; }
+.bar .field { flex: 1 1 10rem; max-width: 20rem; margin: 0; }
+.form { max-width: 46rem; }
+.form h2 { outline-offset: 4px; scroll-margin-top: 1rem; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 .75rem; }
+@media (min-width: 40rem) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fields .wide { grid-column: span 2; } }
+.field .hint { margin: .2rem 0 0; }
+.check { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.check input { flex: none; width: 22px; min-height: 22px; height: 22px; accent-color: var(--accent); }
+
+.rows { margin: 0 0 1rem; padding: 0; list-style: none; }
+.rows.card { padding: 0 1rem; }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+.rows li:first-child { border-top: 0; }
+.rows .what { flex: 1 1 18rem; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.rows small { display: block; margin-top: .2rem; color: var(--muted); font-size: .875rem; }
+.rows .notes { white-space: pre-line; }
+.row-actions { margin-left: auto; white-space: nowrap; }
+.chip { display: inline-block; padding: 0 .5rem; border: 1px solid var(--line); border-radius: 999px; }
+.chip.open { border-color: var(--accent); color: var(--accent); }
+.late { color: var(--error); font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+@media (min-width: 48rem) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; } }
+.tiles div { min-width: 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.tiles dt { color: var(--muted); font-size: .875rem; }
+.tiles dd { margin: 0; font-size: 1.4rem; font-weight: 600; }
+.tiles .note { color: var(--muted); font-size: .8125rem; font-weight: 400; line-height: 1.3; }
+
+.flag { display: inline-block; padding: 0 .5rem; border-radius: 999px; background: var(--notice); color: var(--notice-text); font-weight: 600; white-space: nowrap; }
+.score { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* A phone gets the list. A wide screen and paper get the whole PFMEA form. */
+#lines-table { display: none; }
+#lines-table table { font-size: .875rem; }
+#lines-table th, #lines-table td { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: break-word; }
+#lines-table .n { text-align: right; }
+#lines-table .link { min-height: 32px; padding: 0; white-space: nowrap; }
+@media (min-width: 64rem) { #lines-table { display: block; } #lines { display: none; } }
+
+#ranking td { white-space: normal; }
+#ranking td:nth-child(2) { width: 45%; }
+#ranking small { display: block; color: var(--muted); font-size: .8125rem; }
+.bar-fill { height: 1.1rem; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bar); }
+
+@media (min-width: 40rem) { .fields h3 { grid-column: span 2; } .words { display: none; } }
+.fields h3 { margin: .5rem 0 .25rem; font-size: 1rem; }
+.live { margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 6px; background: var(--picked); font-weight: 600; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-size: .9rem; }
+.guide ol { margin: .25rem 0 1rem; padding: 0; list-style: none; }
+.guide li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: .25rem 0; border-top: 1px solid var(--line); }
+.guide { margin-top: 1rem; }
+.guide h3 { margin: 1rem 0 0; font-size: 1rem; }
+
+progress { width: 100%; height: .75rem; accent-color: var(--accent); }
+.steps h3 { margin: 0; font-size: 1rem; }
+.steps p { margin: .25rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.steps .waiting h3 { color: var(--muted); font-weight: 400; }
+
+@media (max-width: 30rem) {
+  .card { padding: .85rem .75rem; }
+  .rows.card { padding: 0 .75rem; }
+  .tiles dd { font-size: 1.25rem; }
+  table { font-size: .875rem; }
+  th, td { padding: .45rem .35rem; }
+}
+/* The class paper keeps print light, also when the screen is dark. */
+@media print {
+  @page { margin: 1.2cm; }
+  @page form { size: landscape; }
+  html { font-size: 11px; }
+  body { background: #fff; font-size: 1rem; }
+  .page-head, .tabs, .actions, .bar, .status, .row-actions, .big, .solid, footer, details, #ranking-card .field, .no-print { display: none !important; }
+  .card { margin-bottom: .5rem; padding: .5rem .75rem; break-inside: avoid; }
+  main:has(> #panel-pfmea:not([hidden])) { page: form; }
+  #lines-table { display: block; border: 0; padding: 0; break-inside: auto; }
+  #lines { display: none; }
+  tr, .rows li { break-inside: avoid; }
+  .steps.card { break-inside: auto; }
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rows li { padding: .2rem 0; }
+  .link { color: inherit; text-decoration: none; }
+  .bar-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  th, td { padding: .2rem .35rem; }
+}

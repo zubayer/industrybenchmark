@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Enter departments, the trips between them and where each one stands. Compare two layouts by flow times distance and see which swaps cut travel.">
+<title>Layout Flow Analyzer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4h8v8' fill='none' stroke='%23f47230' stroke-width='2'/%3E%3Cpath d='M1 1h6v6H1zM9 9h6v6H9z' fill='%231b64be'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Layout Flow Analyzer</h1>
+  <p>See how far material travels in a facility layout, and which departments to swap to cut it.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div role="status">
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+  </div>
+  <p class="notice" id="problem" hidden></p>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link">Undo</button></div>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="true">Compare</button>
+    <button type="button" role="tab" id="tab-A" aria-controls="panel-A" aria-selected="false" tabindex="-1">Layout A</button>
+    <button type="button" role="tab" id="tab-B" aria-controls="panel-B" aria-selected="false" tabindex="-1">Layout B</button>
+    <button type="button" role="tab" id="tab-trips" aria-controls="panel-trips" aria-selected="false" tabindex="-1">Trips</button>
+  </div>
+
+  <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare">
+    <div id="results">
+      <div class="pair">
+        <section class="card" aria-labelledby="compare-A"><h2 id="compare-A">Layout A</h2><div class="drawing" id="small-A"></div></section>
+        <section class="card" aria-labelledby="compare-B"><h2 id="compare-B">Layout B</h2><div class="drawing" id="small-B"></div></section>
+      </div>
+      <p class="hint" id="drawing-hint"></p>
+
+      <section class="card" aria-labelledby="scores-title">
+        <h2 id="scores-title">Scores</h2>
+        <div class="scroll"><table id="scores" class="numbers"></table></div>
+      </section>
+
+      <section class="card" aria-labelledby="swaps-title">
+        <h2 id="swaps-title">Swaps that cut travel</h2>
+        <div class="field start-field">
+          <label for="swap-start">Start from</label>
+          <select id="swap-start"><option value="A">Layout A</option><option value="B">Layout B</option></select>
+        </div>
+        <p id="swap-summary"></p>
+        <div class="scroll"><table id="swaps" class="numbers"></table></div>
+        <p class="notice quiet" id="swap-limit"></p>
+        <div class="actions" id="swap-actions">
+          <button type="button" id="apply-all" class="primary">Put these swaps in Layout B</button>
+          <button type="button" id="apply-first">Only the first swap</button>
+          <button type="button" id="apply-best">Put the best one in Layout B</button>
+        </div>
+        <p class="hint after">A swap exchanges two center points. It treats every department as the same size and free to move, so check floor space, docks and utilities before using one.</p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="settings-title">
+      <h2 id="settings-title">Measuring</h2>
+      <div class="settings">
+        <div class="field">
+          <label for="metric">Distance</label>
+          <select id="metric"><option value="rectilinear">Rectilinear</option><option value="straight">Straight line</option></select>
+        </div>
+        <div class="field">
+          <label for="unit">Positions are in</label>
+          <select id="unit"><option value="ft">Feet</option><option value="m">Meters</option></select>
+        </div>
+        <div class="field">
+          <label for="cost" id="cost-label"></label>
+          <input id="cost" type="text" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="Optional" aria-describedby="cost-error">
+          <p class="error" id="cost-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="days">Working days a year</label>
+          <input id="days" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="days-error">
+          <p class="error" id="days-error" hidden></p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-A" aria-labelledby="tab-A" hidden></section>
+  <section role="tabpanel" id="panel-B" aria-labelledby="tab-B" hidden></section>
+
+  <section role="tabpanel" id="panel-trips" aria-labelledby="tab-trips" hidden>
+    <div class="card">
+      <h2>From-to chart</h2>
+      <p class="hint" id="blank-note"></p>
+      <p class="error" id="trips-error" hidden></p>
+      <div class="scroll" id="chart-scroll" tabindex="0" role="region" aria-label="From-to chart"><table id="chart" class="chart"></table></div>
+      <div class="actions">
+        <button type="button" id="add-trips" class="primary">Add department</button>
+        <button type="button" id="load-shop">Load metal shop example</button>
+        <button type="button" id="load-small">Load 3-department example</button>
+        <button type="button" id="clear-all">Clear all</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bring in or save a table</h2>
+      <p class="hint">Paste cells from a spreadsheet, or open a CSV file. A from-to chart has the department names across the top and down the side. A positions table has the columns Department, A x, A y, B x, B y.</p>
+      <label class="paste" for="paste">Paste here</label>
+      <textarea id="paste" rows="4" autocomplete="off" spellcheck="false" placeholder=",Stores,Cutting,Packing&#10;Stores,,40,10&#10;Cutting,,,25&#10;Packing,5,,"></textarea>
+      <div class="actions">
+        <button type="button" id="use-paste">Use pasted table</button>
+        <label class="file-button">Open a CSV file<input type="file" id="import-file" accept=".csv,.tsv,.txt,text/csv"></label>
+        <button type="button" id="export-trips">Download from-to chart (CSV)</button>
+        <button type="button" id="export-positions">Download positions (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <template id="layout-panel">
+    <div class="layout-results">
+      <section class="card"><h2 class="layout-title"></h2><div class="drawing large"></div><p class="hint names-hint">The numbers match the list below.</p></section>
+      <section class="card">
+        <h2>Pairs with the most travel</h2>
+        <div class="scroll"><table class="numbers heaviest-pairs"></table></div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Departments</h2>
+      <p class="hint positions-hint"></p>
+      <ol class="departments"></ol>
+      <div class="actions"><button type="button" class="primary add">Add department</button><button type="button" class="copy"></button></div>
+    </section>
+    <details class="card layout-results">
+      <summary>Distance between departments</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Distance matrix"><table class="chart distances"></table></div>
+    </details>
+  </template>
+
+  <details class="card">
+    <summary>How it works</summary>
+    <ul>
+      <li><strong>Score</strong> = the sum of trips × distance over every pair of departments. It is the total travel a day, and lower is better.</li>
+      <li><strong>Rectilinear distance</strong> = |x₁ − x₂| + |y₁ − y₂|, like walking along aisles. <strong>Straight line</strong> is the shortest path between the two centers.</li>
+      <li><strong>Swap search</strong> (pairwise exchange): try every swap of two departments, make the one that saves the most, and repeat until no swap saves anything.</li>
+      <li><strong>Its weak point:</strong> it can stop at a layout that isn’t the best, because no single swap helps from there even though a bigger change would. With up to 8 departments the tool also checks every possible arrangement and tells you if there is a better one.</li>
+      <li><strong>Handling cost a year</strong> = score × cost of moving one trip one foot or meter × working days.</li>
+    </ul>
+    <p>Trips are per day. Real aisle routes, turns, congestion, loads of different size and the cost of moving a department are not included.</p>
+  </details>
+</main>
+
+<footer>Runs entirely in your browser. Your plan is saved on this device only and is not uploaded.</footer>
+</body>
+</html>

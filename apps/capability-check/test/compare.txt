@@ -1,0 +1,19 @@
+Xbarbar       python=25.004392 js=25.004392
+Rbar          python=0.044080 js=0.044080
+UCLx          python=25.029826 js=25.029826
+LCLx          python=24.978958 js=24.978958
+UCLr          python=0.093185 js=0.093185
+sigmaWithin   python=0.018951 js=0.018951
+sigmaOverall  python=0.022937 js=0.022937
+Cp            python=1.055354 js=1.055354
+Cpk           python=0.978102 js=0.978102
+Pp            python=0.871936 js=0.871936
+Ppk           python=0.808110 js=0.808110
+I_mean        python=24.997233 js=24.997233
+MRbar         python=0.026103 js=0.026103
+UCLi          python=25.066657 js=25.066657
+UCLmr         python=0.085280 js=0.085280
+pbar          python=0.041750 js=0.041750
+UCLp          python=0.084180 js=0.084180
+LCLp          python=0.000000 js=0.000000
+ALL MATCH

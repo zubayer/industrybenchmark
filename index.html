@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Industrial Engineering Workbench</title>
+<meta name="description" content="Industrial engineering tools by Zubayer in one page: staffing, line balance, capacity, quality, project control, cost and supply.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ee);--soft:light-dark(#575752,#b4b4ad);--plane:light-dark(#d8d8d4,#30302e);--box:light-dark(#efefec,#262625);--line:light-dark(#8b8b85,#6d6d68);--yellow:#ffe600}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body.open{overflow:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2,h3{font-weight:500;line-height:1.1;text-wrap:balance}
+a{color:inherit}button,.button{font:inherit;font-weight:500;color:inherit;background:none;border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wide{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--plane);padding-block:28px 24px}
+h1{font-size:clamp(32px,7vw,48px)}
+header p{margin-top:8px;max-width:58ch}
+header .credit{font-size:21px;font-weight:500;line-height:1.2}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.links a{display:grid;place-items:center;width:48px;height:48px;background:var(--bg);border:1px solid transparent}.links a:hover{border-color:var(--ink)}
+.links svg{display:block;width:24px;height:24px;fill:currentColor;stroke:none}
+section{padding-block:28px 4px}
+h2{font-size:21px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(154px,100%),1fr))}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
+.box{background:var(--box);padding:14px;text-decoration:none;display:flex;flex-direction:column;border:1px solid transparent}
+.box:hover{border-color:var(--ink)}
+.box svg{width:72px;height:44px;margin-bottom:14px}
+svg{fill:none;stroke:var(--ink);stroke-width:1.6}svg .y{fill:var(--yellow);stroke:light-dark(#111,#1a1a19)}svg .b{fill:var(--box)}svg .k{stroke:#111}
+h3{font-size:18px;overflow-wrap:break-word}
+.box p{font-size:15px;line-height:1.35;margin-top:6px;color:var(--soft)}
+.box .status{margin-top:auto;padding-top:12px;font-size:14px;color:var(--ink)}
+.status::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border:1.5px solid var(--ink)}
+.status.tool::before{background:var(--ink)}
+footer{margin-top:36px;padding-block:20px 40px;border-top:1px solid var(--plane);font-size:15px;color:var(--soft)}footer p{max-width:68ch}
+#view{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
+#bar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--plane)}
+#bar button,#bar .button{flex:none;background:var(--bg)}
+#name{flex:1;font-size:16px;font-weight:600;line-height:1.15;outline:0}
+#stage{position:relative;overflow:hidden}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#wait,#about{position:absolute;inset:0;overflow:auto;padding:24px 16px;background:var(--bg)}
+#wait{z-index:1}#about{z-index:2}
+#wait>*,#about>*{max-width:62ch;margin-inline:auto}
+#wait .button{margin-top:16px}
+dt{font-weight:600;margin-top:20px}dt:first-child{margin-top:0}
+dd ul{padding-left:20px}
+#about .button{margin-top:24px}
+</style>
+</head>
+<body>
+<main id="home">
+<header><div class="wide"><h1>Industrial Engineering Workbench</h1><p class="credit">by Zubayer</p><p>19 projects, 14 of them working tools. Tap a box to open the project here.</p><ul class="links" aria-label="Profiles"><li><a href="https://github.com/zubayer" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a href="https://www.facebook.com/zubayer" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile, opens in a new tab" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li><li><a href="https://www.threads.com/@zubayer" target="_blank" rel="noopener noreferrer" aria-label="Threads profile, opens in a new tab" title="Threads"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li><li><a href="https://x.com/aurthohin" target="_blank" rel="noopener noreferrer" aria-label="X profile, opens in a new tab" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li><li><a href="https://www.instagram.com/zubayer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile, opens in a new tab" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li></ul></div></header>
+<div class="wide">
+<section><h2>People, lines and layout</h2>
+<div class="grid">
+<a class="box" href="#queue-staffing-lab"><svg viewBox="0 0 72 44" aria-hidden="true"><path class="y" d="M50 10h14v24H50z"/><circle cx="10" cy="22" r="5"/><circle cx="24" cy="22" r="5"/><circle cx="38" cy="22" r="5"/></svg><h3>Queue Staffing Lab</h3><p>How many people a counter, help desk or dock needs.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#line-balance-lab"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M8 20h10v18H8zM24 14h10v24H24z"/><path class="y" d="M40 10h10v28H40z"/><path d="M56 24h10v14H56zM3 7h66" /></svg><h3>Line Balance Lab</h3><p>Shares assembly work so every station keeps up.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#layout-flow-analyzer"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 6h20v14H6zM46 6h20v14H46z"/><path class="y" d="M46 28h20v12H46z"/><path d="M26 13h20M16 20v14h30M40 30l6 4-6 4"/></svg><h3>Layout Flow Analyzer</h3><p>How far material travels, and which departments to swap.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#capacity-loading-planner"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 7h34v8H6zM6 30h26v8H6z"/><path class="y" d="M6 18h58v9H6z"/><path d="M50 3v38"/></svg><h3>Capacity Loading Planner</h3><p>Whether a week of orders fits your people and machines.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#shift-scheduler"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 6h60v32H6zM6 17h60M6 27h60M21 6v32M36 6v32M51 6v32"/><path class="y" d="M21 6h15v11H21zM36 17h15v10H36zM6 27h15v11H6z"/></svg><h3>Shift Scheduler</h3><p>Who works when next week, with every shift covered.</p><p class="status sample">Saved sample</p></a>
+</div></section>
+<section><h2>Quality and uptime</h2>
+<div class="grid">
+<a class="box" href="#capability-check"><svg viewBox="0 0 72 44" aria-hidden="true"><path class="y" d="M12 37c14 0 14-29 24-29s10 29 24 29z"/><path d="M14 4v36M58 4v36M4 37h64"/></svg><h3>Capability Check</h3><p>Whether a process is steady and stays inside its limits.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#pfmea-8d-tracker"><svg viewBox="0 0 72 44" aria-hidden="true"><path class="y" d="M20 6l16 30H4z"/><path class="k" d="M20 17v9M20 30v1"/><path d="M44 10h24M44 21h24M44 32h16"/></svg><h3>PFMEA and 8D Tracker</h3><p>What could go wrong first, and how to fix what did.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#downtime-log"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 15h20v14H4zM36 15h32v14H36z"/><path class="y" d="M24 11h12v22H24z"/><path d="M4 38h64"/></svg><h3>Downtime Log</h3><p>Log machine stops and see what costs the most time.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#green-belt-test-picker"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M28 4h16v11H28zM36 15v7M14 29v-7h44v7M6 29h16v11H6z"/><path class="y" d="M50 29h16v11H50z"/></svg><h3>Green Belt Test Picker</h3><p>A quiz on picking the right Lean Six Sigma tool.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#powerbi-spc-dashboard"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 8h64M4 36h64"/><path d="M6 26l12-6 12 5 12-7 11-12 13 14"/><circle class="y" cx="53" cy="6" r="4.5"/></svg><h3>Power BI Control Chart Dashboard</h3><p>Preview of a quality report, with the guide to build it.</p><p class="status preview">Preview only</p></a>
+</div></section>
+<section><h2>Projects and money</h2>
+<div class="grid">
+<a class="box" href="#critical-path-planner"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M12 22L34 9l26 13M12 22l22 13 26-13"/><circle class="y" cx="11" cy="22" r="6"/><circle class="y" cx="34" cy="9" r="6"/><circle cx="34" cy="35" r="6" class="b"/><circle class="y" cx="61" cy="22" r="6"/></svg><h3>Critical Path Planner</h3><p>Which activities decide the finish date.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#project-controls-tracker"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M5 4v35h63"/><path d="M6 37c22-2 24-26 60-28"/><path stroke-dasharray="4 3" d="M6 38c26-1 28-17 42-20"/><circle class="y" cx="49" cy="18" r="4.5"/></svg><h3>Project Controls Tracker</h3><p>What is waiting, and whether cost and schedule hold.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#capital-request-builder"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 25h64M8 25h9v15H8zM32 17h9v8h-9zM44 11h9v14h-9z"/><path d="M20 21h9v4h-9z"/><path class="y" d="M56 5h9v20h-9z"/></svg><h3>Capital Request Builder</h3><p>Whether a machine pays off, on one page for a manager.</p><p class="status tool">Working tool</p></a>
+</div></section>
+<section><h2>Supply and delivery</h2>
+<div class="grid">
+<a class="box" href="#inventory-policy-lab"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M5 8l18 26V8l18 26V8l18 26V8"/><path stroke-dasharray="4 3" d="M3 26h66"/><circle class="y" cx="17.5" cy="26" r="4.5"/></svg><h3>Inventory Policy Lab</h3><p>How much to order, when, and how much spare to keep.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#material-tracker"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 9h38v23H4z"/><path class="y" d="M42 16h14l10 9v7H42z"/><circle class="b" cx="16" cy="34" r="5"/><circle class="b" cx="54" cy="34" r="5"/></svg><h3>Delivery and Material Tracker</h3><p>Which ordered items are late, and who keeps promises.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#supplier-scorecard"><svg viewBox="0 0 72 44" aria-hidden="true"><path class="y" d="M16 6h50v8H16z"/><path d="M16 19h36v8H16zM16 32h26v8H16zM6 10h2M6 23h2M6 36h2"/></svg><h3>Supplier Scorecard</h3><p>Scores suppliers your way, and finds the lowest total cost.</p><p class="status tool">Working tool</p></a>
+<a class="box" href="#delivery-route-planner"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M36 23L12 9 8 32l28-9 25-14 5 24z"/><circle class="b" cx="12" cy="9" r="4"/><circle class="b" cx="8" cy="32" r="4"/><circle class="b" cx="61" cy="9" r="4"/><circle class="b" cx="65" cy="33" r="4"/><path class="y" d="M29 16h14v14H29z"/></svg><h3>Delivery Route Planner</h3><p>Which van goes where, in what order, and when.</p><p class="status sample">Saved sample</p></a>
+</div></section>
+<section><h2>Behind the scenes</h2>
+<div class="grid">
+<a class="box" href="#rendercv-resumes"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M20 3h24l8 8v30H20z"/><path d="M26 14h14M26 21h20"/><path class="y" d="M30 29h14v11H30z"/><path d="M33 29v-3a4 4 0 018 0v3"/></svg><h3>RenderCV Resumes</h3><p>One master resume that builds a clean PDF per job type.</p><p class="status private">Private project</p></a>
+<a class="box" href="#repo-maintenance"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M8 5h22v34H8zM42 5h22v34H42z"/><path d="M14 13h10M14 20h10M48 13h10M48 20h10"/><path class="y" d="M29 26h14v8H29z"/></svg><h3>Repo Maintenance</h3><p>Upkeep for two earlier apps, Markdown Lab and EcoCalc.</p><p class="status progress">In progress</p></a>
+</div></section>
+</div>
+<footer><div class="wide"><p>All examples are made up. What you type stays in your browser and is never sent anywhere. Some tools forget it when the page closes and a browser can clear it at any time, so save anything you need as a file.</p></div></footer>
+</main>
+<div id="view" role="region" aria-labelledby="name" hidden>
+  <div id="bar"><a class="button" id="back" href="#projects"><span aria-hidden="true">‹</span> Projects</a><h2 id="name" tabindex="-1" style="margin:0"></h2><button type="button" id="info" aria-expanded="false" aria-controls="about">About</button></div>
+  <div id="stage">
+    <div id="wait"><p id="wait-text" role="status"></p><a class="button" id="wait-link" target="_blank" rel="noopener" hidden>Open it on its own</a></div>
+    <div id="about" hidden><dl><dt>What it does</dt><dd id="a-line"></dd><dt>Think of it as</dt><dd id="a-like"></dd><dt>Good to know</dt><dd><ul id="a-notes"></ul></dd></dl><p><a class="button" id="a-link" target="_blank" rel="noopener">Open it on its own</a> <a class="button" id="a-code" target="_blank" rel="noopener noreferrer">Code and guide</a></p></div>
+  </div>
+</div>
+<script>
+{
+const PROJECTS = [{"id": "queue-staffing-lab", "name": "Queue Staffing Lab", "line": "How many people a counter, help desk or dock needs.", "like": "A highway. Half full, it flows. Nearly full, one tap on the brakes jams it for ages. Servers need some free time for the same reason.", "notes": ["It opens with a made-up help desk you can change."], "tests": "24 of 24", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/queue-staffing-lab", "title": "Queue Staffing Lab"}, {"id": "line-balance-lab", "name": "Line Balance Lab", "line": "Shares assembly work so every station keeps up.", "like": "Three friends packing lunches. The lunches come out only as fast as the friend with the most to do.", "notes": ["It opens with a made-up line you can change."], "tests": "23 of 23", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/line-balance-lab", "title": "Line Balance Lab"}, {"id": "layout-flow-analyzer", "name": "Layout Flow Analyzer", "line": "How far material travels, and which departments to swap.", "like": "Your kitchen. You go from the fridge to the sink all day, so they belong close together.", "notes": ["It opens with a made-up plant you can change."], "tests": "21 of 21", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/layout-flow-analyzer", "title": "Layout Flow Analyzer"}, {"id": "capacity-loading-planner", "name": "Capacity Loading Planner", "line": "Whether a week of orders fits your people and machines.", "like": "Packing a suitcase. Before you travel you check whether the clothes fit, and which pocket is already full.", "notes": ["It is the Capacity tab of Time Study Studio, so that tool is inside this box too."], "tests": "15 of 15", "opens": true, "start": "#capacity", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/capacity-loading-planner", "title": "Time Study Studio"}, {"id": "shift-scheduler", "name": "Shift Scheduler", "line": "Who works when next week, with every shift covered.", "like": "A chore chart in a shared apartment. Someone has to cook every evening, and nobody should always get the bad nights.", "notes": ["The full app is a Python program, and its code is in this project’s folder. This page shows saved results for eight made-up people, so other teams can’t be entered here."], "tests": "98 of 98", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/shift-scheduler", "title": "Shift Scheduler: saved sample"}, {"id": "capability-check", "name": "Capability Check", "line": "Whether a process is steady and stays inside its limits.", "like": "Parking in a garage every evening. You ask whether you park the same way each time, and whether the car fits between the walls.", "notes": ["It is part of SPC Studio (Statistical Process Control), so the control charts are inside this box too."], "tests": "23 of 23", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/capability-check", "title": "SPC Studio"}, {"id": "pfmea-8d-tracker", "name": "PFMEA and 8D Tracker", "line": "What could go wrong first, and how to fix what did.", "like": "Making a home safe for a toddler. You go room by room and ask how bad, how often, and whether you would notice in time.", "notes": ["PFMEA is process failure mode and effects analysis. 8D is eight disciplines, a way to solve a problem step by step."], "tests": "32 of 32", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/pfmea-8d-tracker", "title": "PFMEA and 8D Tracker"}, {"id": "downtime-log", "name": "Downtime Log", "line": "Log machine stops and see what costs the most time.", "like": "A long drive. You ask how much of the time the wheels turned, how fast you went, and how many miles were in the right direction.", "notes": ["It works out OEE (Overall Equipment Effectiveness), the usual score for how well a machine is used."], "tests": "24 of 24", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/downtime-log", "title": "Downtime Log"}, {"id": "green-belt-test-picker", "name": "Green Belt Test Picker", "line": "A quiz on picking the right Lean Six Sigma tool.", "like": "A doctor choosing a test. The machine does the measuring, but someone has to know which test the symptoms call for.", "notes": ["All 50 situations are made up. The answers were checked with an AI assistant, not by a human expert."], "tests": "26 of 26", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/green-belt-test-picker", "title": "Green Belt Test Picker"}, {"id": "powerbi-spc-dashboard", "name": "Power BI Control Chart Dashboard", "line": "Preview of a quality report, with the guide to build it.", "like": "Your drive to work. A 34-minute day isn’t news. Eight slow days in a row mean that something changed.", "notes": ["The Power BI report itself is not built yet. The data, the formulas and the build guide are ready, and the pictures are previews drawn from the same data."], "tests": "28 of 28", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/powerbi-spc-dashboard", "title": "Power BI Control Chart Dashboard"}, {"id": "critical-path-planner", "name": "Critical Path Planner", "line": "Which activities decide the finish date.", "like": "Cooking a big dinner. Thaw, roast, rest, carve decides when everyone eats. A faster salad changes nothing.", "notes": ["It opens with a made-up project you can change."], "tests": "29 of 29", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/critical-path-planner", "title": "Critical Path Planner"}, {"id": "project-controls-tracker", "name": "Project Controls Tracker", "line": "What is waiting, and whether cost and schedule hold.", "like": "Paying a painter for ten rooms. The bank account can look fine while you are behind and each room costs more than agreed.", "notes": ["It keeps RFI (request for information), submittal and change order logs, a punch list and earned value."], "tests": "31 of 31", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/project-controls-tracker", "title": "Project Controls Tracker"}, {"id": "capital-request-builder", "name": "Capital Request Builder", "line": "Whether a machine pays off, on one page for a manager.", "like": "Buying a coffee machine to stop paying at the café. The question is how many cups it takes to earn its price back.", "notes": ["Taking training costs off in the first year is a tax assumption that nobody has checked. Ask someone in finance before using a result."], "tests": "29 of 29", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/capital-request-builder", "title": "Capital Request Builder"}, {"id": "inventory-policy-lab", "name": "Inventory Policy Lab", "line": "How much to order, when, and how much spare to keep.", "like": "Milk at home. You don’t buy one glass at a time or forty cartons, and you keep a spare in case guests come.", "notes": ["It opens with a made-up item you can change."], "tests": "36 of 36", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/inventory-policy-lab", "title": "Inventory Policy Lab"}, {"id": "material-tracker", "name": "Delivery and Material Tracker", "line": "Which ordered items are late, and who keeps promises.", "like": "A potluck dinner. Each guest promises a dish by 6 PM, and you keep the list on the fridge and call the late ones.", "notes": ["The on-time share counts an overdue item as a miss."], "tests": "21 of 21", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/material-tracker", "title": "Delivery and Material Tracker"}, {"id": "supplier-scorecard", "name": "Supplier Scorecard", "line": "Scores suppliers your way, and finds the lowest total cost.", "like": "Choosing a restaurant for a group. Price, distance and food all count, but not equally, and you decide how much.", "notes": ["It can read the file that the Delivery and Material Tracker saves."], "tests": "26 of 26", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/supplier-scorecard", "title": "Supplier Scorecard"}, {"id": "delivery-route-planner", "name": "Delivery Route Planner", "line": "Which van goes where, in what order, and when.", "like": "Saturday errands. The post office closes at noon and the trunk is small, so you shuffle the list until the trip is short.", "notes": ["The full app is a Python program, and its code is in this project’s folder. This page shows saved results for 25 made-up stops, so new routes can’t be planned here."], "tests": "123 of 123", "opens": true, "start": "", "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/delivery-route-planner", "title": "Delivery Route Planner: saved sample"}, {"id": "rendercv-resumes", "name": "RenderCV Resumes", "line": "One master resume that builds a clean PDF per job type.", "like": "A family recipe with sticky notes. The recipe stays the same, and a note says what changes for each guest.", "notes": ["It holds a real work history, so its files are private and only this description is shown."], "tests": "87 of 87", "opens": false, "start": ""}, {"id": "repo-maintenance", "name": "Repo Maintenance", "line": "Upkeep for two earlier apps, Markdown Lab and EcoCalc.", "like": "A car service. Nothing new gets built, but worn parts are replaced before they fail.", "notes": ["This is upkeep and not a tool, so there is nothing to open."], "tests": "", "opens": false, "start": ""}];
+const KEEP = 6;         // projects kept open in the background, so going back and forth loses nothing
+const PATIENCE = 12000; // milliseconds before the page offers to open the project on its own instead
+const $ = (id) => document.getElementById(id);
+const byId = new Map(PROJECTS.map((p) => [p.id, p]));
+const frames = new Map(); // id -> iframe, the one used last at the end
+const ready = new Set();
+let current = null, lastBox = null, homeScroll = 0;
+
+function showWait(p) {
+  if (current !== p.id) return;
+  const late = !ready.has(p.id) && Date.now() - frames.get(p.id)?.since >= PATIENCE;
+  $('wait').hidden = ready.has(p.id);
+  $('wait-text').textContent = late ? `${p.name} did not open here. You can open it on its own.` : `Opening ${p.name}…`;
+  $('wait-link').hidden = !late;
+}
+// A missing page loads too, as an error page, so the title has to be the project's own.
+function loaded(p, frame) {
+  try { if (frame.contentDocument.title === p.title) ready.add(p.id); } catch { /* not a page of this site */ }
+  showWait(p);
+}
+function about(show) {
+  const opens = byId.get(current).opens;
+  $('about').hidden = !show; $('info').hidden = !opens;
+  $('info').setAttribute('aria-expanded', show); $('info').textContent = show ? 'Close' : 'About';
+  const frame = frames.get(current); if (frame) frame.inert = show;
+}
+function open(p) {
+  if (current === null) homeScroll = window.scrollY;
+  current = p.id; lastBox = p.id;
+  document.body.classList.add('open'); $('home').inert = true; $('view').hidden = false;
+  $('name').textContent = p.name;
+  $('a-line').textContent = p.line; $('a-like').textContent = p.like;
+  $('a-notes').replaceChildren(...[...p.notes, ...(p.tests ? [`${p.tests} of its automatic tests passed when it was built.`] : [])].map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  $('a-link').hidden = $('a-code').hidden = !p.opens;
+  let frame = frames.get(p.id);
+  if (p.opens) {
+    const page = `apps/${p.id}/index.html${p.start}`;
+    $('a-link').href = $('wait-link').href = page; $('a-code').href = p.code;
+    if (frame) frames.delete(p.id);
+    else {
+      if (frames.size >= KEEP) { const [oldest, old] = frames.entries().next().value; old.remove(); frames.delete(oldest); ready.delete(oldest); }
+      frame = document.createElement('iframe');
+      frame.dataset.id = p.id; frame.title = p.name; frame.allow = 'clipboard-write; fullscreen'; frame.src = page; frame.since = Date.now();
+      frame.addEventListener('load', () => loaded(p, frame));
+      $('stage').append(frame);
+      setTimeout(() => showWait(p), PATIENCE + 50);
+    }
+    frames.set(p.id, frame);
+  }
+  for (const [id, f] of frames) f.hidden = id !== p.id;
+  if (p.opens) showWait(p); else $('wait').hidden = true;
+  about(!p.opens);
+  $('name').focus({ preventScroll: true });
+}
+function home() {
+  if (current === null) return;
+  current = null;
+  $('view').hidden = true; $('home').inert = false; document.body.classList.remove('open');
+  window.scrollTo(0, homeScroll);
+  document.querySelector(`.box[href="#${lastBox}"]`)?.focus({ preventScroll: true });
+}
+function route() { const p = byId.get(location.hash.slice(1)); if (!p) home(); else if (p.id !== current) open(p); }
+$('info').addEventListener('click', () => about($('about').hidden));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && current !== null) { if (!$('about').hidden && byId.get(current).opens) about(false); else location.hash = 'projects'; } });
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+xbar_two_sided_T25: Cp=1.0554 Cpk=0.9781 Ppk=0.8081 Cpm=0.8564 ppm overall=10166.37 observed out=1
+xbar_two_sided_T25.01: Cp=1.0554 Cpk=0.9781 Ppk=0.8081 Cpm=0.847 ppm overall=10166.37 observed out=1
+xbar_tight_spec: Cp=0.5277 Cpk=0.4504 Ppk=0.3721 Cpm=0.4282 ppm overall=199007.18 observed out=23
+xbar_usl_only: Cp=None Cpk=0.9781 Ppk=0.8081 Cpm=None ppm overall=7668.32 observed out=0
+imr_two_sided: Cp=0.7202 Cpk=0.6804 Ppk=0.6944 Cpm=0.7296 ppm overall=28597.31 observed out=1
+60 of 60 figures match (ratios to 1e-9, ppm to 1e-6 relative; worst ppm relative gap 9.4e-08)

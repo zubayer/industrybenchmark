@@ -1,0 +1,7 @@
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[server]
+# Megabytes. A list of 200 stops is far smaller.
+maxUploadSize = 1

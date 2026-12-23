@@ -1,0 +1,26 @@
+staff,day,shift,status
+Ana,all,Morning,prefers
+Ana,Sun,all,unavailable
+Ben,Tue,all,unavailable
+Ben,Wed,Evening,prefers
+Ben,Thu,Evening,prefers
+Ben,Fri,Evening,prefers
+Ben,Sat,Evening,prefers
+Chen,Mon,Night,prefers
+Chen,Tue,Night,prefers
+Chen,Wed,Night,prefers
+Chen,Thu,Night,prefers
+Chen,Fri,Night,prefers
+Chen,Sat,all,unavailable
+Dara,all,Morning,prefers
+Dara,all,Night,unavailable
+Eli,Mon,all,unavailable
+Eli,Sun,Night,prefers
+Farah,Mon,all,unavailable
+Farah,Tue,all,unavailable
+Farah,Fri,Evening,prefers
+Gus,all,Morning,unavailable
+Gus,Sat,Night,must work
+Hana,Sat,Morning,prefers
+Hana,Sun,Evening,prefers
+Hana,all,Night,unavailable

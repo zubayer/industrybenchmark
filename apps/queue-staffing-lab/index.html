@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files and the pinned chart library may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Enter how fast customers arrive and how fast one server works. See the wait, the length of the line and how many servers you need, checked by a simulation.">
+<title>Queue Staffing Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='3' cy='8' r='2' fill='%23257de0'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23257de0'/%3E%3Crect x='11' y='4' width='4' height='8' rx='1' fill='%23f47230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Queue Staffing Lab</h1>
+  <p>How long people wait in line, and how many servers it takes to fix it. A server is whoever or whatever does the work: a person, a machine or a dock door.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div role="status">
+    <p class="answer" id="answer"></p>
+    <p class="notice" id="warning" hidden></p>
+  </div>
+
+  <div class="columns">
+    <form class="card" id="inputs" novalidate>
+      <h2>Your queue</h2>
+      <label class="field" for="preset"><span>Start from an example (made-up numbers)</span>
+        <select id="preset"><option value="">Your own numbers</option></select></label>
+      <div class="field">
+        <label for="arrivals">Customers or jobs arriving per hour</label>
+        <input id="arrivals" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="arrivals-error">
+        <p class="error" id="arrivals-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="service">How many one server finishes per hour</label>
+        <input id="service" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="service-hint service-error">
+        <p class="hint" id="service-hint"></p>
+        <p class="error" id="service-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servers">Servers you have now</label>
+        <input id="servers" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="servers-error">
+        <p class="error" id="servers-error" hidden></p>
+      </div>
+      <h2>Your targets</h2>
+      <div class="field">
+        <label for="wait">Longest average wait (minutes)</label>
+        <input id="wait" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="wait-error">
+        <p class="error" id="wait-error" hidden></p>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="share">At least this many (%)</label>
+          <input id="share" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="share-error">
+          <p class="error" id="share-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="within">wait at most (minutes)</label>
+          <input id="within" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="within-error">
+          <p class="error" id="within-error" hidden></p>
+        </div>
+      </div>
+      <fieldset class="units">
+        <legend>Show results in</legend>
+        <div>
+          <label><input type="radio" name="unit" id="unit-min" value="min" checked> Minutes</label>
+          <label><input type="radio" name="unit" id="unit-h" value="h"> Hours</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="results">
+      <section class="card" id="now" aria-labelledby="now-title">
+        <h2 id="now-title"></h2>
+        <dl class="tiles" id="tiles"></dl>
+      </section>
+
+      <section class="card" id="staffing" aria-labelledby="staffing-title">
+        <h2 id="staffing-title">Servers compared</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Servers compared"><table id="staffing-table"></table></div>
+        <div class="chart-box" id="chart-box"><canvas id="chart" role="img" aria-label="Line chart of the average wait for each number of servers. The table above has the same figures."></canvas></div>
+        <p class="hint" id="chart-missing" hidden>The chart library did not load. The table has the same figures.</p>
+        <div class="actions">
+          <button type="button" id="copy-table">Copy table</button>
+          <button type="button" id="download-csv">Download CSV</button>
+          <button type="button" id="copy-link">Copy link to this scenario</button>
+        </div>
+        <p class="hint" id="copy-status" role="status"></p>
+      </section>
+
+      <section class="card" id="simulation" aria-labelledby="simulation-title">
+        <h2 id="simulation-title">Check it with a simulation</h2>
+        <p class="hint">Plays out the same queue customer by customer with random arrivals and service times, without using the formulas: 20 separate runs of 10,000 customers. Running it again uses new random numbers.</p>
+        <div class="actions"><button type="button" id="run" class="primary">Run simulation</button></div>
+        <div role="status">
+          <div id="simulation-result" hidden>
+            <div class="scroll" tabindex="0" role="region" aria-label="Formula and simulation compared"><table id="simulation-table"></table></div>
+            <p id="simulation-verdict"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <details class="card">
+    <summary>How it works</summary>
+    <p>This is the M/M/c queue: random arrivals (M), random service times (M) and c identical servers sharing one line, first come first served. λ is arrivals per hour and μ is how many one server finishes per hour.</p>
+    <ul>
+      <li><strong>Utilization</strong> ρ = λ ÷ (c × μ), the share of time an average server is busy. At 100% or more the line never stops growing.</li>
+      <li><strong>Chance of waiting</strong> comes from the Erlang C formula, with load a = λ ÷ μ. Start at B = 1, repeat B = a × B ÷ (k + a × B) for k = 1 to c, then P = B ÷ (1 − ρ × (1 − B)).</li>
+      <li><strong>Average wait in line</strong> = P ÷ (c × μ − λ). Add 1 ÷ μ for the time in the system.</li>
+      <li><strong>Average number in line</strong> = λ × average wait (Little's law). The same rule gives the number in the system.</li>
+      <li><strong>Share waiting at most t</strong> = 1 − P × e<sup>−(c × μ − λ) × t</sup>.</li>
+    </ul>
+    <p>Real queues differ. Arrivals that change during the day, customers who give up, breaks, appointments and very regular service times are not included. If the numbers change by the hour, work out each hour on its own. For a repair crew, the formulas suit a shop with many machines.</p>
+  </details>
+</main>
+
+<footer>Runs entirely in your browser. Your numbers are not uploaded.</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+shift,start,end,needs_skill,mon,tue,wed,thu,fri,sat,sun
+Morning,06:00,14:00,,2,2,2,2,2,2,2
+Evening,14:00,22:00,,2,2,2,2,2,3,2
+Night,22:00,06:00,lead,1,1,1,1,1,2,1

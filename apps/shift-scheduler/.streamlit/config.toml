@@ -1,0 +1,7 @@
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[server]
+# Megabytes. The files of a week are far smaller.
+maxUploadSize = 1

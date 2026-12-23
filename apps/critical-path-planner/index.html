@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Enter project activities and what each one waits for. See the critical path, float, a Gantt chart and the chance of finishing on time.">
+<title>Critical Path Planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='8' height='3' rx='1' fill='%23ec4647'/%3E%3Crect x='4' y='7' width='6' height='3' rx='1' fill='%23257de0'/%3E%3Crect x='9' y='12' width='6' height='3' rx='1' fill='%23ec4647'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Critical Path Planner</h1>
+  <p>Which activities decide the finish date, how far the others can slip, and the odds of finishing on time.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <p class="answer" id="answer" role="status"></p>
+
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" id="tab-activities" aria-controls="panel-activities" aria-selected="false" tabindex="-1">Activities</button>
+    <button type="button" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true">Schedule</button>
+    <button type="button" role="tab" id="tab-odds" aria-controls="panel-odds" aria-selected="false" tabindex="-1">On-time odds</button>
+  </div>
+
+  <section role="tabpanel" id="panel-activities" aria-labelledby="tab-activities" hidden>
+    <div class="card">
+      <h2>Activities</h2>
+      <p class="hint">Durations are working days. If you know only one duration, fill in "Likely" and leave the other two empty. Separate IDs in "Waits for" with commas.</p>
+      <div class="activity-head" aria-hidden="true"><span>ID</span><span>Name</span><span>Shortest</span><span>Likely</span><span>Longest</span><span>Waits for</span><span></span></div>
+      <ol id="activity-list" class="activity-list"></ol>
+      <div class="actions">
+        <button type="button" id="add-row" class="primary">Add activity</button>
+        <button type="button" id="export-csv">Export CSV</button>
+        <label class="file-button">Import CSV<input type="file" id="import-csv" accept=".csv,text/csv,text/plain"></label>
+        <button type="button" id="load-sample">Load sample project</button>
+        <button type="button" id="clear-all">Clear all</button>
+      </div>
+      <p id="activity-status" class="status" role="status" hidden><span id="activity-message"></span> <button type="button" id="undo" class="link">Undo</button></p>
+      <p class="hint">Your project stays in this browser. It is not uploaded.</p>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule">
+    <p class="notice" data-problem hidden></p>
+    <div data-results>
+      <div class="card">
+        <h2>Gantt chart</h2>
+        <ul class="legend">
+          <li><span class="key key-critical"></span>Critical (bold name)</li>
+          <li><span class="key key-normal"></span>Has float</li>
+          <li><span class="key key-float"></span>Float: how far it can slip</li>
+        </ul>
+        <div id="gantt"></div>
+        <p class="hint" id="gantt-detail">Point at or tap a bar for its details.</p>
+        <div class="actions"><button type="button" id="download-svg">Download chart (SVG)</button></div>
+      </div>
+
+      <div class="card no-print">
+        <h2>What if one activity runs late?</h2>
+        <div class="what-if">
+          <label for="delay-id">Activity <select id="delay-id"></select></label>
+          <label for="delay-days"><span>Delay: <output id="delay-value" for="delay-days"></output></span><input type="range" id="delay-days" min="0" max="20" step="1" value="0"></label>
+        </div>
+        <p id="delay-answer" class="result" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Schedule table</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Schedule table"><table id="schedule-table"></table></div>
+        <p class="hint">Day 0 is the start of the first day, so an earliest start of 3 means the work begins on day 4. Total float is how far an activity can slip without moving the finish. Free float is how far it can slip without moving any other activity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-odds" aria-labelledby="tab-odds" hidden>
+    <p class="notice" data-problem hidden></p>
+    <div data-results>
+      <div class="card">
+        <h2>Finish by a target day</h2>
+        <label for="target" class="target">Target, in working days from the start <input id="target" type="text" inputmode="decimal" autocomplete="off" aria-describedby="target-error"></label>
+        <p id="target-error" class="error" hidden></p>
+        <dl class="tiles" id="odds-tiles"></dl>
+        <p id="odds-note" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h2>Days to allow for a given chance</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Days to allow"><table id="promise-table"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Which activities to watch</h2>
+        <p class="hint">How often each activity was critical in the simulated projects. A high share outside the planned critical path is an early warning.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="How often each activity was critical"><table id="watch-table"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <details class="card">
+    <summary>How it works</summary>
+    <ul>
+      <li><strong>Expected duration:</strong> (shortest + 4 × likely + longest) ÷ 6. This is the PERT (Program Evaluation and Review Technique) average.</li>
+      <li><strong>Earliest dates:</strong> work forward. An activity starts when the last one it waits for is finished.</li>
+      <li><strong>Latest dates:</strong> work backward from the finish. An activity must end before the first one that needs it has to start.</li>
+      <li><strong>Total float:</strong> latest start − earliest start. Activities with zero total float form the critical path.</li>
+      <li><strong>Chance by the formula:</strong> z = (target − project duration) ÷ √(sum of variances on the critical path), read from the normal distribution. Each variance is ((longest − shortest) ÷ 6)².</li>
+      <li><strong>Chance by simulation:</strong> the project is played 5,000 times with random durations that have the same average and spread as the formula uses.</li>
+    </ul>
+    <p>Every link is finish-to-start with no waiting time. There are no calendars, holidays, resource limits or progress updates.</p>
+  </details>
+</main>
+
+<footer>Runs entirely in your browser. The sample project is made up.</footer>
+</body>
+</html>

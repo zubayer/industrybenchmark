@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Score suppliers on on-time delivery, quality, price and lead time with your own weights, and compare their bids on total landed cost.">
+<title>Supplier Scorecard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Supplier Scorecard</h1>
+  <p>See which supplier scores best on what matters to you, and which one costs the least in total.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div class="notice" id="example-note" hidden>
+    <p><strong>This is a made-up example.</strong> Try anything. Changes here aren’t kept.</p>
+    <button type="button" id="leave-example" class="solid">Start my own</button>
+  </div>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-score" aria-controls="panel-score" aria-selected="true">Score</button>
+    <button type="button" role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">Cost</button>
+    <button type="button" role="tab" id="tab-suppliers" aria-controls="panel-suppliers" aria-selected="false" tabindex="-1">Suppliers</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <form id="form" class="card form" novalidate hidden>
+    <h2 id="form-heading" tabindex="-1"></h2>
+    <p class="error" id="form-full-error" role="alert" hidden></p>
+    <div id="form-fields" class="fields"></div>
+    <div class="actions">
+      <button type="submit" class="big primary">Save</button>
+      <button type="button" id="form-cancel">Cancel</button>
+      <button type="button" id="form-delete">Delete</button>
+    </div>
+  </form>
+
+  <section role="tabpanel" id="panel-score" aria-labelledby="tab-score">
+    <p class="kicker" id="score-name"></p>
+    <p class="answer" id="score-answer"></p>
+    <p class="answer-note" id="score-note"></p>
+    <ul class="alerts" id="score-alerts" hidden></ul>
+    <section class="card" id="ranking-card" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Score out of 100</h2>
+      <table id="ranking" class="bars"></table>
+      <p class="hint" id="ranking-hint"></p>
+    </section>
+    <section class="card" id="weights-card" aria-labelledby="weights-title">
+      <h2 id="weights-title">Your weights</h2>
+      <p class="hint">How much each of these matters to you. The four must add up to 100.</p>
+      <form id="weights-form" novalidate>
+        <div class="fields weights" id="weights-fields"></div>
+        <p id="weights-sum" class="sum" role="status"></p>
+        <p class="error" id="w-sum-error" role="alert" hidden></p>
+        <div class="field floor"><label for="w-floor">Smallest defect rate that counts, percent</label><input id="w-floor" type="text" inputmode="decimal" autocomplete="off" aria-describedby="w-floor-hint w-floor-error"><p class="hint" id="w-floor-hint">Quality divides by the defect rate, and nothing can be divided by 0. So any lower rate, also 0, counts as this one.</p><p class="error" id="w-floor-error" hidden></p></div>
+        <div class="actions"><button type="submit" class="primary">Use these weights</button></div>
+      </form>
+    </section>
+    <section class="card" id="checks-card" aria-labelledby="checks-title">
+      <h2 id="checks-title">Would first place change?</h2>
+      <p class="hint">A score depends on choices. This tries others for you.</p>
+      <ul id="checks" class="rows"></ul>
+      <table id="ranges"><caption>How far one weight can move, with the others keeping their proportions, before someone else comes first</caption></table>
+    </section>
+    <details class="card">
+      <summary>How the score is worked out</summary>
+      <ul>
+        <li><strong>On-time delivery</strong> = the supplier’s percent ÷ the best percent.</li>
+        <li><strong>Quality</strong> = the lowest defect rate ÷ the supplier’s defect rate. Twice the defects gives half the points, even when both rates are tiny.</li>
+        <li><strong>Price</strong> = the lowest unit price ÷ the supplier’s unit price. Freight isn’t in it. It is in the landed cost.</li>
+        <li><strong>Lead time</strong> = the shortest lead time ÷ the supplier’s lead time.</li>
+        <li><strong>Score</strong> = each of these times its weight, added up. The best possible is 100.</li>
+        <li><strong>Best</strong> means best on this list, not best in the world. Adding or removing a supplier can change every score, and sometimes the order.</li>
+      </ul>
+    </details>
+    <div class="actions" id="print-score"><button type="button" class="print">Print this page</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-cost" aria-labelledby="tab-cost" hidden>
+    <p class="answer" id="cost-answer"></p>
+    <p class="answer-note" id="cost-note"></p>
+    <section class="card" aria-labelledby="order-title">
+      <h2 id="order-title">The order</h2>
+      <form id="order-form" novalidate>
+        <div class="fields">
+          <div class="field"><label for="o-quantity">Quantity</label><input id="o-quantity" type="text" inputmode="decimal" autocomplete="off" aria-describedby="o-quantity-error"><p class="error" id="o-quantity-error" hidden></p></div>
+          <div class="field"><label for="o-defectCost">Cost of one defect, dollars</label><input id="o-defectCost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="o-defectCost-hint o-defectCost-error"><p class="hint" id="o-defectCost-hint">What one bad part costs you on top of its price: sorting, rework, a stopped line.</p><p class="error" id="o-defectCost-error" hidden></p></div>
+        </div>
+        <div class="actions"><button type="submit" class="primary">Use this order</button></div>
+      </form>
+    </section>
+    <section class="card" id="costs-card" aria-labelledby="costs-title">
+      <h2 id="costs-title">Total landed cost, lowest first</h2>
+      <table id="costs" class="bars"></table>
+      <p class="hint" id="costs-hint"></p>
+    </section>
+    <section class="card" id="both-card" aria-labelledby="both-title">
+      <h2 id="both-title">Best score or lowest cost?</h2>
+      <div id="both"></div>
+    </section>
+    <details class="card">
+      <summary>What is in the landed cost, and what isn’t</summary>
+      <ul>
+        <li><strong>Total landed cost</strong> = (unit price + freight + other cost per unit) × quantity + defect rate × quantity × cost of one defect.</li>
+        <li><strong>Other cost per unit</strong> is where duty, tariffs, insurance and customs fees go. The tool doesn’t know them. Where nothing is typed, they count as 0.</li>
+        <li><strong>Not in it:</strong> money tied up in stock, storage, exchange rates, price changes, payment terms and the cost of late deliveries.</li>
+        <li><strong>Defects are in both answers:</strong> as points in the score and as dollars here. So don’t add the two together.</li>
+        <li>All prices must be in the same currency and for the same unit.</li>
+      </ul>
+    </details>
+    <div class="actions" id="print-cost"><button type="button" class="print">Print this page</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-suppliers" aria-labelledby="tab-suppliers" hidden>
+    <p class="answer" id="suppliers-answer"></p>
+    <div class="bar"><button type="button" id="add-supplier" class="big primary">Add a supplier</button></div>
+    <ul id="suppliers" class="rows card"></ul>
+    <section class="card no-print" aria-labelledby="file-title">
+      <h2 id="file-title">The suppliers as a spreadsheet</h2>
+      <p class="hint">Save them as CSV, edit them in Excel or Google Sheets, and read the file back. The file also holds your weights and the order. A supplier that is already here is replaced.</p>
+      <div class="actions">
+        <button type="button" id="save-csv">Save as CSV</button>
+        <label class="file-button">Read a CSV<input type="file" id="read-csv" accept=".csv,text/csv"></label>
+      </div>
+    </section>
+    <section class="card no-print" aria-labelledby="track-title">
+      <h2 id="track-title">On-time results from Delivery and Material Tracker</h2>
+      <p class="hint">Save the lines as CSV there and read that file here. It fills in on-time delivery for suppliers with the same name, and changes nothing else.</p>
+      <div class="actions"><label class="file-button">Read on-time results<input type="file" id="read-track" accept=".csv,text/csv"></label></div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+    <section class="card" aria-labelledby="name-title">
+      <h2 id="name-title">Comparison</h2>
+      <form id="name-form" novalidate>
+        <div class="field"><label for="name">Name, shown above the score</label><input id="name" type="text" autocomplete="off" maxlength="80" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <div class="actions"><button type="submit">Save the name</button></div>
+      </form>
+      <p class="hint">Then add suppliers under Suppliers, set your weights under Score, and type the order under Cost.</p>
+    </section>
+    <section class="card" aria-labelledby="where-title">
+      <h2 id="where-title">Your entries</h2>
+      <p id="where"></p>
+      <div class="actions"><button type="button" id="delete-all">Delete everything</button></div>
+    </section>
+    <button type="button" id="see-example" class="link">See the made-up example</button>
+  </section>
+</main>
+<footer>
+  <p>The example is made up. A score supports a decision and doesn’t replace one.</p>
+</footer>
+</body>
+</html>

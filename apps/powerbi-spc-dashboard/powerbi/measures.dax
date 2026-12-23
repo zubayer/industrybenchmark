@@ -1,0 +1,186 @@
+// Power BI Control Chart Dashboard: all measures, then two checks.
+// Paste this whole file into DAX query view and select Run.
+// If every row of the first result says OK, select "Update model with changes".
+DEFINE
+    // ---------- Page 1: defects ----------
+
+    /// Units inspected.
+    MEASURE inspections[Units Inspected] = SUM(inspections[units_inspected])
+
+    /// Units that failed inspection.
+    MEASURE inspections[Units Defective] = SUM(inspections[units_defective])
+
+    /// Share of inspected units that failed. Totals are divided last, so busy days count for more.
+    MEASURE inspections[Defect Rate] = DIVIDE([Units Defective], [Units Inspected])
+
+    /// Days used to set the control limits. Both control charts use the same number.
+    MEASURE inspections[Baseline Days] = 60
+
+    /// Center line of the p chart: the defect rate over the baseline days, whatever day is plotted.
+    MEASURE inspections[Defect Rate Center Line] =
+        VAR LastBaselineDay = [Baseline Days]
+        RETURN
+            CALCULATE(
+                [Defect Rate],
+                FILTER(ALL('calendar'), 'calendar'[day_no] <= LastBaselineDay)
+            )
+
+    /// Upper control limit: center line plus 3 standard errors for that day's sample size.
+    MEASURE inspections[Defect Rate Upper Limit] =
+        VAR CenterRate = [Defect Rate Center Line]
+        VAR StandardError = SQRT(DIVIDE(CenterRate * (1 - CenterRate), [Units Inspected]))
+        RETURN
+            IF([Units Inspected] > 0, MIN(1, CenterRate + 3 * StandardError))
+
+    /// Lower control limit, never below zero.
+    MEASURE inspections[Defect Rate Lower Limit] =
+        VAR CenterRate = [Defect Rate Center Line]
+        VAR StandardError = SQRT(DIVIDE(CenterRate * (1 - CenterRate), [Units Inspected]))
+        RETURN
+            IF([Units Inspected] > 0, MAX(0, CenterRate - 3 * StandardError))
+
+    /// How many of the days shown have a defect rate beyond the control limits.
+    MEASURE inspections[Defect Days Outside Limits] =
+        SUMX(
+            VALUES('calendar'[date]),
+            VAR Rate = [Defect Rate]
+            RETURN
+                IF(
+                    NOT ISBLANK(Rate)
+                        && (Rate > [Defect Rate Upper Limit] || Rate < [Defect Rate Lower Limit]),
+                    1,
+                    0
+                )
+        )
+
+    // ---------- Page 2: shaft diameter ----------
+
+    /// Average shaft diameter in millimeters.
+    MEASURE measurements[Mean Diameter] = AVERAGE(measurements[diameter_mm])
+
+    /// Shafts measured. The chart needs it to know the subgroup size.
+    MEASURE measurements[Samples Measured] = COUNT(measurements[diameter_mm])
+
+    /// Sample standard deviation (n - 1). Power BI's own "Standard deviation" option divides by n, so it reads too low here.
+    MEASURE measurements[Diameter SD] = STDEV.S(measurements[diameter_mm])
+
+    /// Center line of the xbar chart: the mean over the baseline days.
+    MEASURE measurements[Diameter Center Line] =
+        VAR LastBaselineDay = [Baseline Days]
+        RETURN
+            CALCULATE(
+                [Mean Diameter],
+                FILTER(ALL('calendar'), 'calendar'[day_no] <= LastBaselineDay)
+            )
+
+    /// Average of the daily standard deviations over the baseline days.
+    MEASURE measurements[Diameter Baseline SD] =
+        VAR LastBaselineDay = [Baseline Days]
+        RETURN
+            CALCULATE(
+                AVERAGEX(VALUES('calendar'[date]), [Diameter SD]),
+                FILTER(ALL('calendar'), 'calendar'[day_no] <= LastBaselineDay)
+            )
+
+    /// Distance from the center line to each limit. The c4 constant corrects the bias of a small-sample SD.
+    MEASURE measurements[Diameter Limit Width] =
+        VAR SampleSize = [Samples Measured]
+        VAR BiasConstant =
+            SWITCH(
+                SampleSize,
+                5, 0.9399856,
+                10, 0.9726593,
+                DIVIDE(4 * (SampleSize - 1), 4 * SampleSize - 3)
+            )
+        RETURN
+            DIVIDE(3 * [Diameter Baseline SD], BiasConstant * SQRT(SampleSize))
+
+    /// Upper control limit of the daily mean.
+    MEASURE measurements[Diameter Upper Limit] =
+        IF([Samples Measured] > 1, [Diameter Center Line] + [Diameter Limit Width])
+
+    /// Lower control limit of the daily mean.
+    MEASURE measurements[Diameter Lower Limit] =
+        IF([Samples Measured] > 1, [Diameter Center Line] - [Diameter Limit Width])
+
+    /// How many of the days shown have a mean diameter beyond the control limits.
+    MEASURE measurements[Diameter Days Outside Limits] =
+        SUMX(
+            VALUES('calendar'[date]),
+            VAR DayMean = [Mean Diameter]
+            RETURN
+                IF(
+                    NOT ISBLANK(DayMean)
+                        && (DayMean > [Diameter Upper Limit] || DayMean < [Diameter Lower Limit]),
+                    1,
+                    0
+                )
+        )
+
+    // ---------- Page 3: downtime ----------
+
+    /// Minutes of downtime.
+    MEASURE downtime[Total Downtime] = SUM(downtime[minutes])
+
+    /// The same downtime in hours.
+    MEASURE downtime[Downtime Hours] = DIVIDE([Total Downtime], 60)
+
+    /// A cause's share of the downtime of all causes shown.
+    MEASURE downtime[Downtime Share] =
+        DIVIDE(
+            [Total Downtime],
+            CALCULATE([Total Downtime], ALLSELECTED(downtime[cause]))
+        )
+
+    /// Running share for the Pareto: this cause plus every larger one.
+    MEASURE downtime[Cumulative Downtime Share] =
+        VAR ThisCause = [Total Downtime]
+        VAR ThisAndLarger =
+            SUMX(
+                FILTER(ALLSELECTED(downtime[cause]), [Total Downtime] >= ThisCause),
+                [Total Downtime]
+            )
+        RETURN
+            IF(
+                NOT ISBLANK(ThisCause),
+                DIVIDE(
+                    ThisAndLarger,
+                    CALCULATE([Total Downtime], ALLSELECTED(downtime[cause]))
+                )
+            )
+
+// ---------- Checks (written by scripts/build_docs.py) ----------
+
+// Result 1: every row should say OK.
+EVALUATE
+VAR Checks =
+    UNION(
+        ROW("No", 1, "Check", "Units inspected, both lines", "Power BI", 1.0 * [Units Inspected], "Expected", 110989.0),
+        ROW("No", 2, "Check", "Units defective, both lines", "Power BI", 1.0 * [Units Defective], "Expected", 3095.0),
+        ROW("No", 3, "Check", "Defect rate center line, line A", "Power BI", 1.0 * CALCULATE([Defect Rate Center Line], inspections[line] = "A"), "Expected", 0.023434),
+        ROW("No", 4, "Check", "Defect rate center line, line B", "Power BI", 1.0 * CALCULATE([Defect Rate Center Line], inspections[line] = "B"), "Expected", 0.026888),
+        ROW("No", 5, "Check", "Defect rate upper limit, line B, day 91", "Power BI", 1.0 * CALCULATE([Defect Rate Upper Limit], inspections[line] = "B", 'calendar'[day_no] = 91), "Expected", 0.048676),
+        ROW("No", 6, "Check", "Defect rate lower limit, line B, day 91", "Power BI", 1.0 * CALCULATE([Defect Rate Lower Limit], inspections[line] = "B", 'calendar'[day_no] = 91), "Expected", 0.005099),
+        ROW("No", 7, "Check", "Days outside the defect limits, line A", "Power BI", 1.0 * CALCULATE([Defect Days Outside Limits], inspections[line] = "A"), "Expected", 1.0),
+        ROW("No", 8, "Check", "Days outside the defect limits, line B", "Power BI", 1.0 * CALCULATE([Defect Days Outside Limits], inspections[line] = "B"), "Expected", 16.0),
+        ROW("No", 9, "Check", "Diameter center line, line A", "Power BI", 1.0 * CALCULATE([Diameter Center Line], measurements[line] = "A"), "Expected", 25.000930),
+        ROW("No", 10, "Check", "Diameter center line, line B", "Power BI", 1.0 * CALCULATE([Diameter Center Line], measurements[line] = "B"), "Expected", 24.999790),
+        ROW("No", 11, "Check", "Diameter upper limit, line B", "Power BI", 1.0 * CALCULATE([Diameter Upper Limit], measurements[line] = "B", 'calendar'[day_no] = 1), "Expected", 25.013935),
+        ROW("No", 12, "Check", "Diameter lower limit, line B", "Power BI", 1.0 * CALCULATE([Diameter Lower Limit], measurements[line] = "B", 'calendar'[day_no] = 1), "Expected", 24.985645),
+        ROW("No", 13, "Check", "Days outside the diameter limits, line A", "Power BI", 1.0 * CALCULATE([Diameter Days Outside Limits], measurements[line] = "A"), "Expected", 0.0),
+        ROW("No", 14, "Check", "Days outside the diameter limits, line B", "Power BI", 1.0 * CALCULATE([Diameter Days Outside Limits], measurements[line] = "B"), "Expected", 25.0),
+        ROW("No", 15, "Check", "Downtime minutes, both lines", "Power BI", 1.0 * [Total Downtime], "Expected", 21959.0)
+    )
+RETURN
+    ADDCOLUMNS(Checks, "Result", IF(ABS([Power BI] - [Expected]) < 0.00001, "OK", "LOOK"))
+ORDER BY [No]
+
+// Result 2: the Pareto table for page 3. Compare it with docs/BUILD_ON_PC.md.
+EVALUATE
+SUMMARIZECOLUMNS(
+    downtime[cause],
+    "Minutes", [Total Downtime],
+    "Share", [Downtime Share],
+    "Running share", [Cumulative Downtime Share]
+)
+ORDER BY [Minutes] DESC

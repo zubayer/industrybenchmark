@@ -1,0 +1,9 @@
+Department,A x,A y,B x,B y
+Stores,20,20,20,20
+Cutting,60,60,60,20
+Drilling,100,20,100,20
+Welding,140,60,140,20
+Painting,60,20,140,60
+Assembly,20,60,60,60
+Inspection,100,60,20,60
+Packing,140,20,100,60

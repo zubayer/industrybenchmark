@@ -1,0 +1,6 @@
+# Power BI files stay off this repository. A .pbix can carry the GPL-3.0 visual inside it.
+*.pbix
+*.pbit
+*.pbiviz
+__pycache__/
+.DS_Store

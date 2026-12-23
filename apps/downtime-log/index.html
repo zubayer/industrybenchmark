@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Log machine stops from a phone and see OEE, MTBF, MTTR and a downtime Pareto. Works offline.">
+<meta name="apple-mobile-web-app-title" content="Downtime Log">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
+<title>Downtime Log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="vendor/chart-4.6.3.umd.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Downtime Log</h1>
+  <p>Log machine stops as they happen and see what they cost in OEE (Overall Equipment Effectiveness).</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1">Log</button>
+    <button type="button" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </div>
+
+  <section role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden>
+    <form id="shift-form" novalidate>
+      <div class="columns">
+        <div>
+          <section class="card" aria-labelledby="shift-title">
+            <h2 id="shift-title">Shift</h2>
+            <div class="pair">
+              <div class="field"><label for="machine">Machine</label><select id="machine" aria-describedby="machine-error"></select><p class="error" id="machine-error" hidden></p></div>
+              <div class="field"><label for="shift">Shift</label><select id="shift" aria-describedby="shift-error"></select><p class="error" id="shift-error" hidden></p></div>
+            </div>
+            <div class="field"><label for="date">Day the shift started</label><input id="date" type="date" aria-describedby="date-error"><p class="error" id="date-error" hidden></p></div>
+            <div class="pair">
+              <div class="field"><label for="minutes">Shift length, breaks included (minutes)</label><input id="minutes" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="minutes-error"><p class="error" id="minutes-error" hidden></p></div>
+              <div class="field"><label for="idealSeconds">Ideal cycle time (seconds per part)</label><input id="idealSeconds" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="idealSeconds-error"><p class="error" id="idealSeconds-error" hidden></p></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="stops-title">
+            <h2 id="stops-title">Stops</h2>
+            <div id="open-stop" class="open-stop" hidden>
+              <p id="open-stop-text"></p>
+              <button type="button" id="running" class="big primary">Running again</button>
+            </div>
+            <fieldset class="reasons"><legend>Why did it stop?</legend><div id="reason-buttons"></div></fieldset>
+            <p class="error" id="stop-error" role="alert" hidden></p>
+            <div id="add-stop">
+              <button type="button" id="stopped" class="big primary">It just stopped</button>
+              <p class="or">or add a stop that is over</p>
+              <div class="stop-fields">
+                <div class="field"><label for="stop-minutes">Minutes</label><input id="stop-minutes" type="text" inputmode="decimal" autocomplete="off" maxlength="8" aria-describedby="stop-error"></div>
+                <div class="field"><label for="stop-start">or from</label><input id="stop-start" type="time" aria-describedby="stop-error"></div>
+                <div class="field"><label for="stop-end">to</label><input id="stop-end" type="time" aria-describedby="stop-error"></div>
+              </div>
+              <button type="button" id="add" class="big">Add this stop</button>
+            </div>
+            <ul id="stops" class="rows" aria-label="Stops in this shift"></ul>
+            <p class="error" id="stops-error" hidden></p>
+          </section>
+        </div>
+
+        <div>
+          <section class="card" aria-labelledby="count-title">
+            <h2 id="count-title">Parts</h2>
+            <div class="pair">
+              <div class="field"><label for="total">All parts made</label><input id="total" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="total-error"><p class="error" id="total-error" hidden></p></div>
+              <div class="field"><label for="good">Good parts</label><input id="good" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="good-error"><p class="error" id="good-error" hidden></p></div>
+            </div>
+            <p id="preview" class="preview"></p>
+            <p class="notice quiet" id="preview-problem" hidden></p>
+            <div class="actions">
+              <button type="submit" id="save" class="big primary">Save this shift</button>
+              <button type="button" id="discard">Clear the form</button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="logged-title">
+            <h2 id="logged-title">Logged shifts</h2>
+            <p class="hint" id="logged-empty">None yet. The first one you save shows up here.</p>
+            <ul id="logged" class="rows"></ul>
+            <button type="button" id="more" class="link" hidden>Show more</button>
+          </section>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
+    <p class="notice" id="example-note" hidden></p>
+    <div class="filters" role="group" aria-label="Show">
+      <div class="field"><label for="filter-machine">Machine</label><select id="filter-machine"></select></div>
+      <div class="field"><label for="filter-shift">Shift</label><select id="filter-shift"></select></div>
+      <div class="field"><label for="filter-days">Dates</label><select id="filter-days"><option value="">All</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+    </div>
+    <p class="notice" id="nothing" hidden>No logged shifts match these choices.</p>
+    <div id="results">
+      <p class="answer" id="answer"></p>
+      <p class="answer-note" id="answer-note"></p>
+      <p class="notice" id="check-data" hidden></p>
+      <dl class="tiles" id="tiles"></dl>
+      <div class="columns even">
+        <section class="card" aria-labelledby="pareto-title">
+          <h2 id="pareto-title">What stops the machines</h2>
+          <p class="hint" id="pareto-hint"></p>
+          <div class="chart-box" id="pareto-box"><canvas id="pareto-chart" role="img" aria-labelledby="pareto-title" aria-describedby="pareto-hint"></canvas></div>
+          <div class="scroll"><table id="pareto-table"></table></div>
+        </section>
+        <section class="card" aria-labelledby="trend-title">
+          <h2 id="trend-title">OEE by day</h2>
+          <p class="hint" id="trend-hint"></p>
+          <div class="chart-box" id="trend-box"><canvas id="trend-chart" role="img" aria-labelledby="trend-title" aria-describedby="trend-hint"></canvas></div>
+          <div class="scroll"><table id="trend-table"></table></div>
+        </section>
+      </div>
+      <div class="columns even">
+        <section class="card" aria-labelledby="by-machine-title"><h2 id="by-machine-title">By machine</h2><div class="scroll"><table id="by-machine"></table></div></section>
+        <section class="card" aria-labelledby="by-shift-title"><h2 id="by-shift-title">By shift</h2><div class="scroll"><table id="by-shift"></table></div></section>
+      </div>
+      <section class="card" aria-labelledby="export-title">
+        <h2 id="export-title">Take it to Power BI, Tableau or a spreadsheet</h2>
+        <p class="hint">Two tables of the shifts shown above. The shift_id column links them.</p>
+        <div class="actions">
+          <button type="button" id="export-shifts">Shifts (CSV)</button>
+          <button type="button" id="export-stops">Stops (CSV)</button>
+        </div>
+      </section>
+    </div>
+    <button type="button" id="toggle-example" class="link" hidden></button>
+    <details class="card">
+      <summary>How the numbers are worked out</summary>
+      <ul>
+        <li><strong>Planned production time</strong> is the shift length minus time not scheduled to run, such as breaks.</li>
+        <li><strong>Run time</strong> is planned production time minus every other stop, planned or not. A changeover counts, because the machine could have been making parts.</li>
+        <li><strong>Availability</strong> is run time ÷ planned production time.</li>
+        <li><strong>Performance</strong> is ideal cycle time × all parts ÷ run time. Stops too short to log show up here.</li>
+        <li><strong>Quality</strong> is good parts ÷ all parts.</li>
+        <li><strong>OEE</strong> is availability × performance × quality.</li>
+        <li><strong>MTBF</strong> (mean time between failures) is run time ÷ number of breakdowns.</li>
+        <li><strong>MTTR</strong> (mean time to repair) is breakdown minutes ÷ number of breakdowns. It runs from the stop until the machine runs again, so waiting for a technician or a part is included.</li>
+        <li><strong>Several shifts together:</strong> minutes and parts are added first, then divided. Averaging the percentages would give a short shift the same weight as a long one. Across machines, each part counts by its ideal cycle time.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+    <section class="card" aria-labelledby="machines-title"><h2 id="machines-title">Machines</h2><ul id="list-machines" class="setup-list"></ul><button type="button" id="add-machines">Add a machine</button></section>
+    <section class="card" aria-labelledby="shifts-title"><h2 id="shifts-title">Shifts</h2><ul id="list-shifts" class="setup-list"></ul><button type="button" id="add-shifts">Add a shift</button></section>
+    <section class="card" aria-labelledby="reasons-title"><h2 id="reasons-title">Stop reasons</h2>
+      <p class="hint">Use “Not scheduled to run” for time nobody planned to make parts, such as breaks: it leaves OEE alone. Every other stop lowers availability, and only breakdowns count in MTBF and MTTR.</p>
+      <ul id="list-reasons" class="setup-list"></ul><button type="button" id="add-reasons">Add a reason</button></section>
+    <p class="hint">A new name also changes in shifts already logged. Other changes here only affect shifts you log from now on.</p>
+    <section class="card" aria-labelledby="backup-title">
+      <h2 id="backup-title">Your entries</h2>
+      <p id="where"></p>
+      <p class="hint" id="offline"></p>
+      <div class="actions">
+        <button type="button" id="backup" class="primary">Back up</button>
+        <label class="file-button">Restore a backup<input type="file" id="restore" accept=".json,application/json"></label>
+        <button type="button" id="delete-all">Delete everything</button>
+      </div>
+    </section>
+    <details class="card" id="install">
+      <summary>Put it on an iPhone home screen</summary>
+      <ol>
+        <li>Open this page in Safari, tap the Share button, then <strong>Add to Home Screen</strong>.</li>
+        <li>Open Downtime Log from the new icon once while online. After that it opens without a connection.</li>
+        <li>Log from the icon only. It keeps its own entries, apart from the ones in Safari. To move entries over, back up in Safari and restore in the app.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+<footer>
+  <p>The example numbers are made up. Charts by <a href="https://www.chartjs.org">Chart.js</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Read a short situation, pick the right Lean Six Sigma tool, and see why. 50 made-up situations, works offline.">
+<meta name="apple-mobile-web-app-title" content="Test Picker">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
+<title>Green Belt Test Picker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Green Belt Test Picker</h1>
+  <p>Read a situation, pick the tool, see why.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This quiz runs in your browser and needs JavaScript turned on.</p></noscript>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="true">Practice</button>
+    <button type="button" role="tab" id="tab-helper" aria-controls="panel-helper" aria-selected="false" tabindex="-1">Helper</button>
+    <button type="button" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1">Progress</button>
+    <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Tools</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <section role="tabpanel" id="panel-practice" aria-labelledby="tab-practice">
+    <div id="start">
+      <p class="answer" id="start-answer"></p>
+      <p class="answer-note" id="start-note"></p>
+      <div class="card">
+        <div class="field"><label for="topic">Topic</label><select id="topic"></select></div>
+        <div class="actions"><button type="button" id="start-round" class="big primary">Start</button><button type="button" id="start-missed" hidden></button></div>
+      </div>
+    </div>
+    <div id="question" hidden>
+      <p class="kicker" id="q-count"></p>
+      <progress id="q-bar" aria-hidden="true"></progress>
+      <div class="card">
+        <p id="q-setting"></p>
+        <div class="scroll"><table id="q-data"></table></div>
+        <p class="hint" id="q-data-note"></p>
+        <h2 id="q-ask" tabindex="-1"></h2>
+        <div id="q-options" class="options" role="group" aria-labelledby="q-ask"></div>
+      </div>
+      <div id="feedback" hidden>
+        <h2 id="f-verdict" class="answer" tabindex="-1"></h2>
+        <p class="answer-note" id="f-why"></p>
+        <p class="answer-note" id="f-pick"></p>
+        <div class="actions"><button type="button" id="next" class="big primary"></button></div>
+        <section class="card first" id="f-picture-card" aria-labelledby="f-picture-title">
+          <h3 id="f-picture-title">What it looks like</h3>
+          <div id="f-picture"></div>
+        </section>
+        <section class="card" aria-labelledby="f-wrong-title">
+          <h3 id="f-wrong-title"></h3>
+          <ul id="f-wrong" class="rows"></ul>
+        </section>
+        <details class="card"><summary>How the analysis goes</summary><ol id="f-steps"></ol></details>
+        <details class="card"><summary>The questions that lead there</summary><dl id="f-path"></dl></details>
+        <section class="card" aria-labelledby="f-say-title">
+          <h3 id="f-say-title">How to say it in an interview</h3>
+          <p id="f-say"></p>
+        </section>
+      </div>
+      <p><button type="button" id="stop" class="link">Stop this round</button></p>
+    </div>
+    <div id="result" hidden>
+      <h2 class="answer" id="r-answer" tabindex="-1"></h2>
+      <p class="answer-note" id="r-note"></p>
+      <ul id="r-list" class="rows card"></ul>
+      <div class="actions"><button type="button" id="r-review" class="big primary"></button><button type="button" id="r-again">Choose the next round</button></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-helper" aria-labelledby="tab-helper" hidden>
+    <p class="answer">Which tool fits your own question?</p>
+    <p class="answer-note">Answer a few short questions. These are the ones to ask yourself in an interview too.</p>
+    <dl id="h-path" class="card" hidden></dl>
+    <div class="card" id="h-card" aria-live="polite">
+      <h2 id="h-text" tabindex="-1"></h2>
+      <p id="h-body" hidden></p>
+      <div id="h-options" class="options"></div>
+      <div id="h-tool" hidden></div>
+    </div>
+    <div class="actions"><button type="button" id="h-back" hidden>One step back</button><button type="button" id="h-reset" hidden>Start again</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-progress" aria-labelledby="tab-progress" hidden>
+    <p class="answer" id="p-answer"></p>
+    <p class="answer-note" id="p-note"></p>
+    <section class="card" aria-labelledby="p-topics-title">
+      <h2 id="p-topics-title">Topics</h2>
+      <table id="p-topics" class="bars"></table>
+      <p class="hint">Counts each question once, by your last answer. A few answers per topic are a hint about where to look, not a measurement of what you know.</p>
+    </section>
+    <section class="card" id="p-mix-card" aria-labelledby="p-mix-title">
+      <h2 id="p-mix-title">What you mixed up</h2>
+      <ul id="p-mix" class="rows"></ul>
+    </section>
+    <section class="card" aria-labelledby="p-file-title">
+      <h2 id="p-file-title">Your progress as a file</h2>
+      <p class="hint">Save your answers and your own words as CSV. You can open the file in a spreadsheet, or read it on another device to go on there. Reading a file adds to what is here. Your own words here stay as they are.</p>
+      <div class="actions">
+        <button type="button" id="save-csv">Save as CSV</button>
+        <label class="file-button">Read a CSV<input type="file" id="read-csv" accept=".csv,text/csv"></label>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="p-where-title">
+      <h2 id="p-where-title">Where it is kept</h2>
+      <p id="where"></p>
+      <p id="offline"></p>
+      <div class="actions"><button type="button" id="delete-all">Delete everything</button></div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+    <p class="answer">18 tools, and when to use each</p>
+    <p class="answer-note">Open one, read it, then write it in your own words. If you can explain it simply, you can explain it in an interview.</p>
+    <div id="tools"></div>
+  </section>
+</main>
+<footer>
+  <p>All situations and numbers are made up. This is practice for choosing tools. It is not an exam and isn’t connected to any certificate.</p>
+</footer>
+</body>
+</html>

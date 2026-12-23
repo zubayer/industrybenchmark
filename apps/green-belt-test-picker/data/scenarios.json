@@ -1,0 +1,4187 @@
+[
+ {
+  "id": "bottle-fill",
+  "setting": "A line fills water bottles labeled 500 mL. You take 12 bottles from today’s run and measure each one.",
+  "ask": "Is the line’s average fill different from 500 mL?",
+  "data": {
+   "head": [
+    "Bottle",
+    "Fill, mL"
+   ],
+   "rows": [
+    [
+     1,
+     498.2
+    ],
+    [
+     2,
+     501.1
+    ],
+    [
+     3,
+     497.6
+    ],
+    [
+     4,
+     499.0
+    ],
+    [
+     5,
+     496.8
+    ],
+    [
+     6,
+     500.3
+    ],
+    [
+     7,
+     498.9
+    ],
+    [
+     8,
+     497.4
+    ],
+    [
+     9,
+     499.6
+    ],
+    [
+     10,
+     498.1
+    ],
+    [
+     11,
+     500.0
+    ],
+    [
+     12,
+     497.8
+    ]
+   ]
+  },
+  "answer": "t1",
+  "why": "There is one group of measurements and one fixed number to compare its average with. The 500 mL is a target, not a second sample. The spread of the process isn’t known, so it is estimated from the 12 bottles, and that is what makes it a t-test.",
+  "wrong": {
+   "t2": "It compares the averages of two samples. There is only one sample here: 500 mL is a fixed number.",
+   "cap": "It says how well single bottles meet specification limits. No limits are given, and the question is about the average.",
+   "p1": "It needs items that pass or fail. These are measured volumes, and turning them into pass or fail throws information away."
+  },
+  "steps": [
+   "Plot the 12 values and look for outliers. The values should be roughly bell-shaped.",
+   "Average = 498.7 mL, standard deviation = 1.31 mL.",
+   "The average is 1.3 mL below the target. t = −3.35 with 11 degrees of freedom, p = 0.006.",
+   "At the 5% level the average is different from 500 mL: the line fills a little too low."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "1"
+  },
+  "plot": {
+   "type": "dots",
+   "unit": "mL",
+   "groups": [
+    {
+     "name": "Bottles",
+     "values": [
+      498.2,
+      501.1,
+      497.6,
+      499.0,
+      496.8,
+      500.3,
+      498.9,
+      497.4,
+      499.6,
+      498.1,
+      500.0,
+      497.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "name": "Target",
+     "at": 500
+    }
+   ]
+  }
+ },
+ {
+  "id": "standard-time",
+  "setting": "The work standard for a station is 42 seconds per cycle. You time 20 cycles, picked at random over a week.",
+  "ask": "Is the true average cycle time now above the 42-second standard?",
+  "data": {
+   "head": [
+    "",
+    "Cycle time"
+   ],
+   "rows": [
+    [
+     "Cycles timed",
+     20
+    ],
+    [
+     "Average",
+     "43.6 s"
+    ],
+    [
+     "Standard deviation",
+     "2.9 s"
+    ]
+   ]
+  },
+  "answer": "t1",
+  "why": "One sample of measured times is compared with one fixed number, the standard. The question is about the average, so a t-test on one sample fits. Because you only ask about “above”, the test is one-sided.",
+  "wrong": {
+   "paired": "It needs two measurements that belong together, such as before and after. Each cycle was timed once.",
+   "imr": "It shows whether the times are steady from cycle to cycle. That is worth a look first, but it doesn’t test the average against 42.",
+   "reg": "It needs a second measured quantity that could explain the time. Only the time was recorded."
+  },
+  "steps": [
+   "Plot the times in order first, to see that they are steady.",
+   "The gap is 43.6 − 42 = 1.6 s. The standard error is 2.9 ÷ √20 = 0.648 s.",
+   "t = 1.6 ÷ 0.648 = 2.47 with 19 degrees of freedom, one-sided p = 0.012.",
+   "The average is above the standard. Ask next whether 1.6 s matters for the daily plan."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "1"
+  }
+ },
+ {
+  "id": "steel-strength",
+  "setting": "A supplier’s data sheet says its steel has an average tensile strength of 350 MPa. Your lab takes 8 pieces at random from the delivery and tests them.",
+  "ask": "Do these eight results show that the delivery’s true average is below 350 MPa?",
+  "data": {
+   "head": [
+    "Piece",
+    "Strength, MPa"
+   ],
+   "rows": [
+    [
+     1,
+     341
+    ],
+    [
+     2,
+     352
+    ],
+    [
+     3,
+     347
+    ],
+    [
+     4,
+     338
+    ],
+    [
+     5,
+     355
+    ],
+    [
+     6,
+     344
+    ],
+    [
+     7,
+     349
+    ],
+    [
+     8,
+     340
+    ]
+   ]
+  },
+  "answer": "t1",
+  "why": "One sample is compared with one claimed value, and strength is a measurement. That is a 1-sample t-test, one-sided because only “below” matters. Choose that before you see the data.",
+  "wrong": {
+   "t2": "You would need a sample from a second supplier or delivery. The 350 MPa is a claim, not a sample.",
+   "var": "It compares how much groups vary. The claim is about the average.",
+   "cap": "It asks whether single pieces stay within specification limits. Here the claim is about the average, and no limits are given."
+  },
+  "steps": [
+   "Average = 345.75 MPa, standard deviation = 6.04 MPa, 8 pieces.",
+   "t = −1.99 with 7 degrees of freedom, one-sided p = 0.043.",
+   "At the 5% level the average is below 350 MPa.",
+   "It is close: the one-sided 95% upper bound is 349.8 MPa, just under 350. Test more pieces before you accuse the supplier."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "1"
+  },
+  "plot": {
+   "type": "dots",
+   "unit": "MPa",
+   "groups": [
+    {
+     "name": "Pieces",
+     "values": [
+      341,
+      352,
+      347,
+      338,
+      355,
+      344,
+      349,
+      340
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "name": "Claim",
+     "at": 350
+    }
+   ]
+  }
+ },
+ {
+  "id": "two-adhesives",
+  "setting": "You compare two adhesives. Eight parts are glued with A and eight other parts with B, and each part’s pull strength is measured once.",
+  "ask": "Do the two adhesives differ in average pull strength?",
+  "data": {
+   "head": [
+    "Adhesive A, N",
+    "Adhesive B, N"
+   ],
+   "rows": [
+    [
+     61.3,
+     57.3
+    ],
+    [
+     58.9,
+     60.2
+    ],
+    [
+     63.4,
+     56.1
+    ],
+    [
+     60.1,
+     58.8
+    ],
+    [
+     62.7,
+     59.4
+    ],
+    [
+     59.5,
+     55.9
+    ],
+    [
+     61.8,
+     58.1
+    ],
+    [
+     60.6,
+     57.0
+    ]
+   ],
+   "note": "The rows only save space. A part on the left has nothing to do with the part beside it."
+  },
+  "answer": "t2",
+  "why": "Two separate groups of parts are compared, and the result is a measurement. Different parts were used, so no value in A belongs to a value in B. That makes it a 2-sample t-test.",
+  "wrong": {
+   "paired": "It needs pairs, such as the same part measured twice. These are 16 different parts.",
+   "chi": "It works on counts in categories. Pull strength is measured.",
+   "var": "It would compare how much the strengths vary. The question is about the averages."
+  },
+  "steps": [
+   "Plot both groups side by side and look at shape and outliers.",
+   "Averages: A = 61.04 N, B = 57.85 N. Standard deviations: 1.56 and 1.55 N.",
+   "Without assuming equal spread (Welch’s version): t = 4.10, about 14 degrees of freedom, p = 0.001.",
+   "The averages differ: A holds more. With only two groups a one-way ANOVA would ask the same question."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "no"
+  },
+  "plot": {
+   "type": "dots",
+   "unit": "N",
+   "groups": [
+    {
+     "name": "A",
+     "values": [
+      61.3,
+      58.9,
+      63.4,
+      60.1,
+      62.7,
+      59.5,
+      61.8,
+      60.6
+     ]
+    },
+    {
+     "name": "B",
+     "values": [
+      57.3,
+      60.2,
+      56.1,
+      58.8,
+      59.4,
+      55.9,
+      58.1,
+      57.0
+     ]
+    }
+   ],
+   "lines": []
+  }
+ },
+ {
+  "id": "new-fixture",
+  "setting": "Assembly times are compared for an old and a new fixture. The units built on one fixture are not the units built on the other. The two groups have different sizes, and the old fixture’s times vary much more.",
+  "ask": "Is the average assembly time different with the new fixture?",
+  "data": {
+   "head": [
+    "",
+    "Old fixture",
+    "New fixture"
+   ],
+   "rows": [
+    [
+     "Units",
+     14,
+     10
+    ],
+    [
+     "Average, s",
+     74.2,
+     69.5
+    ],
+    [
+     "Standard deviation, s",
+     6.1,
+     2.4
+    ]
+   ]
+  },
+  "answer": "t2",
+  "why": "Two independent groups are compared on a measured average, so this is still a 2-sample t-test. The very different spreads only change which version you use: Welch’s, which doesn’t assume equal spread. Group sizes don’t have to match.",
+  "wrong": {
+   "paired": "It would need the same unit built on both fixtures. The units are different, and 14 can’t be paired with 10.",
+   "p2": "It compares two pass or fail rates. Time is measured, not passed or failed.",
+   "var": "It would compare the spreads. They do look different, but the question is about the average."
+  },
+  "steps": [
+   "Compare the spreads first: 6.1 s against 2.4 s. Don’t pool them.",
+   "Standard error = √(6.1² ÷ 14 + 2.4² ÷ 10) = 1.80 s.",
+   "Welch’s t = (74.2 − 69.5) ÷ 1.80 = 2.61, about 18 degrees of freedom, p = 0.018.",
+   "The new fixture is faster on average, and its times look steadier too."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "two-plants",
+  "setting": "Two plants make the same product. In each plant you pick 20 batches at random from the last quarter, separately from the other plant, and note the energy used.",
+  "ask": "Does average energy per batch differ between the plants?",
+  "data": {
+   "head": [
+    "",
+    "Plant 1",
+    "Plant 2"
+   ],
+   "rows": [
+    [
+     "Batches",
+     20,
+     20
+    ],
+    [
+     "Average, kWh",
+     212,
+     205
+    ],
+    [
+     "Standard deviation, kWh",
+     14,
+     13
+    ]
+   ]
+  },
+  "answer": "t2",
+  "why": "Energy is measured, and the 20 batches of one plant were picked separately from the 20 of the other. Equal sample sizes don’t make data paired. So the averages of two independent groups are compared with a 2-sample t-test.",
+  "wrong": {
+   "paired": "Having 20 on both sides isn’t pairing. No batch in plant 1 belongs to a certain batch in plant 2.",
+   "imr": "It follows one process in time order. Here two plants are compared once.",
+   "t1": "It compares one sample with a fixed number. Both averages here come from samples."
+  },
+  "steps": [
+   "Standard error = √(14² ÷ 20 + 13² ÷ 20) = 4.27 kWh.",
+   "t = 7 ÷ 4.27 = 1.64, about 38 degrees of freedom, p = 0.110.",
+   "At the 5% level a difference is not shown. That is not proof that the plants are equal.",
+   "If a 7 kWh gap would matter, work out how many batches you need to see it."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "two-gauges",
+  "setting": "You check whether two gauges read the same. The same 10 shafts are measured once with each gauge.",
+  "ask": "Do the gauges differ on average?",
+  "data": {
+   "head": [
+    "Shaft",
+    "Gauge A, mm",
+    "Gauge B, mm"
+   ],
+   "rows": [
+    [
+     1,
+     "20.012",
+     "20.015"
+    ],
+    [
+     2,
+     "20.005",
+     "20.006"
+    ],
+    [
+     3,
+     "19.998",
+     "20.002"
+    ],
+    [
+     4,
+     "20.021",
+     "20.023"
+    ],
+    [
+     5,
+     "20.009",
+     "20.012"
+    ],
+    [
+     6,
+     "20.015",
+     "20.015"
+    ],
+    [
+     7,
+     "19.994",
+     "19.998"
+    ],
+    [
+     8,
+     "20.018",
+     "20.020"
+    ],
+    [
+     9,
+     "20.003",
+     "20.006"
+    ],
+    [
+     10,
+     "20.010",
+     "20.012"
+    ]
+   ]
+  },
+  "answer": "paired",
+  "why": "Each shaft gives two readings that belong together. Taking the difference for each shaft removes the size differences between shafts, so a small gauge difference can be seen. That is a paired t-test.",
+  "wrong": {
+   "t2": "It treats the readings as 20 unrelated ones. The shafts differ from each other more than the gauges do, and that would hide the gauge difference.",
+   "corr": "Two gauges can move together perfectly and still differ by a fixed amount. A high correlation doesn’t mean they agree.",
+   "var": "It compares how much readings vary. The question is whether one gauge reads higher."
+  },
+  "steps": [
+   "Work out B − A for every shaft. These 10 differences are the data.",
+   "Average difference = 2.4 µm, standard deviation of the differences = 1.26 µm.",
+   "t = 2.4 ÷ (1.26 ÷ √10) = 6.00 with 9 degrees of freedom, p is below 0.001.",
+   "Gauge B reads higher, by about 2.4 µm. This checks the average offset only, so look at the spread of the differences too."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "yes"
+  },
+  "plot": {
+   "type": "pairs",
+   "unit": "mm",
+   "names": [
+    "Gauge A",
+    "Gauge B"
+   ],
+   "pairs": [
+    [
+     20.012,
+     20.015
+    ],
+    [
+     20.005,
+     20.006
+    ],
+    [
+     19.998,
+     20.002
+    ],
+    [
+     20.021,
+     20.023
+    ],
+    [
+     20.009,
+     20.012
+    ],
+    [
+     20.015,
+     20.015
+    ],
+    [
+     19.994,
+     19.998
+    ],
+    [
+     20.018,
+     20.02
+    ],
+    [
+     20.003,
+     20.006
+    ],
+    [
+     20.01,
+     20.012
+    ]
+   ]
+  }
+ },
+ {
+  "id": "training-times",
+  "setting": "Nine operators are timed on a task. After a training day the same nine operators are timed again.",
+  "ask": "Did the average time go down?",
+  "data": {
+   "head": [
+    "Operator",
+    "Before, s",
+    "After, s"
+   ],
+   "rows": [
+    [
+     1,
+     58,
+     54
+    ],
+    [
+     2,
+     64,
+     61
+    ],
+    [
+     3,
+     71,
+     65
+    ],
+    [
+     4,
+     55,
+     55
+    ],
+    [
+     5,
+     62,
+     57
+    ],
+    [
+     6,
+     69,
+     66
+    ],
+    [
+     7,
+     60,
+     58
+    ],
+    [
+     8,
+     66,
+     60
+    ],
+    [
+     9,
+     73,
+     69
+    ]
+   ]
+  },
+  "answer": "paired",
+  "why": "The same person is measured before and after, so the two times form a pair. Some operators are simply faster than others, and pairing takes that out. The test runs on the nine differences.",
+  "wrong": {
+   "t2": "It would mix the differences between people into the comparison. That needs two groups of different people.",
+   "anova": "One-way ANOVA compares separate groups and would ignore that each operator appears twice.",
+   "p2": "It compares pass or fail rates. These are times in seconds."
+  },
+  "steps": [
+   "Work out before − after for each operator.",
+   "Average drop = 3.67 s, standard deviation of the drops = 1.94 s.",
+   "t = 5.68 with 8 degrees of freedom, one-sided p is below 0.001.",
+   "The times went down. Without a group that had no training, practice alone could also explain it."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "yes"
+  },
+  "plot": {
+   "type": "pairs",
+   "unit": "s",
+   "names": [
+    "Before",
+    "After"
+   ],
+   "pairs": [
+    [
+     58,
+     54
+    ],
+    [
+     64,
+     61
+    ],
+    [
+     71,
+     65
+    ],
+    [
+     55,
+     55
+    ],
+    [
+     62,
+     57
+    ],
+    [
+     69,
+     66
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     66,
+     60
+    ],
+    [
+     73,
+     69
+    ]
+   ]
+  }
+ },
+ {
+  "id": "coated-panels",
+  "setting": "Eight steel panels go through a wear test. On each panel one half has coating X and the other half coating Y. Chance decided which half got which. The metal of the panels differs a little.",
+  "ask": "Do the coatings differ in average wear?",
+  "data": {
+   "head": [
+    "Panel",
+    "Coating X, mg",
+    "Coating Y, mg"
+   ],
+   "rows": [
+    [
+     1,
+     12.4,
+     11.1
+    ],
+    [
+     2,
+     15.1,
+     14.2
+    ],
+    [
+     3,
+     9.8,
+     9.9
+    ],
+    [
+     4,
+     13.6,
+     12.0
+    ],
+    [
+     5,
+     11.2,
+     10.4
+    ],
+    [
+     6,
+     14.7,
+     13.1
+    ],
+    [
+     7,
+     10.5,
+     10.1
+    ],
+    [
+     8,
+     12.9,
+     11.8
+    ]
+   ]
+  },
+  "answer": "paired",
+  "why": "Both coatings sit on the same panel, so the two values of a panel share its metal. Comparing them panel by panel removes that variation. Two related measurements per item mean a paired t-test.",
+  "wrong": {
+   "t2": "It fits when X and Y are on different panels. Here every panel carries both.",
+   "chi": "It works on counts in categories. Wear is weighed in milligrams.",
+   "anova": "One-way ANOVA treats the 16 halves as unrelated and leaves the panel differences in the noise."
+  },
+  "steps": [
+   "Work out X − Y for every panel.",
+   "Average difference = 0.95 mg, standard deviation of the differences = 0.59 mg.",
+   "t = 4.57 with 7 degrees of freedom, p = 0.003.",
+   "Coating Y wears less. Because chance picked the halves, the side of the panel can’t explain it."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "2",
+   "paired": "yes"
+  },
+  "plot": {
+   "type": "pairs",
+   "unit": "mg",
+   "names": [
+    "X",
+    "Y"
+   ],
+   "pairs": [
+    [
+     12.4,
+     11.1
+    ],
+    [
+     15.1,
+     14.2
+    ],
+    [
+     9.8,
+     9.9
+    ],
+    [
+     13.6,
+     12.0
+    ],
+    [
+     11.2,
+     10.4
+    ],
+    [
+     14.7,
+     13.1
+    ],
+    [
+     10.5,
+     10.1
+    ],
+    [
+     12.9,
+     11.8
+    ]
+   ]
+  }
+ },
+ {
+  "id": "four-machines",
+  "setting": "Four injection molding machines make the same part. You weigh 10 parts from each machine.",
+  "ask": "Is there any difference in average part weight between the four machines?",
+  "data": {
+   "head": [
+    "Machine",
+    "Parts",
+    "Average, g",
+    "Standard deviation, g"
+   ],
+   "rows": [
+    [
+     1,
+     10,
+     "31.2",
+     "0.9"
+    ],
+    [
+     2,
+     10,
+     "31.9",
+     "1.1"
+    ],
+    [
+     3,
+     10,
+     "31.4",
+     "1.0"
+    ],
+    [
+     4,
+     10,
+     "33.0",
+     "1.0"
+    ]
+   ]
+  },
+  "answer": "anova",
+  "why": "One measured result is compared across four separate groups. One-way ANOVA answers “is any average different?” in a single test. The spreads are similar, which it assumes.",
+  "wrong": {
+   "t2": "Four machines make six pairs. Six tests at 5% each raise the chance of a false alarm well above 5%.",
+   "chi": "It works on counts in categories. Weight is measured.",
+   "paired": "It handles two related measurements per item. Each part was weighed once, on one of four machines."
+  },
+  "steps": [
+   "Check that the parts are independent, each group is roughly bell-shaped, and the spreads are similar.",
+   "F = 6.46 with 3 and 36 degrees of freedom, p = 0.001.",
+   "At least one machine’s average is different. ANOVA doesn’t say which one.",
+   "Tukey’s comparisons show which pairs differ: machine 4 is heavier than 1 and 3. Against 2 it isn’t shown."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "3+",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "three-resins",
+  "setting": "You test the same molded part in resin from three suppliers. Six parts are made from each resin, and their hardness is measured.",
+  "ask": "Does average hardness depend on the supplier?",
+  "data": {
+   "head": [
+    "Supplier 1",
+    "Supplier 2",
+    "Supplier 3"
+   ],
+   "rows": [
+    [
+     "41.2",
+     "44.1",
+     "42.0"
+    ],
+    [
+     "43.0",
+     "45.3",
+     "43.4"
+    ],
+    [
+     "42.1",
+     "43.7",
+     "41.5"
+    ],
+    [
+     "40.8",
+     "44.9",
+     "42.9"
+    ],
+    [
+     "42.6",
+     "46.0",
+     "42.2"
+    ],
+    [
+     "41.9",
+     "44.4",
+     "43.1"
+    ]
+   ],
+   "note": "Hardness, Shore D. Every number is a different part."
+  },
+  "answer": "anova",
+  "why": "There are three independent groups and one measured result. One-way ANOVA compares the variation between the suppliers with the variation inside each supplier. If between is much larger, at least one average differs.",
+  "wrong": {
+   "t2": "It handles two groups at a time. Three separate tests would raise the chance of a false alarm.",
+   "p2": "It compares pass or fail rates of two groups. Hardness is measured, and there are three groups.",
+   "cap": "It compares one process with its specification limits. Here three suppliers are compared with each other."
+  },
+  "steps": [
+   "Averages: 41.9, 44.7 and 42.5. The spreads are similar.",
+   "F = 20.38 with 2 and 15 degrees of freedom, p is below 0.001.",
+   "At least one supplier’s average differs. Tukey’s comparisons show which.",
+   "If the spreads were very different, use Welch’s ANOVA instead."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "3+",
+   "paired": "no"
+  },
+  "plot": {
+   "type": "dots",
+   "unit": "Shore D",
+   "groups": [
+    {
+     "name": "S1",
+     "values": [
+      41.2,
+      43.0,
+      42.1,
+      40.8,
+      42.6,
+      41.9
+     ]
+    },
+    {
+     "name": "S2",
+     "values": [
+      44.1,
+      45.3,
+      43.7,
+      44.9,
+      46.0,
+      44.4
+     ]
+    },
+    {
+     "name": "S3",
+     "values": [
+      42.0,
+      43.4,
+      41.5,
+      42.9,
+      42.2,
+      43.1
+     ]
+    }
+   ],
+   "lines": []
+  }
+ },
+ {
+  "id": "packing-stations",
+  "setting": "Orders are sent at random to five packing stations. You time eight orders at each station. The spreads are similar.",
+  "ask": "Do the stations differ in average packing time?",
+  "data": {
+   "head": [
+    "Station",
+    "Orders",
+    "Average, s",
+    "Standard deviation, s"
+   ],
+   "rows": [
+    [
+     1,
+     8,
+     182,
+     21
+    ],
+    [
+     2,
+     8,
+     175,
+     19
+    ],
+    [
+     3,
+     8,
+     188,
+     24
+    ],
+    [
+     4,
+     8,
+     179,
+     20
+    ],
+    [
+     5,
+     8,
+     185,
+     22
+    ]
+   ]
+  },
+  "answer": "anova",
+  "why": "Five independent groups, one measured result, one question about averages: one-way ANOVA. It is also right when the answer turns out to be “no difference shown”.",
+  "wrong": {
+   "t2": "Five stations make ten pairs. Ten tests at 5% each raise the chance of a false alarm well above 5%.",
+   "imr": "It follows one process over time. Here five stations are compared.",
+   "chi": "It compares counts. Packing time is measured in seconds."
+  },
+  "steps": [
+   "F = 0.45 with 4 and 35 degrees of freedom, p = 0.768.",
+   "The averages run from 175 to 188 s, but orders vary by about 20 s anyway.",
+   "No difference is shown, so there is no reason to look for a best station in these data.",
+   "Not shown isn’t the same as equal: eight orders per station can miss a small difference."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "average",
+   "groups": "3+",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "steadier-filler",
+  "setting": "Two filling machines both average 500 mL. The manager wants the one that fills more evenly. You measure 25 bottles from each.",
+  "ask": "Does one machine vary less than the other?",
+  "data": {
+   "head": [
+    "",
+    "Machine 1",
+    "Machine 2"
+   ],
+   "rows": [
+    [
+     "Bottles",
+     25,
+     25
+    ],
+    [
+     "Average, mL",
+     "500.1",
+     "499.9"
+    ],
+    [
+     "Standard deviation, mL",
+     2.9,
+     1.7
+    ]
+   ]
+  },
+  "answer": "var",
+  "why": "The question is about spread, not about the average. With two independent groups you compare their variances. The F-test does that for bell-shaped data, and Levene’s test is safer when the shape is in doubt.",
+  "wrong": {
+   "t2": "It compares averages, and those are practically the same. It says nothing about which machine is steadier.",
+   "cap": "It compares a process with specification limits. No limits are given, and it doesn’t test one machine against the other.",
+   "paired": "It needs related pairs and looks at the average difference. These are different bottles, and the question is about spread."
+  },
+  "steps": [
+   "Plot both groups and check that they are roughly bell-shaped, because the F-test depends on it.",
+   "F = 2.9² ÷ 1.7² = 2.91 with 24 and 24 degrees of freedom.",
+   "Two-sided p = 0.011. Machine 2 varies less.",
+   "If the shape is in doubt, report Levene’s test instead."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "spread",
+   "groups": "2",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "three-saws",
+  "setting": "Three saws cut rods to 12 mm. Their average lengths are nearly the same, but the operators say one saw is erratic. You measure eight rods from each.",
+  "ask": "Which tool tests whether the saws differ in how much they vary?",
+  "data": {
+   "head": [
+    "Saw 1, mm",
+    "Saw 2, mm",
+    "Saw 3, mm"
+   ],
+   "rows": [
+    [
+     "12.1",
+     "12.0",
+     "11.9"
+    ],
+    [
+     "11.8",
+     "13.1",
+     "12.1"
+    ],
+    [
+     "12.4",
+     "10.9",
+     "12.2"
+    ],
+    [
+     "12.0",
+     "12.8",
+     "11.8"
+    ],
+    [
+     "11.9",
+     "11.2",
+     "12.0"
+    ],
+    [
+     "12.2",
+     "12.9",
+     "12.3"
+    ],
+    [
+     "12.3",
+     "11.0",
+     "11.8"
+    ],
+    [
+     "11.7",
+     "12.3",
+     "12.1"
+    ]
+   ]
+  },
+  "answer": "var",
+  "why": "“Erratic” is about spread. A test for equal variances compares the spread of two or more groups. Levene’s test handles three groups and doesn’t mind if the data aren’t perfectly bell-shaped.",
+  "wrong": {
+   "anova": "It compares averages, and these are nearly the same. It assumes that the spreads are equal, which is exactly what is in doubt.",
+   "xbarr": "It follows one process over time in small groups. Here three saws are compared once.",
+   "chi": "The chi-square test on a table works on counts. These are lengths."
+  },
+  "steps": [
+   "Standard deviations: 0.24, 0.89 and 0.18 mm.",
+   "Levene’s test (median version): F = 13.49 with 2 and 21 degrees of freedom, p is below 0.001.",
+   "The spreads differ, and saw 2 stands out.",
+   "Look at saw 2’s clamping and blade before you compare averages."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "measured",
+   "what": "spread",
+   "groups": "3+",
+   "paired": "no"
+  },
+  "plot": {
+   "type": "dots",
+   "unit": "mm",
+   "groups": [
+    {
+     "name": "Saw 1",
+     "values": [
+      12.1,
+      11.8,
+      12.4,
+      12.0,
+      11.9,
+      12.2,
+      12.3,
+      11.7
+     ]
+    },
+    {
+     "name": "Saw 2",
+     "values": [
+      12.0,
+      13.1,
+      10.9,
+      12.8,
+      11.2,
+      12.9,
+      11.0,
+      12.3
+     ]
+    },
+    {
+     "name": "Saw 3",
+     "values": [
+      11.9,
+      12.1,
+      12.2,
+      11.8,
+      12.0,
+      12.3,
+      11.8,
+      12.1
+     ]
+    }
+   ],
+   "lines": []
+  }
+ },
+ {
+  "id": "supplier-promise",
+  "setting": "A supplier promises that at most 2% of its parts are defective. You inspect 800 parts picked at random from a large delivery, and 25 are defective.",
+  "ask": "Is the true defective rate above the promised 2%?",
+  "data": {
+   "head": [
+    "Inspected",
+    "Defective",
+    "Share"
+   ],
+   "rows": [
+    [
+     800,
+     25,
+     "3.1%"
+    ]
+   ]
+  },
+  "answer": "p1",
+  "why": "Each part is good or defective, so the result is a proportion. It comes from one sample and is compared with one fixed number, the promise. That is a 1-proportion test.",
+  "wrong": {
+   "t1": "It tests the average of measured values. Good or defective is not a measurement.",
+   "p2": "It compares the rates of two samples. The 2% is a promise, not a second sample.",
+   "p": "It follows the defective share over many samples in time order. This is one delivery, checked once."
+  },
+  "steps": [
+   "Check the size: 800 × 2% = 16 defectives expected. That is at least 5, so the normal approximation is fine.",
+   "z = (0.03125 − 0.02) ÷ √(0.02 × 0.98 ÷ 800) = 2.27.",
+   "One-sided p = 0.012. The rate is above 2%.",
+   "Show the supplier the sample size and how the parts were picked, not only the percent."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "1"
+  },
+  "plot": {
+   "type": "bars",
+   "unit": "%",
+   "items": [
+    {
+     "name": "This sample",
+     "value": 3.125
+    }
+   ],
+   "target": {
+    "name": "Promise",
+    "at": 2
+   }
+  }
+ },
+ {
+  "id": "on-time-goal",
+  "setting": "The goal is to ship 95% of orders on time. In a random sample of 400 orders from this quarter, 368 were on time.",
+  "ask": "Is the true on-time rate below the 95% goal?",
+  "data": {
+   "head": [
+    "Orders",
+    "On time",
+    "Late",
+    "Share on time"
+   ],
+   "rows": [
+    [
+     400,
+     368,
+     32,
+     "92.0%"
+    ]
+   ]
+  },
+  "answer": "p1",
+  "why": "An order is on time or it isn’t. One sample’s share is compared with a fixed goal, so it is a 1-proportion test.",
+  "wrong": {
+   "t1": "It needs measured values, such as days late. Here you only know on time or late.",
+   "p2": "You would need a second sample, for example last quarter’s orders. The 95% is a goal.",
+   "c": "It follows counts of defects over time. Here one sample is tested once against a goal."
+  },
+  "steps": [
+   "Check the size: 400 × 5% = 20 late orders expected, so there are enough of both kinds.",
+   "z = (0.92 − 0.95) ÷ √(0.95 × 0.05 ÷ 400) = −2.75.",
+   "One-sided p = 0.003. The rate is below the goal.",
+   "The late orders come next: group them by reason in a Pareto chart."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "1"
+  }
+ },
+ {
+  "id": "first-pass-yield",
+  "setting": "For years, over many thousands of units, 88% of units passed the first test. After a change in the soldering step, 231 of the next 250 units pass the first time.",
+  "ask": "Is the pass rate now better than the long-run 88%?",
+  "data": {
+   "head": [
+    "",
+    "Units",
+    "Passed first time",
+    "Share"
+   ],
+   "rows": [
+    [
+     "After the change",
+     250,
+     231,
+     "92.4%"
+    ]
+   ]
+  },
+  "answer": "p1",
+  "why": "Each unit passes or fails. The 88% rests on so many units that it counts as a known number, so only one sample is uncertain. That makes it a 1-proportion test.",
+  "wrong": {
+   "t1": "It tests an average of measurements. Pass or fail isn’t measured on a scale.",
+   "paired": "It would need the same units tested before and after the change, with a measured result.",
+   "cap": "It needs measured values and specification limits. Here you only know pass or fail."
+  },
+  "steps": [
+   "Check the size: 250 × 12% = 30 failures expected, which is enough.",
+   "z = (0.924 − 0.88) ÷ √(0.88 × 0.12 ÷ 250) = 2.14, one-sided p = 0.016.",
+   "The pass rate went up.",
+   "If the 88% came from a small sample too, use a 2-proportion test instead."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "1"
+  }
+ },
+ {
+  "id": "two-lines",
+  "setting": "Two lines make the same product. On line 1, 36 of 600 units fail the final test. On line 2, 18 of 600 fail.",
+  "ask": "Do the two lines have different failure rates?",
+  "data": {
+   "head": [
+    "",
+    "Tested",
+    "Failed",
+    "Share"
+   ],
+   "rows": [
+    [
+     "Line 1",
+     600,
+     36,
+     "6.0%"
+    ],
+    [
+     "Line 2",
+     600,
+     18,
+     "3.0%"
+    ]
+   ]
+  },
+  "answer": "p2",
+  "why": "Each unit passes or fails, and two independent samples are compared. So you test the difference between two proportions.",
+  "wrong": {
+   "t2": "It compares averages of measured values. Here each unit only passes or fails.",
+   "p1": "It compares one sample with a fixed number. Both rates here come from samples.",
+   "anova": "It compares averages of measured values, usually for three or more groups. These are pass or fail counts."
+  },
+  "steps": [
+   "Check the size: there are more than 5 failures and more than 5 passes on each line.",
+   "Pooled rate = 54 ÷ 1,200 = 4.5%. z = 0.03 ÷ 0.01197 = 2.51, p = 0.012.",
+   "The failure rates differ: line 1 fails about twice as often.",
+   "A chi-square test on the 2 by 2 table gives the same answer. Its value without continuity correction, 6.28, is z squared."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "2",
+   "paired": "no"
+  },
+  "plot": {
+   "type": "bars",
+   "unit": "%",
+   "items": [
+    {
+     "name": "Line 1",
+     "value": 6
+    },
+    {
+     "name": "Line 2",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "new-label",
+  "setting": "You try a clearer label. Of 900 orders with the old label, 45 were returned. Of 900 other orders with the new label, 27 were returned. Chance decided which order got which label.",
+  "ask": "Did the new label change the return rate?",
+  "data": {
+   "head": [
+    "Label",
+    "Orders",
+    "Returned",
+    "Share"
+   ],
+   "rows": [
+    [
+     "Old",
+     900,
+     45,
+     "5.0%"
+    ],
+    [
+     "New",
+     900,
+     27,
+     "3.0%"
+    ]
+   ]
+  },
+  "answer": "p2",
+  "why": "An order is returned or it isn’t, and there are two independent groups of orders. That calls for a 2-proportion test. Because chance picked the label, the label is a fair explanation for a difference.",
+  "wrong": {
+   "t2": "Returned or not is a yes or no. So you compare shares, not averages of a measurement.",
+   "paired": "The orders in the two groups are different orders, and nothing links them in pairs.",
+   "p": "It follows a share over time. Here two groups are compared once."
+  },
+  "steps": [
+   "Check the size: at least 5 returned and 5 kept in each group.",
+   "Pooled rate = 72 ÷ 1,800 = 4.0%. z = 2.17, p = 0.030.",
+   "At the 5% level the return rates differ. The new label did better.",
+   "Work out what 2 fewer returns in 100 orders saves, before you change every label."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "2",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "missed-scans",
+  "setting": "On the night shift 30 of 500 sampled packages had no scan. On the day shift it was 12 of 480.",
+  "ask": "Is the share of packages without a scan different between the shifts?",
+  "data": {
+   "head": [
+    "Shift",
+    "Packages",
+    "No scan",
+    "Share"
+   ],
+   "rows": [
+    [
+     "Night",
+     500,
+     30,
+     "6.0%"
+    ],
+    [
+     "Day",
+     480,
+     12,
+     "2.5%"
+    ]
+   ]
+  },
+  "answer": "p2",
+  "why": "Scanned or not scanned is a yes or no. Two independent samples, two shares: a 2-proportion test. The sample sizes don’t need to be equal.",
+  "wrong": {
+   "t2": "It needs a measured value for each package. Here there is only scanned or not scanned.",
+   "c": "It follows a count of defects over time. Here two shifts are compared once.",
+   "var": "It compares the spread of measured values. With a yes or no, the question is about the share."
+  },
+  "steps": [
+   "Check the size: the smallest count is 12, so there are enough of both kinds.",
+   "Pooled rate = 42 ÷ 980 = 4.3%. z = 2.70, p = 0.007.",
+   "The night shift misses more scans.",
+   "Look for what differs at night, such as staffing, lighting or scanner batteries, before blaming people."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "2",
+   "paired": "no"
+  }
+ },
+ {
+  "id": "defects-by-shift",
+  "setting": "Last month’s defective units are noted with the type of defect and the shift that made them. No unit had more than one defect.",
+  "ask": "Does the mix of defect types depend on the shift?",
+  "data": {
+   "head": [
+    "Shift",
+    "Scratch",
+    "Dent",
+    "Wrong color"
+   ],
+   "rows": [
+    [
+     "1",
+     14,
+     22,
+     9
+    ],
+    [
+     "2",
+     25,
+     12,
+     11
+    ],
+    [
+     "3",
+     10,
+     16,
+     21
+    ]
+   ],
+   "note": "Number of units."
+  },
+  "answer": "chi",
+  "why": "Every defective unit is sorted in two ways, by type and by shift, and the table holds counts. The chi-square test compares these counts with what you would expect if type and shift had nothing to do with each other.",
+  "wrong": {
+   "pareto": "It ranks the types from most to least. It doesn’t test whether the mix changes with the shift.",
+   "anova": "It compares averages of measured values. These are counts in categories.",
+   "p2": "It compares one yes or no share between two groups. Here there are three types and three shifts."
+  },
+  "steps": [
+   "Expected count of a cell = row total × column total ÷ grand total.",
+   "The smallest expected count is 13.2. All are above 5, so the test can be used.",
+   "Chi-square = 16.29 with (3 − 1) × (3 − 1) = 4 degrees of freedom, p = 0.003.",
+   "The mix does depend on the shift. The cells furthest from their expected counts show where to look."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "categories"
+  }
+ },
+ {
+  "id": "five-suppliers",
+  "setting": "You inspect 300 parts from each of five suppliers. Every part passes or fails.",
+  "ask": "Do all five suppliers have the same failure rate?",
+  "data": {
+   "head": [
+    "Supplier",
+    "Failed",
+    "Passed"
+   ],
+   "rows": [
+    [
+     1,
+     9,
+     291
+    ],
+    [
+     2,
+     14,
+     286
+    ],
+    [
+     3,
+     24,
+     276
+    ],
+    [
+     4,
+     11,
+     289
+    ],
+    [
+     5,
+     12,
+     288
+    ]
+   ]
+  },
+  "answer": "chi",
+  "why": "The result is pass or fail and there are five groups. The chi-square test checks all five rates in one go, from a table of counts. With only two suppliers it would match the 2-proportion test.",
+  "wrong": {
+   "p2": "It compares two suppliers. Five suppliers make ten pairs, and ten tests raise the chance of a false alarm.",
+   "anova": "It is the right idea for several groups, but for measured values. Pass or fail calls for chi-square.",
+   "reg": "Simple regression predicts a number from another number. Supplier 1 to 5 are names, not amounts."
+  },
+  "steps": [
+   "Overall failure rate = 70 ÷ 1,500 = 4.7%, so 14 failures are expected from each supplier.",
+   "Chi-square = 10.34 with 4 degrees of freedom, p = 0.035.",
+   "At the 5% level the rates are not all the same.",
+   "Supplier 3 stands out with 8.0%. Check it with a comparison made for several groups."
+  ],
+  "tags": {
+   "goal": "compare",
+   "data": "passfail",
+   "groups": "3+",
+   "paired": "no"
+  },
+  "plot": {
+   "type": "bars",
+   "unit": "%",
+   "items": [
+    {
+     "name": "S1",
+     "value": 3.0
+    },
+    {
+     "name": "S2",
+     "value": 4.67
+    },
+    {
+     "name": "S3",
+     "value": 8.0
+    },
+    {
+     "name": "S4",
+     "value": 3.67
+    },
+    {
+     "name": "S5",
+     "value": 4.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "carrier-delivery",
+  "setting": "For three carriers you look up 200 deliveries each and note whether they came early, on time or late.",
+  "ask": "Is the delivery result related to the carrier?",
+  "data": {
+   "head": [
+    "Carrier",
+    "Early",
+    "On time",
+    "Late"
+   ],
+   "rows": [
+    [
+     "A",
+     18,
+     150,
+     32
+    ],
+    [
+     "B",
+     25,
+     138,
+     37
+    ],
+    [
+     "C",
+     12,
+     141,
+     47
+    ]
+   ],
+   "note": "Number of deliveries."
+  },
+  "answer": "chi",
+  "why": "Both things are categories: the carrier and the result. The data are counts in a 3 by 3 table, so the chi-square test fits.",
+  "wrong": {
+   "t2": "It compares two averages of measured values. Early, on time and late are categories.",
+   "corr": "It needs two measured quantities. A carrier’s name has no size.",
+   "p1": "It tests one share against one fixed number. Here there are three carriers and three results."
+  },
+  "steps": [
+   "The smallest expected count is 18.3, so the test can be used.",
+   "Chi-square = 8.18 with 4 degrees of freedom, p = 0.085.",
+   "At the 5% level a link is not shown.",
+   "Chi-square ignores that early, on time and late have an order. The days early or late would tell you more."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "categories"
+  }
+ },
+ {
+  "id": "humidity-moisture",
+  "setting": "On 10 days you note the humidity in the hall and the moisture in the paper coming off the machine.",
+  "ask": "How strongly do the two move together in a straight line?",
+  "data": {
+   "head": [
+    "Humidity, %",
+    "Paper moisture, %"
+   ],
+   "rows": [
+    [
+     41,
+     1.9
+    ],
+    [
+     45,
+     2.2
+    ],
+    [
+     38,
+     1.8
+    ],
+    [
+     52,
+     2.5
+    ],
+    [
+     48,
+     2.1
+    ],
+    [
+     60,
+     3.0
+    ],
+    [
+     55,
+     2.7
+    ],
+    [
+     43,
+     2.0
+    ],
+    [
+     57,
+     2.6
+    ],
+    [
+     50,
+     2.4
+    ]
+   ]
+  },
+  "answer": "corr",
+  "why": "Two measured quantities were noted on the same days, and you ask how strong their straight-line link is. The correlation coefficient r answers that with one number from −1 to 1. Plot the points first, because r only sees straight lines.",
+  "wrong": {
+   "t2": "It asks whether two averages differ. Comparing average humidity with average moisture makes no sense.",
+   "chi": "It works on counts in categories. Both quantities are measured.",
+   "paired": "The values do come in pairs, but a paired t-test needs the same quantity measured twice. These are two different quantities."
+  },
+  "steps": [
+   "Draw a scatter plot and look for a straight pattern, curves and outliers.",
+   "r = 0.97. With 10 days, t = 11.63 with 8 degrees of freedom, p is below 0.001.",
+   "They move together strongly.",
+   "That doesn’t prove that humidity causes the moisture. To predict moisture, go on to regression."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "measured",
+   "predict": "no"
+  },
+  "plot": {
+   "type": "scatter",
+   "x": "Humidity, %",
+   "y": "Moisture, %",
+   "points": [
+    [
+     41,
+     1.9
+    ],
+    [
+     45,
+     2.2
+    ],
+    [
+     38,
+     1.8
+    ],
+    [
+     52,
+     2.5
+    ],
+    [
+     48,
+     2.1
+    ],
+    [
+     60,
+     3.0
+    ],
+    [
+     55,
+     2.7
+    ],
+    [
+     43,
+     2.0
+    ],
+    [
+     57,
+     2.6
+    ],
+    [
+     50,
+     2.4
+    ]
+   ]
+  }
+ },
+ {
+  "id": "machine-age",
+  "setting": "For 12 machines you know the age and last year’s hours of downtime. A colleague says older machines are down more.",
+  "ask": "Which tool puts a number on the strength of that link?",
+  "data": {
+   "head": [
+    "Age, years",
+    "Downtime, h"
+   ],
+   "rows": [
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     22
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     28
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     11,
+     31
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     14,
+     30
+    ]
+   ]
+  },
+  "answer": "corr",
+  "why": "Age and downtime are both measured, one pair for each machine. Correlation gives the direction and strength of a straight-line link. It doesn’t say why the link is there.",
+  "wrong": {
+   "anova": "It compares the averages of separate groups. Age is a number here, not three or four groups.",
+   "paired": "A paired t-test needs the same thing measured twice. Years and hours can’t be subtracted.",
+   "imr": "It follows one quantity over time. These are 12 different machines, not 12 points in time."
+  },
+  "steps": [
+   "Draw a scatter plot first.",
+   "r = 0.82 for 12 machines, p is below 0.001.",
+   "Older machines did have more downtime.",
+   "Age may not be the cause. Older machines may also run harder jobs or get less maintenance."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "measured",
+   "predict": "no"
+  },
+  "plot": {
+   "type": "scatter",
+   "x": "Age, years",
+   "y": "Downtime, h",
+   "points": [
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     22
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     28
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     11,
+     31
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     14,
+     30
+    ]
+   ]
+  }
+ },
+ {
+  "id": "cutting-speed",
+  "setting": "You turn eight parts, each at another cutting speed between 100 and 240 m/min, and measure the surface roughness.",
+  "ask": "What roughness do you expect at 170 m/min?",
+  "data": {
+   "head": [
+    "Speed, m/min",
+    "Roughness, µm"
+   ],
+   "rows": [
+    [
+     100,
+     3.4
+    ],
+    [
+     120,
+     3.1
+    ],
+    [
+     140,
+     2.9
+    ],
+    [
+     160,
+     2.5
+    ],
+    [
+     180,
+     2.4
+    ],
+    [
+     200,
+     2.0
+    ],
+    [
+     220,
+     1.9
+    ],
+    [
+     240,
+     1.5
+    ]
+   ]
+  },
+  "answer": "reg",
+  "why": "You want to predict one measured quantity from another. Regression fits the line roughness = a + b × speed, and you put 170 into it. The value 170 lies inside the tested range, so the prediction is reasonable.",
+  "wrong": {
+   "corr": "It says how strong the link is, but gives no equation. You can’t get a roughness for 170 m/min out of r alone.",
+   "anova": "It says whether averages of groups differ. There is one part per speed, and it gives no value for a speed that wasn’t tested.",
+   "t2": "It compares two averages. You would lose the speeds in between, and still have no prediction."
+  },
+  "steps": [
+   "Plot the points: they follow a falling straight line.",
+   "Fitted line: roughness = 4.70 − 0.0132 × speed. R² = 99%.",
+   "At 170 m/min: about 2.46 µm. Add a prediction interval.",
+   "Check the residuals, and don’t use the line outside 100 to 240 m/min."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "measured",
+   "predict": "yes"
+  },
+  "plot": {
+   "type": "scatter",
+   "x": "Speed, m/min",
+   "y": "Roughness, µm",
+   "points": [
+    [
+     100,
+     3.4
+    ],
+    [
+     120,
+     3.1
+    ],
+    [
+     140,
+     2.9
+    ],
+    [
+     160,
+     2.5
+    ],
+    [
+     180,
+     2.4
+    ],
+    [
+     200,
+     2.0
+    ],
+    [
+     220,
+     1.9
+    ],
+    [
+     240,
+     1.5
+    ]
+   ],
+   "line": [
+    4.6988,
+    -0.013155
+   ]
+  }
+ },
+ {
+  "id": "order-picking",
+  "setting": "You want to plan staff in a warehouse. For 10 orders you know the number of order lines and the picking time.",
+  "ask": "How many minutes should you plan for an order with 14 lines?",
+  "data": {
+   "head": [
+    "Order lines",
+    "Time, min"
+   ],
+   "rows": [
+    [
+     3,
+     2.6
+    ],
+    [
+     5,
+     3.3
+    ],
+    [
+     6,
+     3.9
+    ],
+    [
+     8,
+     4.4
+    ],
+    [
+     9,
+     5.1
+    ],
+    [
+     11,
+     5.6
+    ],
+    [
+     12,
+     6.4
+    ],
+    [
+     15,
+     7.2
+    ],
+    [
+     17,
+     8.5
+    ],
+    [
+     20,
+     9.4
+    ]
+   ]
+  },
+  "answer": "reg",
+  "why": "You want a time for a given number of lines, so you need an equation. Regression gives a fixed part for every order and an extra time per line.",
+  "wrong": {
+   "corr": "A strong r says that time and lines belong together, but not how many minutes 14 lines take.",
+   "chi": "It looks for a link between two categories. Lines and minutes are numbers.",
+   "cap": "It compares a process with specification limits. There are no limits here, and you want a prediction."
+  },
+  "steps": [
+   "Fitted line: minutes = 1.33 + 0.406 × lines. R² = 99%.",
+   "At 14 lines: 1.33 + 0.406 × 14 = about 7.0 minutes.",
+   "The 0.406 means about 24 more seconds for each extra line.",
+   "Single orders scatter around the line, so plan with a prediction interval."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "measured",
+   "predict": "yes"
+  },
+  "plot": {
+   "type": "scatter",
+   "x": "Order lines",
+   "y": "Time, min",
+   "points": [
+    [
+     3,
+     2.6
+    ],
+    [
+     5,
+     3.3
+    ],
+    [
+     6,
+     3.9
+    ],
+    [
+     8,
+     4.4
+    ],
+    [
+     9,
+     5.1
+    ],
+    [
+     11,
+     5.6
+    ],
+    [
+     12,
+     6.4
+    ],
+    [
+     15,
+     7.2
+    ],
+    [
+     17,
+     8.5
+    ],
+    [
+     20,
+     9.4
+    ]
+   ],
+   "line": [
+    1.3334,
+    0.406287
+   ]
+  }
+ },
+ {
+  "id": "pressure-weight",
+  "setting": "In a trial you set the holding pressure of a molding machine to seven levels and weigh the part made at each one.",
+  "ask": "Which pressure should give a part of 50.0 g?",
+  "data": {
+   "head": [
+    "Pressure, bar",
+    "Part weight, g"
+   ],
+   "rows": [
+    [
+     60,
+     48.6
+    ],
+    [
+     65,
+     49.1
+    ],
+    [
+     70,
+     49.4
+    ],
+    [
+     75,
+     50.1
+    ],
+    [
+     80,
+     50.3
+    ],
+    [
+     85,
+     50.9
+    ],
+    [
+     90,
+     51.2
+    ]
+   ]
+  },
+  "answer": "reg",
+  "why": "You need the equation that links pressure to weight, and then you solve it for the pressure. Regression gives that equation. If you set the pressures in random order, the link is also better evidence of cause than in found data.",
+  "wrong": {
+   "corr": "It would confirm that weight rises with pressure, but it gives no setting for 50.0 g.",
+   "t1": "It could check later whether parts made at the new setting average 50.0 g. It can’t find the setting.",
+   "var": "It compares how much groups vary. There is one part per setting, and the question is about a setting."
+  },
+  "steps": [
+   "Fitted line: weight = 43.35 + 0.0879 × pressure. R² = 99%.",
+   "Solve for 50.0 g: pressure = (50.0 − 43.35) ÷ 0.0879 = about 76 bar.",
+   "The answer lies inside the tested range of 60 to 90 bar.",
+   "Make a few parts at that setting to confirm it."
+  ],
+  "tags": {
+   "goal": "relate",
+   "data": "measured",
+   "predict": "yes"
+  },
+  "plot": {
+   "type": "scatter",
+   "x": "Pressure, bar",
+   "y": "Weight, g",
+   "points": [
+    [
+     60,
+     48.6
+    ],
+    [
+     65,
+     49.1
+    ],
+    [
+     70,
+     49.4
+    ],
+    [
+     75,
+     50.1
+    ],
+    [
+     80,
+     50.3
+    ],
+    [
+     85,
+     50.9
+    ],
+    [
+     90,
+     51.2
+    ]
+   ],
+   "line": [
+    43.3536,
+    0.087857
+   ]
+  }
+ },
+ {
+  "id": "batch-viscosity",
+  "setting": "A mixer makes one batch of paint a day. You measure the viscosity of each batch once, for 20 days.",
+  "ask": "Which tool shows whether the process is stable over time?",
+  "data": {
+   "head": [
+    "Day",
+    "Viscosity, KU"
+   ],
+   "rows": [
+    [
+     1,
+     71.2
+    ],
+    [
+     2,
+     72.0
+    ],
+    [
+     3,
+     70.6
+    ],
+    [
+     4,
+     71.5
+    ],
+    [
+     5,
+     72.4
+    ]
+   ],
+   "note": "The first 5 of 20 days."
+  },
+  "answer": "imr",
+  "why": "You follow a measured quantity over time, and there is only one value each day. An individuals and moving range chart (I-MR) is made for that. The moving range, the step from one day to the next, stands in for the spread inside a group.",
+  "wrong": {
+   "xbarr": "It needs a small group of parts each time, to get an average and a range. One batch gives one value.",
+   "t1": "It tests an average against a target. It ignores the order of the days, so it can’t see a trend or a jump.",
+   "c": "It is for counts of defects. Viscosity is measured."
+  },
+  "steps": [
+   "Average = 71.45. Average moving range = 0.816.",
+   "Limits = 71.45 ± 3 × 0.816 ÷ 1.128 = 69.28 and 73.61. Upper limit for the moving range = 3.267 × 0.816 = 2.67.",
+   "All 20 points and all moving ranges lie inside, with no obvious trend. The process looks stable.",
+   "Stable doesn’t mean good. Whether it meets the specification is the next question."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "measured",
+   "subgroup": "1"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Day",
+   "values": [
+    71.2,
+    72.0,
+    70.6,
+    71.5,
+    72.4,
+    71.1,
+    70.9,
+    71.8,
+    72.2,
+    71.0,
+    70.4,
+    71.6,
+    71.9,
+    70.8,
+    71.3,
+    72.1,
+    71.7,
+    70.7,
+    71.4,
+    72.3
+   ],
+   "center": 71.445,
+   "upper": 73.61,
+   "lower": 69.28
+  }
+ },
+ {
+  "id": "daily-energy",
+  "setting": "A plant’s meter gives one reading a day: the energy used. You have 20 working days with the same production each day.",
+  "ask": "Which tool would flag a day that doesn’t fit the usual pattern?",
+  "data": {
+   "head": [
+    "Day",
+    "Energy, kWh"
+   ],
+   "rows": [
+    [
+     1,
+     412
+    ],
+    [
+     2,
+     405
+    ],
+    [
+     3,
+     418
+    ],
+    [
+     4,
+     409
+    ],
+    [
+     5,
+     415
+    ]
+   ],
+   "note": "The first 5 of 20 days."
+  },
+  "answer": "imr",
+  "why": "One measured value per day, in time order, and you look for unusual days. That is an I-MR chart. Its limits show the variation you should expect from this process itself.",
+  "wrong": {
+   "xbarr": "It needs several values at the same point in time. The meter gives one per day.",
+   "u": "It is for defects per unit when the inspected amount changes. Energy is measured.",
+   "cap": "It compares a stable process with specification limits. No such limits are given, and stability is the question."
+  },
+  "steps": [
+   "Average = 413.1 kWh. Average moving range = 13.47 kWh.",
+   "Limits = 377.3 and 449.0 kWh, worked out before rounding.",
+   "Day 15, with 461 kWh, is outside. Find out what happened that day.",
+   "If you find the cause and fix it, work out the limits again without day 15."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "measured",
+   "subgroup": "1"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "kWh",
+   "x": "Day",
+   "values": [
+    412,
+    405,
+    418,
+    409,
+    415,
+    402,
+    411,
+    420,
+    407,
+    413,
+    404,
+    416,
+    410,
+    408,
+    461,
+    414,
+    406,
+    417,
+    403,
+    412
+   ],
+   "center": 413.15,
+   "upper": 449.0,
+   "lower": 377.3
+  }
+ },
+ {
+  "id": "capability-asked",
+  "setting": "A customer asks for the Cpk of a chemical’s acidity (pH). You have one lab value from each of the last 25 batches, in order. Nobody has looked yet at whether the process is stable.",
+  "ask": "Which tool do you use first?",
+  "data": {
+   "head": [
+    "Batch",
+    "pH"
+   ],
+   "rows": [
+    [
+     1,
+     "8.04"
+    ],
+    [
+     2,
+     "8.01"
+    ],
+    [
+     3,
+     "8.06"
+    ],
+    [
+     4,
+     "8.03"
+    ],
+    [
+     5,
+     "8.05"
+    ]
+   ],
+   "note": "The first 5 of 25 batches."
+  },
+  "answer": "imr",
+  "why": "Cpk describes a stable process. If the process drifts, the number describes a process that no longer exists tomorrow. So check stability first, and with one value per batch that means an I-MR chart.",
+  "wrong": {
+   "cap": "It is what the customer wants, but it comes second. Its result can’t be trusted while stability is unknown.",
+   "xbarr": "It is the right idea, but it needs a small group of values each time. There is one per batch.",
+   "t1": "It could compare the average with a target. It wouldn’t notice that the values climb from batch to batch."
+  },
+  "steps": [
+   "Average = 8.092. Average moving range = 0.0267. Limits = 8.021 and 8.163.",
+   "4 of the 25 points are outside, and the values climb steadily.",
+   "The process isn’t stable. Find the reason for the drift first.",
+   "Work out Cpk only once the chart is calm, and tell the customer why it takes longer."
+  ],
+  "tags": {
+   "goal": "capability",
+   "data": "measured",
+   "stable": "no",
+   "subgroup": "1"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Batch",
+   "values": [
+    8.04,
+    8.01,
+    8.06,
+    8.03,
+    8.05,
+    8.02,
+    8.04,
+    8.07,
+    8.05,
+    8.06,
+    8.09,
+    8.07,
+    8.1,
+    8.08,
+    8.11,
+    8.13,
+    8.1,
+    8.14,
+    8.12,
+    8.15,
+    8.13,
+    8.17,
+    8.15,
+    8.18,
+    8.16
+   ],
+   "center": 8.0924,
+   "upper": 8.163,
+   "lower": 8.021
+  }
+ },
+ {
+  "id": "shaft-diameter",
+  "setting": "Every hour you take five shafts made one after another and measure their diameters. You have done this for 20 hours.",
+  "ask": "Which tool shows whether the process is stable?",
+  "data": {
+   "head": [
+    "Hour",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     1,
+     "25.000",
+     "25.003",
+     "24.998",
+     "24.992",
+     "24.996"
+    ],
+    [
+     2,
+     "24.991",
+     "25.001",
+     "25.012",
+     "24.996",
+     "24.994"
+    ],
+    [
+     3,
+     "25.004",
+     "25.003",
+     "25.001",
+     "24.992",
+     "25.000"
+    ]
+   ],
+   "note": "The first 3 of 20 hours. Diameters in mm."
+  },
+  "answer": "xbarr",
+  "why": "The diameters are measured, and they come in small groups of five. The averages of the groups show whether the process moves, and the ranges show whether its spread changes. With two to about ten parts per group, that is an X-bar and R chart.",
+  "wrong": {
+   "imr": "It is for one value at a time. Here you have five, and the spread inside each group is useful.",
+   "p": "It follows the share of failed parts. Diameters are measured, and that says more than pass or fail.",
+   "anova": "It could compare the 20 hours as groups, but it doesn’t follow the order of the hours or show when something changed."
+  },
+  "steps": [
+   "Average of the averages = 24.9984 mm. Average range = 0.0192 mm.",
+   "Limits for the averages = 24.9984 ± 0.577 × 0.0192 = 24.9874 and 25.0095 mm.",
+   "Upper limit for the ranges = 2.115 × 0.0192 = 0.0406 mm.",
+   "Read the range chart first: the limits for the averages depend on it. Here both are calm."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "measured",
+   "subgroup": "2-10"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "mm",
+   "x": "Hour",
+   "values": [
+    24.9978,
+    24.9988,
+    25.0,
+    24.9922,
+    24.9946,
+    24.9942,
+    24.9952,
+    24.999,
+    25.0008,
+    25.0014,
+    25.0,
+    25.0036,
+    24.9966,
+    24.9994,
+    24.9988,
+    25.0024,
+    24.9986,
+    25.0004,
+    25.0024,
+    24.9926
+   ],
+   "ranges": [
+    0.011,
+    0.021,
+    0.012,
+    0.023,
+    0.019,
+    0.024,
+    0.024,
+    0.015,
+    0.023,
+    0.032,
+    0.018,
+    0.019,
+    0.013,
+    0.022,
+    0.029,
+    0.017,
+    0.007,
+    0.02,
+    0.012,
+    0.023
+   ],
+   "center": 24.9984,
+   "upper": 25.0095,
+   "lower": 24.9874
+  }
+ },
+ {
+  "id": "cereal-boxes",
+  "setting": "A machine fills cereal boxes. Every 20 minutes you weigh four boxes in a row. Someone adjusted the machine during the shift, and you want to know if it made a difference.",
+  "ask": "Which tool shows if and when the process shifted?",
+  "data": {
+   "head": [
+    "Sample",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     1,
+     "249.5",
+     "248.6",
+     "250.3",
+     "253.6"
+    ],
+    [
+     2,
+     "248.7",
+     "249.0",
+     "250.3",
+     "250.8"
+    ],
+    [
+     3,
+     "249.7",
+     "249.7",
+     "251.1",
+     "250.8"
+    ]
+   ],
+   "note": "The first 3 of 20 samples. Weights in g."
+  },
+  "answer": "xbarr",
+  "why": "Weights are measured in small groups of four over time. An X-bar and R chart shows when the group averages leave their limits, and averages scatter less than single boxes, so a shift stands out sooner.",
+  "wrong": {
+   "imr": "It takes one value at a time. You would throw away the four-box groups and see a shift later.",
+   "u": "It is for defects per unit when the inspected amount changes. Weight is measured.",
+   "t1": "It gives one answer for the whole shift. It can’t show when the change came."
+  },
+  "steps": [
+   "Average of the averages = 250.76 g. Average range = 3.110 g.",
+   "Limits for the averages = 250.76 ± 0.729 × 3.110 = 248.49 and 253.02 g.",
+   "Outside the limits: samples 16, 17, 18 and 20.",
+   "The averages step up at sample 16. Compare that with the time of the adjustment, and then work out the limits from the samples before it."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "measured",
+   "subgroup": "2-10"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "g",
+   "x": "Sample",
+   "values": [
+    250.5,
+    249.7,
+    250.325,
+    249.15,
+    250.225,
+    248.95,
+    249.2,
+    249.55,
+    250.5,
+    249.4,
+    249.875,
+    249.7,
+    249.975,
+    249.5,
+    249.5,
+    253.9,
+    253.475,
+    254.1,
+    253.0,
+    254.625
+   ],
+   "ranges": [
+    5.0,
+    2.1,
+    1.4,
+    1.8,
+    3.0,
+    3.3,
+    4.8,
+    4.0,
+    4.8,
+    1.5,
+    3.1,
+    4.0,
+    2.6,
+    0.9,
+    4.8,
+    4.6,
+    4.0,
+    1.9,
+    1.7,
+    2.9
+   ],
+   "center": 250.758,
+   "upper": 253.02,
+   "lower": 248.49
+  }
+ },
+ {
+  "id": "new-bore",
+  "setting": "A new boring process starts next week. The specification is 40.00 ± 0.05 mm, and the customer will want a Cpk. You plan to measure five parts in a row every hour for 25 hours.",
+  "ask": "What do you put the data into first?",
+  "data": {
+   "head": [
+    "Plan",
+    ""
+   ],
+   "rows": [
+    [
+     "Parts each hour",
+     5
+    ],
+    [
+     "Hours",
+     25
+    ],
+    [
+     "Measured",
+     "Bore diameter, mm"
+    ]
+   ]
+  },
+  "answer": "xbarr",
+  "why": "Before a capability number means anything, the process has to be stable. Measured values in groups of five go on an X-bar and R chart. The same 125 values can then be used for Cpk.",
+  "wrong": {
+   "cap": "It uses the same data, but only after the chart shows a stable process.",
+   "c": "It counts defects. You will have diameters.",
+   "imr": "It is for single values. The plan gives five parts at a time, and their range shows the short-term spread."
+  },
+  "steps": [
+   "Draw the range chart first, then the averages.",
+   "For groups of five: limits for the averages = average ± 0.577 × average range.",
+   "If points fall outside, find the cause and fix it before you go on.",
+   "Then estimate the standard deviation as average range ÷ 2.326 and work out Cp and Cpk."
+  ],
+  "tags": {
+   "goal": "capability",
+   "data": "measured",
+   "stable": "no",
+   "subgroup": "2-10"
+  }
+ },
+ {
+  "id": "final-inspection",
+  "setting": "At final inspection every unit passes or fails. The number of units inspected changes from day to day. You have 20 days.",
+  "ask": "Which tool shows whether the share of failed units is stable?",
+  "data": {
+   "head": [
+    "Day",
+    "Inspected",
+    "Failed"
+   ],
+   "rows": [
+    [
+     1,
+     212,
+     5
+    ],
+    [
+     2,
+     245,
+     7
+    ],
+    [
+     3,
+     198,
+     4
+    ],
+    [
+     4,
+     230,
+     6
+    ],
+    [
+     5,
+     260,
+     8
+    ]
+   ],
+   "note": "The first 5 of 20 days."
+  },
+  "answer": "p",
+  "why": "You count failed units, not the number of faults on them, and you follow their share over time. That is a p chart. It handles a changing number of units, because every day gets its own limits.",
+  "wrong": {
+   "c": "It counts defects on equal amounts. Here whole units fail, and the number inspected changes.",
+   "xbarr": "It needs measured values in small groups. Here each unit only passes or fails.",
+   "p1": "It gives one yes or no about one sample and a target. It doesn’t follow 20 days."
+  },
+  "steps": [
+   "Average share = 126 ÷ 4,471 = 2.82%.",
+   "Limits for a day = 2.82% ± 3 × √(p × (1 − p) ÷ units that day).",
+   "Day 14: 19 of 228 = 8.3%, and its upper limit is 6.1%. It is outside.",
+   "Look into day 14. The other days show ordinary variation, so leave the process alone for them."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "passfail"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "%",
+   "x": "Day",
+   "values": [
+    2.358,
+    2.857,
+    2.02,
+    2.609,
+    3.077,
+    1.604,
+    2.715,
+    2.083,
+    3.415,
+    2.146,
+    2.752,
+    3.175,
+    2.051,
+    8.333,
+    2.49,
+    2.392,
+    2.966,
+    1.786,
+    2.632,
+    2.429
+   ],
+   "counts": [
+    5,
+    7,
+    4,
+    6,
+    8,
+    3,
+    6,
+    5,
+    7,
+    5,
+    6,
+    8,
+    4,
+    19,
+    6,
+    5,
+    7,
+    4,
+    5,
+    6
+   ],
+   "sizes": [
+    212,
+    245,
+    198,
+    230,
+    260,
+    187,
+    221,
+    240,
+    205,
+    233,
+    218,
+    252,
+    195,
+    228,
+    241,
+    209,
+    236,
+    224,
+    190,
+    247
+   ],
+   "center": 2.82,
+   "upper": [
+    6.23,
+    5.99,
+    6.35,
+    6.09,
+    5.9,
+    6.45,
+    6.16,
+    6.02,
+    6.29,
+    6.07,
+    6.18,
+    5.95,
+    6.37,
+    6.11,
+    6.02,
+    6.25,
+    6.05,
+    6.14,
+    6.42,
+    5.98
+   ],
+   "lower": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "id": "invoice-errors",
+  "setting": "Each week you check 150 invoices. An invoice is wrong if it has at least one error, so an invoice with three errors counts once. You have 14 weeks.",
+  "ask": "Which control chart fits the weekly share of wrong invoices?",
+  "data": {
+   "head": [
+    "Week",
+    "Checked",
+    "Wrong"
+   ],
+   "rows": [
+    [
+     1,
+     150,
+     9
+    ],
+    [
+     2,
+     150,
+     12
+    ],
+    [
+     3,
+     150,
+     7
+    ],
+    [
+     4,
+     150,
+     11
+    ],
+    [
+     5,
+     150,
+     10
+    ]
+   ],
+   "note": "The first 5 of 14 weeks."
+  },
+  "answer": "p",
+  "why": "Every invoice is right or wrong, whatever the number of errors on it. So you count defective items, not defects, and that points to a p chart. If you counted every single error, it would be a c chart.",
+  "wrong": {
+   "c": "It is for the number of errors. Here an invoice counts once, even with three errors.",
+   "u": "It is for errors per invoice. You didn’t count the errors, only the wrong invoices.",
+   "chi": "It could test whether the 14 weeks differ, but it ignores their order and shows no limits to act on."
+  },
+  "steps": [
+   "Average share = 135 ÷ 2,100 = 6.43%.",
+   "Upper limit = 6.43% + 3 × 2.00% = 12.4%. The lower limit would be 0.4%.",
+   "The highest week has 13 of 150 = 8.7%, so all weeks are inside.",
+   "Because 150 is the same every week, an np chart, which plots the number of wrong invoices, shows the same thing."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "passfail"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "%",
+   "x": "Week",
+   "values": [
+    6.0,
+    8.0,
+    4.667,
+    7.333,
+    6.667,
+    5.333,
+    8.667,
+    6.0,
+    4.0,
+    7.333,
+    6.667,
+    8.0,
+    5.333,
+    6.0
+   ],
+   "counts": [
+    9,
+    12,
+    7,
+    11,
+    10,
+    8,
+    13,
+    9,
+    6,
+    11,
+    10,
+    12,
+    8,
+    9
+   ],
+   "sizes": [
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150,
+    150
+   ],
+   "center": 6.43,
+   "upper": 12.44,
+   "lower": 0.42
+  }
+ },
+ {
+  "id": "late-orders",
+  "setting": "A warehouse ships between 900 and 1,400 orders a week. Each order leaves on time or late. The manager calls a meeting whenever the number of late orders goes up.",
+  "ask": "Which tool shows whether a week is really worse, or only ordinary variation?",
+  "data": {
+   "head": [
+    "Week",
+    "Orders",
+    "Late"
+   ],
+   "rows": [
+    [
+     1,
+     940,
+     38
+    ],
+    [
+     2,
+     1120,
+     51
+    ],
+    [
+     3,
+     1385,
+     60
+    ],
+    [
+     4,
+     1010,
+     41
+    ],
+    [
+     5,
+     905,
+     33
+    ]
+   ],
+   "note": "The first 5 of 12 weeks."
+  },
+  "answer": "p",
+  "why": "Each order is late or not, and the weeks have different numbers of orders. So the share of late orders goes on a p chart. The number of late orders alone tends to go up in busy weeks.",
+  "wrong": {
+   "c": "It would plot the number late. A week with 1,385 orders has more late ones for the simple reason that it has more orders.",
+   "p2": "It compares two weeks. Testing every week against the last one would raise many false alarms.",
+   "xbarr": "It needs measured values in small groups. Late or on time is a yes or no."
+  },
+  "steps": [
+   "Average share = 574 ÷ 13,520 = 4.25%.",
+   "Upper limit for 905 orders: 6.26%. For 1,385 orders: 5.87%. More orders mean narrower limits.",
+   "Week 11 has the most late orders, 62, but its share is 5.1% and it is inside its limits.",
+   "No week stands out. A better rate needs a change to the process, not a meeting about one week."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "passfail"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "%",
+   "x": "Week",
+   "values": [
+    4.043,
+    4.554,
+    4.332,
+    4.059,
+    3.646,
+    4.567,
+    4.118,
+    4.34,
+    3.776,
+    4.104,
+    5.082,
+    4.0
+   ],
+   "counts": [
+    38,
+    51,
+    60,
+    41,
+    33,
+    58,
+    49,
+    46,
+    37,
+    55,
+    62,
+    44
+   ],
+   "sizes": [
+    940,
+    1120,
+    1385,
+    1010,
+    905,
+    1270,
+    1190,
+    1060,
+    980,
+    1340,
+    1220,
+    1100
+   ],
+   "center": 4.25,
+   "upper": [
+    6.22,
+    6.05,
+    5.87,
+    6.15,
+    6.26,
+    5.94,
+    6.0,
+    6.1,
+    6.18,
+    5.9,
+    5.98,
+    6.07
+   ],
+   "lower": [
+    2.27,
+    2.44,
+    2.62,
+    2.34,
+    2.23,
+    2.55,
+    2.49,
+    2.39,
+    2.31,
+    2.59,
+    2.51,
+    2.42
+   ]
+  }
+ },
+ {
+  "id": "paint-blemishes",
+  "setting": "You inspect one car door from every batch and count the paint blemishes on it. All doors have the same size. A door can have several blemishes.",
+  "ask": "Which control chart fits these counts?",
+  "data": {
+   "head": [
+    "Door",
+    "Blemishes"
+   ],
+   "rows": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "note": "The first 5 of 25 doors."
+  },
+  "answer": "c",
+  "why": "You count defects, not defective doors: one door can have five blemishes. Every inspected area is the same size, so the plain count can be plotted. That is a c chart.",
+  "wrong": {
+   "p": "It would only use whether a door has any blemish at all, and throw away how many.",
+   "imr": "It is made for measured values. It is a fallback for counts when the c chart’s assumption, defects that occur independently, doesn’t hold.",
+   "xbarr": "It needs groups of measured values, to work out averages and ranges."
+  },
+  "steps": [
+   "Average count = 95 ÷ 25 = 3.80 blemishes per door.",
+   "Upper limit = 3.80 + 3 × √3.80 = 9.65. The lower one is below 0, so there is none.",
+   "Door 15, with 11 blemishes, is outside. Look at what was different in that batch.",
+   "The c chart needs the same inspected amount every time. If doors differed in size, use a u chart."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "yes"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Door",
+   "values": [
+    4,
+    2,
+    5,
+    3,
+    6,
+    3,
+    4,
+    1,
+    5,
+    4,
+    2,
+    3,
+    5,
+    4,
+    11,
+    3,
+    2,
+    4,
+    6,
+    3,
+    4,
+    5,
+    2,
+    3,
+    1
+   ],
+   "center": 3.8,
+   "upper": 9.65,
+   "lower": 0
+  }
+ },
+ {
+  "id": "solder-defects",
+  "setting": "Every hour you take one circuit board and count its solder defects. All boards have the same design with the same number of joints.",
+  "ask": "Which tool shows whether the number of defects is stable?",
+  "data": {
+   "head": [
+    "Hour",
+    "Defects"
+   ],
+   "rows": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "note": "The first 5 of 20 hours."
+  },
+  "answer": "c",
+  "why": "A board can have many defects, so you count defects per board. Each board offers the same chances for a defect. Counting defects on equal units over time is what the c chart is for.",
+  "wrong": {
+   "p": "It needs boards sorted into good and bad. With about eight defects per board, nearly every board would be bad, and the chart would show nothing.",
+   "pareto": "It would rank the kinds of defects. It doesn’t show how the number changes over time.",
+   "xbarr": "It needs measured values in groups. This is one count per hour."
+  },
+  "steps": [
+   "Average = 152 ÷ 20 = 7.60 defects per board.",
+   "Limits = 7.60 ± 3 × √7.60: the upper one is 15.87, and the lower one is below 0, so there is none.",
+   "All 20 boards are inside. With no long runs or trends either, there is no sign of instability.",
+   "Stable at 7.6 defects per board isn’t good enough. A Pareto chart of defect types shows where to start."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "yes"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Hour",
+   "values": [
+    7,
+    9,
+    6,
+    8,
+    5,
+    10,
+    7,
+    6,
+    9,
+    8,
+    7,
+    11,
+    6,
+    8,
+    5,
+    9,
+    7,
+    8,
+    6,
+    10
+   ],
+   "center": 7.6,
+   "upper": 15.87,
+   "lower": 0
+  }
+ },
+ {
+  "id": "fabric-equal-rolls",
+  "setting": "A weaving mill counts the flaws in every roll of fabric. Every roll is exactly 100 m long.",
+  "ask": "Which control chart fits the number of flaws per roll?",
+  "data": {
+   "head": [
+    "Roll",
+    "Length, m",
+    "Flaws"
+   ],
+   "rows": [
+    [
+     1,
+     100,
+     3
+    ],
+    [
+     2,
+     100,
+     5
+    ],
+    [
+     3,
+     100,
+     2
+    ],
+    [
+     4,
+     100,
+     4
+    ],
+    [
+     5,
+     100,
+     6
+    ]
+   ],
+   "note": "The first 5 of 20 rolls."
+  },
+  "answer": "c",
+  "why": "Flaws are defects, and a roll can have several of them. All rolls have the same length, so their counts can be compared directly. That is a c chart.",
+  "wrong": {
+   "p": "It needs rolls that pass or fail. The count of flaws says more.",
+   "chi": "It tests counts in categories in one go. Here one count is followed from roll to roll.",
+   "imr": "It is made for measured values. The c chart gets its limits straight from the average count."
+  },
+  "steps": [
+   "Average = 73 ÷ 20 = 3.65 flaws per roll.",
+   "Upper limit = 3.65 + 3 × √3.65 = 9.38. No lower limit.",
+   "All rolls are inside.",
+   "If the rolls had different lengths, you would plot flaws per 100 m on a u chart."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "yes"
+  }
+ },
+ {
+  "id": "fabric-mixed-rolls",
+  "setting": "A weaving mill counts the flaws in every roll of fabric. The rolls are between 60 and 140 m long.",
+  "ask": "Which control chart fits?",
+  "data": {
+   "head": [
+    "Roll",
+    "Length, m",
+    "Flaws"
+   ],
+   "rows": [
+    [
+     1,
+     120,
+     5
+    ],
+    [
+     2,
+     80,
+     3
+    ],
+    [
+     3,
+     100,
+     4
+    ],
+    [
+     4,
+     140,
+     6
+    ],
+    [
+     5,
+     60,
+     2
+    ]
+   ],
+   "note": "The first 5 of 15 rolls."
+  },
+  "answer": "u",
+  "why": "You count defects, but a longer roll gives more chances for a flaw. So the counts are turned into flaws per 100 m, and each roll gets limits that fit its length. That is a u chart.",
+  "wrong": {
+   "c": "It needs the same length every time. A 140 m roll would look bad just for being long.",
+   "p": "It needs items that pass or fail. Here flaws are counted, and a roll can have several.",
+   "xbarr": "It needs measured values in small groups. These are counts."
+  },
+  "steps": [
+   "Average = 69 flaws ÷ 15.0 hundred meters = 4.60 flaws per 100 m.",
+   "Upper limit for a 60 m roll = 4.60 + 3 × √(4.60 ÷ 0.6) = 12.9. For a 140 m roll: 10.0.",
+   "Roll 11: 14 flaws on 120 m = 11.7 per 100 m, and its limit is 10.5. It is outside.",
+   "Check loom and yarn for roll 11."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "no"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Roll",
+   "values": [
+    4.167,
+    3.75,
+    4.0,
+    4.286,
+    3.333,
+    4.545,
+    3.333,
+    3.846,
+    4.286,
+    4.0,
+    11.667,
+    3.75,
+    4.286,
+    4.0,
+    3.333
+   ],
+   "counts": [
+    5,
+    3,
+    4,
+    6,
+    2,
+    5,
+    3,
+    5,
+    3,
+    4,
+    14,
+    3,
+    6,
+    4,
+    2
+   ],
+   "sizes": [
+    1.2,
+    0.8,
+    1.0,
+    1.4,
+    0.6,
+    1.1,
+    0.9,
+    1.3,
+    0.7,
+    1.0,
+    1.2,
+    0.8,
+    1.4,
+    1.0,
+    0.6
+   ],
+   "center": 4.6,
+   "upper": [
+    10.47,
+    11.79,
+    11.03,
+    10.04,
+    12.91,
+    10.73,
+    11.38,
+    10.24,
+    12.29,
+    11.03,
+    10.47,
+    11.79,
+    10.04,
+    11.03,
+    12.91
+   ],
+   "lower": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "id": "laptop-lots",
+  "setting": "Before shipping, every laptop in a lot is checked and all its faults are counted. A laptop can have several faults. The lots have 22 to 50 laptops.",
+  "ask": "Which control chart fits the faults per laptop from lot to lot?",
+  "data": {
+   "head": [
+    "Lot",
+    "Laptops",
+    "Faults"
+   ],
+   "rows": [
+    [
+     1,
+     24,
+     31
+    ],
+    [
+     2,
+     40,
+     46
+    ],
+    [
+     3,
+     31,
+     41
+    ],
+    [
+     4,
+     50,
+     63
+    ],
+    [
+     5,
+     22,
+     25
+    ]
+   ],
+   "note": "The first 5 of 12 lots."
+  },
+  "answer": "u",
+  "why": "Faults are defects, and there can be more faults than laptops. The lots differ in size, so you plot faults per laptop. A u chart does that, with limits that fit each lot.",
+  "wrong": {
+   "p": "It is for the share of faulty laptops. You counted every fault, and a share can’t go above 100%.",
+   "c": "It would plot the number of faults per lot. A big lot has more faults just because it is big.",
+   "imr": "It would give every lot the same limits. A lot of 22 varies more than a lot of 50."
+  },
+  "steps": [
+   "Average = 525 faults ÷ 422 laptops = 1.24 faults per laptop.",
+   "Upper limit for a lot of 22: 1.96. For a lot of 50: 1.72.",
+   "Lot 2 has 46 faults and lot 5 has 25, but per laptop that is 1.15 and 1.14: about the same.",
+   "All lots are inside. To get better, find the most common faults with a Pareto chart."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "no"
+  }
+ },
+ {
+  "id": "punch-list",
+  "setting": "On a building site you walk finished rooms every week and count the items for the punch list, such as a scratched door or a missing cover. Some weeks you inspect 6 rooms, other weeks 15. The rooms are about the same size and type.",
+  "ask": "Which tool shows whether workmanship is steady?",
+  "data": {
+   "head": [
+    "Week",
+    "Rooms",
+    "Items"
+   ],
+   "rows": [
+    [
+     1,
+     8,
+     17
+    ],
+    [
+     2,
+     12,
+     23
+    ],
+    [
+     3,
+     6,
+     14
+    ],
+    [
+     4,
+     10,
+     19
+    ],
+    [
+     5,
+     15,
+     33
+    ]
+   ],
+   "note": "The first 5 of 10 weeks."
+  },
+  "answer": "u",
+  "why": "The items are defects, and one room can have many. The number of rooms changes each week, so only items per room can be compared. That is a u chart.",
+  "wrong": {
+   "c": "It needs the same number of rooms every week.",
+   "p": "It needs rooms that are simply fine or not fine. You counted every item.",
+   "pareto": "It would rank the kinds of items, which helps to pick what to fix. It doesn’t show change from week to week."
+  },
+  "steps": [
+   "Average = 209 items ÷ 101 rooms = 2.07 items per room.",
+   "Limits for 6 rooms: 0.31 to 3.83. For 15 rooms: 0.96 to 3.18.",
+   "Week 5 has the most items, 33, but that is 2.2 per room and inside.",
+   "No sign that workmanship is changing. Ten weeks is a short record, so treat the limits as provisional."
+  ],
+  "tags": {
+   "goal": "monitor",
+   "data": "defects",
+   "same": "no"
+  },
+  "plot": {
+   "type": "run",
+   "unit": "",
+   "x": "Week",
+   "values": [
+    2.125,
+    1.917,
+    2.333,
+    1.9,
+    2.2,
+    1.714,
+    2.182,
+    2.222,
+    1.923,
+    2.2
+   ],
+   "counts": [
+    17,
+    23,
+    14,
+    19,
+    33,
+    12,
+    24,
+    20,
+    25,
+    22
+   ],
+   "sizes": [
+    8,
+    12,
+    6,
+    10,
+    15,
+    7,
+    11,
+    9,
+    13,
+    10
+   ],
+   "center": 2.07,
+   "upper": [
+    3.6,
+    3.32,
+    3.83,
+    3.43,
+    3.18,
+    3.7,
+    3.37,
+    3.51,
+    3.27,
+    3.43
+   ],
+   "lower": [
+    0.54,
+    0.82,
+    0.31,
+    0.7,
+    0.96,
+    0.44,
+    0.77,
+    0.63,
+    0.87,
+    0.7
+   ]
+  }
+ },
+ {
+  "id": "stable-shafts",
+  "setting": "The control charts for a shaft diameter have been calm for weeks. The values are bell-shaped. The specification is 25.00 ± 0.05 mm.",
+  "ask": "Can this process keep its parts inside the specification?",
+  "data": {
+   "head": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "Lower limit",
+     "24.95 mm"
+    ],
+    [
+     "Upper limit",
+     "25.05 mm"
+    ],
+    [
+     "Average",
+     "25.01 mm"
+    ],
+    [
+     "Standard deviation",
+     "0.012 mm"
+    ]
+   ]
+  },
+  "answer": "cap",
+  "why": "You compare the spread of a stable process with specification limits. That is a capability study. The two conditions are met: the charts are calm and the values are bell-shaped.",
+  "wrong": {
+   "t1": "It can show that the average is off 25.00 mm. It says nothing about how far single parts scatter.",
+   "xbarr": "It has done its job: the process is stable. Its limits come from the process, not from the customer.",
+   "p1": "It could test the share of bad parts, but that needs hundreds of parts sorted into good and bad. The measured values say more."
+  },
+  "steps": [
+   "Cp = (25.05 − 24.95) ÷ (6 × 0.012) = 1.39. It looks at the spread only.",
+   "Cpk = (25.05 − 25.01) ÷ (3 × 0.012) = 1.11. It also counts that the average sits off center.",
+   "Many companies ask for at least 1.33. Cp passes and Cpk doesn’t.",
+   "So move the average back to 25.00 mm. The spread is already small enough."
+  ],
+  "tags": {
+   "goal": "capability",
+   "data": "measured",
+   "stable": "yes"
+  },
+  "plot": {
+   "type": "curve",
+   "unit": "mm",
+   "mean": 25.01,
+   "sd": 0.012,
+   "lower": 24.95,
+   "upper": 25.05
+  }
+ },
+ {
+  "id": "seal-strength",
+  "setting": "A seal must hold at least 40 N. There is no upper limit. The process is stable, the values are bell-shaped, and the average is 47 N with a standard deviation of 1.9 N.",
+  "ask": "How well does the process meet the 40 N requirement?",
+  "data": {
+   "head": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "Lowest allowed",
+     "40 N"
+    ],
+    [
+     "Average",
+     "47 N"
+    ],
+    [
+     "Standard deviation",
+     "1.9 N"
+    ]
+   ]
+  },
+  "answer": "cap",
+  "why": "The question is how single seals sit against a specification limit, and the process is stable. That is a capability study with one limit. Cp needs both limits, so you report only Cpk.",
+  "wrong": {
+   "t1": "It would show that the average is above 40 N. That says little about the weakest seals.",
+   "imr": "It checks stability, and that has been done.",
+   "var": "It compares the spread of two or more groups. There is one process and one limit."
+  },
+  "steps": [
+   "Cpk = (47 − 40) ÷ (3 × 1.9) = 1.23.",
+   "The limit lies 3.7 standard deviations below the average.",
+   "With many companies asking for 1.33, this process falls just short.",
+   "Less variation or a higher average would both help."
+  ],
+  "tags": {
+   "goal": "capability",
+   "data": "measured",
+   "stable": "yes"
+  },
+  "plot": {
+   "type": "curve",
+   "unit": "N",
+   "mean": 47,
+   "sd": 1.9,
+   "lower": 40,
+   "upper": null
+  }
+ },
+ {
+  "id": "off-center",
+  "setting": "A stable, bell-shaped process cuts pins to 10.0 ± 0.3 mm. The average is 10.12 mm and the standard deviation 0.05 mm. The buyer wants a figure for how well the process fits the limits, including that it is off center.",
+  "ask": "Which tool gives that figure?",
+  "data": {
+   "head": [
+    "",
+    ""
+   ],
+   "rows": [
+    [
+     "Limits",
+     "9.7 to 10.3 mm"
+    ],
+    [
+     "Average",
+     "10.12 mm"
+    ],
+    [
+     "Standard deviation",
+     "0.05 mm"
+    ]
+   ]
+  },
+  "answer": "cap",
+  "why": "How a stable process with measured values fits its specification limits is what a capability study describes. Cpk looks at the nearer limit, so it shows the effect of the off-center average.",
+  "wrong": {
+   "t1": "It would confirm that the average isn’t 10.0 mm. The buyer asks how the parts fit the limits.",
+   "imr": "It shows whether the process is stable. That is already known.",
+   "corr": "It needs two measured quantities. There is only length."
+  },
+  "steps": [
+   "Cp = 0.6 ÷ (6 × 0.05) = 2.00. This is what a centered process could reach.",
+   "Cpk = (10.3 − 10.12) ÷ (3 × 0.05) = 1.20.",
+   "If the bell shape holds that far out, about 159 parts in a million would be too long.",
+   "Centering the process brings Cpk up to Cp, without reducing the spread."
+  ],
+  "tags": {
+   "goal": "capability",
+   "data": "measured",
+   "stable": "yes"
+  },
+  "plot": {
+   "type": "curve",
+   "unit": "mm",
+   "mean": 10.12,
+   "sd": 0.05,
+   "lower": 9.7,
+   "upper": 10.3
+  }
+ },
+ {
+  "id": "complaints",
+  "setting": "Customer service sorted last quarter’s 312 complaints by reason. The team can only work on one or two things.",
+  "ask": "Which tool shows where to start?",
+  "data": {
+   "head": [
+    "Reason",
+    "Complaints"
+   ],
+   "rows": [
+    [
+     "Billing",
+     17
+    ],
+    [
+     "Damaged box",
+     71
+    ],
+    [
+     "Late delivery",
+     138
+    ],
+    [
+     "Missing part",
+     31
+    ],
+    [
+     "Wrong item",
+     44
+    ],
+    [
+     "Other",
+     11
+    ]
+   ]
+  },
+  "answer": "pareto",
+  "why": "You have counts by reason and want to know which few matter most. A Pareto chart sorts the bars from tallest to shortest and adds a running percent. It turns a list into a decision.",
+  "wrong": {
+   "chi": "It could test whether all reasons are equally common. It doesn’t rank them or show where to start.",
+   "fishbone": "It collects possible causes of one problem. First you have to choose the problem.",
+   "c": "It follows a count over time. It doesn’t show which reason is the biggest."
+  },
+  "steps": [
+   "Sort the reasons by count, with “other” last.",
+   "Late delivery is 44% of all complaints. With damaged boxes it is 67%.",
+   "Start with late delivery.",
+   "Think about weighting: if a wrong item costs far more than a late one, rank by cost instead."
+  ],
+  "tags": {
+   "goal": "rank"
+  },
+  "plot": {
+   "type": "bars",
+   "unit": "",
+   "items": [
+    {
+     "name": "Late delivery",
+     "value": 138
+    },
+    {
+     "name": "Damaged box",
+     "value": 71
+    },
+    {
+     "name": "Wrong item",
+     "value": 44
+    },
+    {
+     "name": "Missing part",
+     "value": 31
+    },
+    {
+     "name": "Billing",
+     "value": 17
+    },
+    {
+     "name": "Other",
+     "value": 11
+    }
+   ],
+   "running": true
+  }
+ },
+ {
+  "id": "downtime-minutes",
+  "setting": "A line’s stops of last month are listed with their reason, the number of stops and the minutes lost.",
+  "ask": "Which tool shows which reasons cost the most time?",
+  "data": {
+   "head": [
+    "Reason",
+    "Stops",
+    "Minutes"
+   ],
+   "rows": [
+    [
+     "Jam",
+     21,
+     95
+    ],
+    [
+     "Material missing",
+     9,
+     310
+    ],
+    [
+     "Changeover",
+     14,
+     420
+    ],
+    [
+     "Sensor fault",
+     17,
+     120
+    ],
+    [
+     "Breakdown",
+     3,
+     275
+    ]
+   ]
+  },
+  "answer": "pareto",
+  "why": "You want to rank reasons by what they cost and pick the few that matter. That is a Pareto chart, drawn with minutes and not with the number of stops. Jams are the most frequent, but they lose the fewest minutes.",
+  "wrong": {
+   "fishbone": "It helps to find causes once you have picked a reason. It doesn’t rank anything.",
+   "imr": "It follows one value over time. Here reasons are compared over one month.",
+   "anova": "It tests whether averages of groups differ. You need a ranking of totals, not a test."
+  },
+  "steps": [
+   "Total = 1,220 minutes. Sort by minutes: changeover 420, material missing 310, breakdown 275.",
+   "These three make up 82% of the lost time.",
+   "Ranked by the number of stops, jams would have come first and you would have worked on the smallest loss.",
+   "Always ask what the bars should count: number, time or money."
+  ],
+  "tags": {
+   "goal": "rank"
+  },
+  "plot": {
+   "type": "bars",
+   "unit": "min",
+   "items": [
+    {
+     "name": "Changeover",
+     "value": 420
+    },
+    {
+     "name": "Material missing",
+     "value": 310
+    },
+    {
+     "name": "Breakdown",
+     "value": 275
+    },
+    {
+     "name": "Sensor fault",
+     "value": 120
+    },
+    {
+     "name": "Jam",
+     "value": 95
+    }
+   ],
+   "running": true
+  }
+ },
+ {
+  "id": "cracked-welds",
+  "setting": "A Pareto chart shows that cracked welds are the biggest defect. Nobody knows why they crack. Tomorrow you meet with a welder, a buyer and a maintenance technician.",
+  "ask": "Which tool do you use in the meeting?",
+  "data": {
+   "head": [
+    "What you know",
+    ""
+   ],
+   "rows": [
+    [
+     "Problem",
+     "Cracked welds"
+    ],
+    [
+     "Biggest defect?",
+     "Yes, already ranked"
+    ],
+    [
+     "Cause",
+     "Unknown"
+    ]
+   ]
+  },
+  "answer": "fishbone",
+  "why": "You have picked the problem and now need ideas about its causes, from people who see different sides of it. A fishbone diagram sorts these ideas under headings such as machine, method and material. The ideas are guesses until you check them with data.",
+  "wrong": {
+   "pareto": "It has already done its job by showing which defect is the biggest.",
+   "reg": "It can show whether a measured factor, such as current, is linked to a measured result. First you need to know which factors to measure.",
+   "cap": "It says how well a process meets its limits, not why it doesn’t."
+  },
+  "steps": [
+   "Write “cracked welds” at the head of the fish.",
+   "Draw a bone for each heading: machine, method, material, measurement, people, environment.",
+   "Collect ideas, and ask “why?” again for each one.",
+   "Pick the two or three most likely causes and plan how to check each with data."
+  ],
+  "tags": {
+   "goal": "causes"
+  },
+  "plot": {
+   "type": "fish",
+   "effect": "Cracked welds",
+   "bones": [
+    [
+     "Machine",
+     "Worn tip"
+    ],
+    [
+     "Method",
+     "Speed too high"
+    ],
+    [
+     "Material",
+     "Damp electrodes"
+    ],
+    [
+     "Measurement",
+     "No crack test"
+    ],
+    [
+     "People",
+     "New welder"
+    ],
+    [
+     "Environment",
+     "Cold hall"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "late-material",
+  "setting": "Material has been reaching a building site late for two months. There are no records yet that say why. Purchasing, the foreman and the supplier all have their own explanation.",
+  "ask": "Which tool do you start with?",
+  "data": {
+   "head": [
+    "What you know",
+    ""
+   ],
+   "rows": [
+    [
+     "Problem",
+     "Material arrives late"
+    ],
+    [
+     "Data on reasons",
+     "None yet"
+    ],
+    [
+     "Opinions",
+     "Three different ones"
+    ]
+   ]
+  },
+  "answer": "fishbone",
+  "why": "There is one problem, many opinions and no data yet. A fishbone diagram puts all possible causes on one page, sorted, so nobody’s explanation is lost. It also shows which data to collect next.",
+  "wrong": {
+   "pareto": "It needs counts by reason, and nobody has recorded any. It comes next, once late deliveries are logged with a reason.",
+   "chi": "It needs a table of counts. There are no counts yet.",
+   "t2": "It compares two measured averages. Nothing has been measured yet."
+  },
+  "steps": [
+   "Write “material arrives late” at the head.",
+   "Use headings that fit the case, such as ordering, supplier, transport, site and information.",
+   "Mark the causes that you can check quickly, for example with order dates.",
+   "Log every delivery with its reason for a few weeks, then draw a Pareto chart."
+  ],
+  "tags": {
+   "goal": "causes"
+  }
+ }
+]

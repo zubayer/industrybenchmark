@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files and the one pinned Chart.js file may load. Nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.6.3/; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Work out how much to order, when to reorder and how much safety stock to hold, then test the policy in a simulated year.">
+<title>Inventory Policy Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3l5 9V3l5 9V3l4 8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Inventory Policy Lab</h1>
+  <p>How much to order, when to reorder, and how well that holds up in a simulated year.</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="true">Order size</button>
+    <button type="button" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1">Simulation</button>
+    <button type="button" role="tab" id="tab-abc" aria-controls="panel-abc" aria-selected="false" tabindex="-1">ABC analysis</button>
+  </div>
+  <p id="chart-warning" class="notice" hidden>The chart library didn't load, so charts are hidden. Every number and table still works.</p>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+
+  <section role="tabpanel" id="panel-policy" aria-labelledby="tab-policy">
+    <form id="item-form" class="card" novalidate>
+      <h2>Item</h2>
+      <div class="fields" id="item-fields"></div>
+      <div class="actions">
+        <button type="button" id="sample-item">Use sample values</button>
+        <button type="button" id="copy-link">Copy link</button>
+      </div>
+      <p id="share-status" class="hint" role="status"></p>
+      <input id="share-link" class="share-link" readonly hidden aria-label="Link to these inputs">
+    </form>
+
+    <p id="policy-problem" class="notice" role="status" hidden></p>
+    <div id="policy-results">
+      <p class="answer" id="policy-answer"></p>
+      <p id="demand-note" class="notice" hidden></p>
+      <dl class="tiles" id="policy-tiles"></dl>
+
+      <div class="card">
+        <h2>Yearly cost by order quantity</h2>
+        <p class="hint">Ordering cost falls and holding cost rises as orders get bigger. The total is lowest where the two are equal.</p>
+        <div class="chart"><canvas id="cost-chart" role="img" aria-label="Line chart of yearly ordering, holding and total cost by order quantity. The table below has the same figures."></canvas></div>
+        <details>
+          <summary>Show these figures as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Cost by order quantity"><table id="cost-table"></table></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>What each service level costs</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Service level table"><table id="service-table"></table></div>
+        <div class="actions"><button type="button" id="service-csv">Download CSV</button></div>
+      </div>
+
+      <div class="card">
+        <h2>How the numbers fit together</h2>
+        <dl class="facts" id="policy-facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-sim" aria-labelledby="tab-sim" hidden>
+    <form id="sim-form" class="card" novalidate>
+      <h2>Simulation settings</h2>
+      <p class="hint" id="sim-item"></p>
+      <div class="fields" id="sim-fields"></div>
+    </form>
+
+    <p id="sim-problem" class="notice" role="status" hidden></p>
+    <div id="sim-results">
+      <p class="answer" id="sim-answer"></p>
+      <div class="card">
+        <h2>Two policies, same demand</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Policy comparison"><table id="compare-table"></table></div>
+        <p class="hint">Cost covers ordering and holding only. Lost sales are counted in units, not priced, so a policy that runs out more can look cheaper than it is.</p>
+      </div>
+
+      <div class="card">
+        <h2>Stock on hand at the end of each day</h2>
+        <label class="inline" for="chart-policy">Policy shown
+          <select id="chart-policy">
+            <option value="sQ">Fixed order size (s, Q)</option>
+            <option value="RS">Fixed review day (R, S)</option>
+          </select>
+        </label>
+        <div class="chart"><canvas id="stock-chart" role="img" aria-label="Line chart of daily closing stock. Download the daily log for the same figures."></canvas></div>
+        <p class="hint" id="stock-note"></p>
+        <div class="actions"><button type="button" id="log-csv">Download daily log (CSV)</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Does it hold up over 200 years?</h2>
+        <p class="hint">One year has only a few order cycles, so luck matters. This repeats the year 200 times with different demand.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Long-run averages"><table id="long-table"></table></div>
+      </div>
+
+      <details class="card">
+        <summary>What the simulation assumes</summary>
+        <ul>
+          <li>Daily demand follows a normal distribution, cut off at zero, and is spread evenly through the day.</li>
+          <li>The (s, Q) policy orders Q units the moment stock on hand plus on order reaches the reorder point s.</li>
+          <li>The (R, S) policy looks once every R days and orders enough to bring stock on hand plus on order up to S.</li>
+          <li>Demand that finds an empty shelf is lost. It is not back-ordered.</li>
+          <li>A run-in period before day 1 fills the pipeline and is left out of the results.</li>
+          <li>Each simulated year is 365 working days. Costs are scaled to your working days per year.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-abc" aria-labelledby="tab-abc" hidden>
+    <form id="abc-form" class="card" novalidate>
+      <h2>Items</h2>
+      <label for="abc-text">Paste rows of: item, annual_units, unit_cost</label>
+      <textarea id="abc-text" rows="7" spellcheck="false" aria-describedby="abc-private"></textarea>
+      <p class="hint" id="abc-private">Your list stays in this browser tab. It is not uploaded or saved.</p>
+      <div class="actions">
+        <label class="file" for="abc-file">Or choose a CSV file <input type="file" id="abc-file" accept=".csv,text/csv,text/plain"></label>
+        <button type="button" id="sample-abc">Use sample items</button>
+      </div>
+      <div class="fields" id="abc-fields"></div>
+    </form>
+
+    <div id="abc-problem" class="notice" role="status" hidden></div>
+    <div id="abc-results" hidden>
+      <p class="answer" id="abc-answer"></p>
+      <div class="card">
+        <h2>Share of yearly value</h2>
+        <div class="chart"><canvas id="pareto-chart" role="img" aria-label="Pareto chart: each item's share of yearly value with the running total. The table below has the same figures."></canvas></div>
+        <p class="hint" id="pareto-note"></p>
+      </div>
+      <div class="card">
+        <h2>Class summary</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Class summary"><table id="abc-summary"></table></div>
+      </div>
+      <div class="card">
+        <h2>Ranked items</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Ranked items"><table id="abc-table"></table></div>
+        <div class="actions"><button type="button" id="abc-csv">Download CSV</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Runs entirely in your browser. Inputs are remembered on this device only.</footer>
+</body>
+</html>

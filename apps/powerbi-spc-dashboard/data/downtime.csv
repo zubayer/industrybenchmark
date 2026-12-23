@@ -1,0 +1,801 @@
+date,line,shift,cause,minutes
+2026-07-01,A,Day,changeover,31
+2026-07-01,A,Day,jam,17
+2026-07-01,A,Night,changeover,44
+2026-07-01,A,Night,material wait,17
+2026-07-01,B,Day,changeover,28
+2026-07-01,B,Night,changeover,23
+2026-07-01,B,Night,material wait,22
+2026-07-01,B,Night,quality hold,29
+2026-07-02,A,Day,changeover,50
+2026-07-02,A,Night,jam,15
+2026-07-02,B,Day,changeover,32
+2026-07-02,B,Day,breakdown,69
+2026-07-02,B,Day,jam,13
+2026-07-03,A,Day,changeover,25
+2026-07-03,A,Day,jam,11
+2026-07-03,A,Night,changeover,24
+2026-07-03,A,Night,breakdown,80
+2026-07-03,B,Day,changeover,49
+2026-07-03,B,Night,changeover,30
+2026-07-03,B,Night,material wait,18
+2026-07-04,A,Night,changeover,17
+2026-07-04,A,Night,jam,13
+2026-07-04,A,Night,quality hold,55
+2026-07-04,B,Day,changeover,34
+2026-07-04,B,Day,jam,15
+2026-07-04,B,Day,material wait,23
+2026-07-04,B,Night,changeover,28
+2026-07-05,A,Day,jam,11
+2026-07-05,A,Night,changeover,29
+2026-07-05,A,Night,jam,27
+2026-07-05,B,Day,changeover,19
+2026-07-06,A,Day,jam,12
+2026-07-06,A,Night,jam,12
+2026-07-06,A,Night,material wait,15
+2026-07-06,B,Day,jam,15
+2026-07-06,B,Night,changeover,34
+2026-07-06,B,Night,jam,9
+2026-07-06,B,Night,material wait,11
+2026-07-07,A,Day,changeover,23
+2026-07-07,A,Day,jam,9
+2026-07-07,A,Night,changeover,24
+2026-07-07,A,Night,jam,11
+2026-07-07,A,Night,material wait,21
+2026-07-07,B,Day,changeover,19
+2026-07-07,B,Day,jam,12
+2026-07-07,B,Night,changeover,30
+2026-07-08,A,Day,changeover,25
+2026-07-08,A,Night,changeover,25
+2026-07-08,A,Night,jam,13
+2026-07-08,B,Night,changeover,48
+2026-07-08,B,Night,jam,17
+2026-07-09,A,Day,changeover,26
+2026-07-09,A,Day,jam,18
+2026-07-09,A,Day,material wait,22
+2026-07-09,A,Night,changeover,23
+2026-07-09,A,Night,material wait,34
+2026-07-09,B,Day,changeover,19
+2026-07-10,A,Day,changeover,30
+2026-07-10,A,Day,jam,10
+2026-07-10,A,Night,changeover,42
+2026-07-10,A,Night,jam,15
+2026-07-10,B,Day,changeover,29
+2026-07-10,B,Day,jam,20
+2026-07-10,B,Night,jam,16
+2026-07-11,A,Day,quality hold,21
+2026-07-11,A,Night,changeover,18
+2026-07-11,A,Night,jam,16
+2026-07-11,B,Day,changeover,19
+2026-07-11,B,Day,jam,21
+2026-07-11,B,Night,changeover,18
+2026-07-11,B,Night,jam,8
+2026-07-12,A,Day,breakdown,109
+2026-07-12,A,Day,quality hold,23
+2026-07-12,A,Night,changeover,25
+2026-07-12,A,Night,jam,24
+2026-07-12,B,Day,changeover,21
+2026-07-12,B,Night,changeover,17
+2026-07-12,B,Night,jam,15
+2026-07-12,B,Night,material wait,15
+2026-07-13,A,Day,changeover,27
+2026-07-13,A,Night,changeover,31
+2026-07-13,B,Day,changeover,25
+2026-07-13,B,Day,jam,8
+2026-07-13,B,Day,material wait,23
+2026-07-13,B,Night,changeover,31
+2026-07-13,B,Night,jam,17
+2026-07-14,A,Day,changeover,26
+2026-07-14,A,Day,jam,17
+2026-07-14,A,Night,changeover,19
+2026-07-14,B,Day,changeover,40
+2026-07-14,B,Night,changeover,26
+2026-07-14,B,Night,jam,16
+2026-07-15,A,Day,changeover,37
+2026-07-15,B,Day,changeover,44
+2026-07-15,B,Day,material wait,35
+2026-07-15,B,Night,changeover,27
+2026-07-15,B,Night,jam,17
+2026-07-15,B,Night,material wait,24
+2026-07-16,A,Day,changeover,15
+2026-07-16,A,Day,jam,11
+2026-07-16,A,Night,changeover,24
+2026-07-16,B,Day,changeover,18
+2026-07-16,B,Night,breakdown,64
+2026-07-16,B,Night,material wait,22
+2026-07-17,A,Day,changeover,15
+2026-07-17,A,Day,jam,12
+2026-07-17,B,Day,changeover,39
+2026-07-17,B,Day,jam,11
+2026-07-17,B,Night,changeover,62
+2026-07-17,B,Night,jam,20
+2026-07-18,A,Day,changeover,28
+2026-07-18,A,Day,material wait,27
+2026-07-18,A,Night,changeover,29
+2026-07-18,A,Night,material wait,10
+2026-07-18,A,Night,quality hold,34
+2026-07-18,B,Day,changeover,29
+2026-07-18,B,Day,breakdown,66
+2026-07-18,B,Night,jam,8
+2026-07-18,B,Night,material wait,26
+2026-07-19,A,Day,changeover,46
+2026-07-19,A,Day,jam,11
+2026-07-19,A,Day,material wait,17
+2026-07-19,A,Night,jam,6
+2026-07-19,A,Night,material wait,15
+2026-07-19,B,Day,changeover,19
+2026-07-19,B,Night,changeover,25
+2026-07-20,A,Day,changeover,19
+2026-07-20,A,Day,material wait,14
+2026-07-20,A,Night,quality hold,25
+2026-07-20,B,Day,changeover,38
+2026-07-20,B,Day,material wait,28
+2026-07-20,B,Night,changeover,21
+2026-07-21,A,Day,changeover,12
+2026-07-21,A,Day,jam,19
+2026-07-21,A,Night,changeover,37
+2026-07-21,B,Day,changeover,15
+2026-07-21,B,Day,jam,11
+2026-07-21,B,Night,jam,13
+2026-07-22,A,Day,changeover,19
+2026-07-22,A,Day,jam,14
+2026-07-22,A,Night,changeover,30
+2026-07-22,A,Night,breakdown,57
+2026-07-22,A,Night,material wait,38
+2026-07-22,B,Day,changeover,41
+2026-07-22,B,Day,jam,13
+2026-07-22,B,Day,quality hold,50
+2026-07-22,B,Night,changeover,22
+2026-07-23,A,Night,changeover,41
+2026-07-23,B,Night,changeover,23
+2026-07-23,B,Night,jam,12
+2026-07-23,B,Night,material wait,21
+2026-07-24,A,Night,changeover,10
+2026-07-24,B,Day,changeover,53
+2026-07-24,B,Day,jam,14
+2026-07-24,B,Night,material wait,21
+2026-07-25,A,Day,changeover,24
+2026-07-25,A,Day,material wait,43
+2026-07-25,A,Night,changeover,25
+2026-07-25,B,Day,changeover,29
+2026-07-25,B,Day,breakdown,85
+2026-07-25,B,Night,changeover,13
+2026-07-25,B,Night,material wait,20
+2026-07-26,A,Day,changeover,16
+2026-07-26,A,Day,jam,23
+2026-07-26,A,Night,changeover,16
+2026-07-26,B,Day,changeover,26
+2026-07-26,B,Day,jam,6
+2026-07-26,B,Day,material wait,10
+2026-07-26,B,Night,changeover,29
+2026-07-27,A,Day,changeover,23
+2026-07-27,A,Day,material wait,17
+2026-07-27,A,Night,jam,9
+2026-07-27,A,Night,material wait,17
+2026-07-27,B,Day,changeover,35
+2026-07-27,B,Night,changeover,22
+2026-07-28,A,Day,changeover,18
+2026-07-28,A,Day,breakdown,124
+2026-07-28,A,Night,changeover,29
+2026-07-28,A,Night,jam,23
+2026-07-28,A,Night,material wait,25
+2026-07-28,B,Day,changeover,42
+2026-07-28,B,Day,jam,8
+2026-07-28,B,Night,changeover,27
+2026-07-28,B,Night,jam,15
+2026-07-29,A,Day,material wait,17
+2026-07-29,A,Night,changeover,26
+2026-07-29,B,Day,changeover,17
+2026-07-29,B,Day,jam,17
+2026-07-29,B,Night,changeover,18
+2026-07-29,B,Night,breakdown,37
+2026-07-29,B,Night,quality hold,49
+2026-07-30,A,Day,changeover,20
+2026-07-30,A,Day,jam,16
+2026-07-30,A,Night,changeover,26
+2026-07-30,A,Night,jam,16
+2026-07-30,B,Day,changeover,50
+2026-07-30,B,Day,breakdown,107
+2026-07-30,B,Day,jam,19
+2026-07-30,B,Night,changeover,31
+2026-07-31,A,Day,changeover,37
+2026-07-31,A,Day,jam,18
+2026-07-31,A,Night,changeover,17
+2026-07-31,A,Night,jam,17
+2026-07-31,A,Night,quality hold,27
+2026-07-31,B,Day,changeover,29
+2026-07-31,B,Night,changeover,17
+2026-08-01,A,Day,changeover,29
+2026-08-01,A,Day,jam,22
+2026-08-01,A,Day,material wait,19
+2026-08-01,A,Night,changeover,44
+2026-08-01,A,Night,jam,17
+2026-08-01,B,Day,changeover,29
+2026-08-01,B,Night,material wait,26
+2026-08-02,A,Day,changeover,27
+2026-08-02,A,Night,changeover,25
+2026-08-02,A,Night,material wait,21
+2026-08-02,B,Day,changeover,16
+2026-08-02,B,Day,breakdown,114
+2026-08-02,B,Night,changeover,34
+2026-08-03,A,Day,changeover,49
+2026-08-03,A,Day,jam,14
+2026-08-03,A,Night,changeover,14
+2026-08-03,B,Day,changeover,39
+2026-08-03,B,Day,quality hold,35
+2026-08-03,B,Night,changeover,22
+2026-08-04,A,Day,changeover,38
+2026-08-04,A,Night,changeover,23
+2026-08-04,A,Night,jam,17
+2026-08-04,B,Day,changeover,24
+2026-08-04,B,Night,changeover,26
+2026-08-05,A,Day,changeover,33
+2026-08-05,A,Day,jam,10
+2026-08-05,A,Day,material wait,41
+2026-08-05,A,Day,quality hold,28
+2026-08-05,A,Night,changeover,35
+2026-08-05,A,Night,jam,11
+2026-08-05,A,Night,material wait,18
+2026-08-05,B,Day,jam,11
+2026-08-05,B,Night,changeover,35
+2026-08-05,B,Night,breakdown,87
+2026-08-06,A,Day,changeover,65
+2026-08-06,A,Day,jam,8
+2026-08-06,A,Night,changeover,26
+2026-08-06,A,Night,jam,18
+2026-08-06,B,Day,changeover,31
+2026-08-06,B,Day,material wait,12
+2026-08-06,B,Night,changeover,27
+2026-08-06,B,Night,jam,7
+2026-08-07,A,Day,changeover,45
+2026-08-07,A,Day,jam,11
+2026-08-07,A,Night,jam,22
+2026-08-07,B,Day,changeover,21
+2026-08-07,B,Day,breakdown,73
+2026-08-07,B,Day,jam,13
+2026-08-07,B,Day,material wait,23
+2026-08-07,B,Night,breakdown,77
+2026-08-08,A,Night,changeover,23
+2026-08-08,A,Night,breakdown,136
+2026-08-08,B,Day,changeover,51
+2026-08-08,B,Day,material wait,17
+2026-08-08,B,Night,changeover,23
+2026-08-08,B,Night,jam,12
+2026-08-08,B,Night,material wait,20
+2026-08-09,A,Day,changeover,27
+2026-08-09,A,Night,changeover,14
+2026-08-09,A,Night,quality hold,44
+2026-08-09,B,Day,changeover,18
+2026-08-09,B,Night,changeover,15
+2026-08-10,A,Day,changeover,23
+2026-08-10,A,Night,changeover,37
+2026-08-10,A,Night,breakdown,127
+2026-08-10,B,Day,changeover,26
+2026-08-10,B,Night,changeover,22
+2026-08-11,A,Day,changeover,21
+2026-08-11,A,Day,jam,15
+2026-08-11,A,Night,changeover,15
+2026-08-11,B,Day,jam,9
+2026-08-11,B,Night,changeover,27
+2026-08-11,B,Night,jam,17
+2026-08-11,B,Night,material wait,15
+2026-08-12,A,Night,changeover,33
+2026-08-12,B,Day,changeover,24
+2026-08-12,B,Night,jam,17
+2026-08-13,A,Day,changeover,30
+2026-08-13,A,Day,quality hold,21
+2026-08-13,A,Night,changeover,17
+2026-08-13,A,Night,material wait,17
+2026-08-13,B,Day,changeover,13
+2026-08-13,B,Day,jam,23
+2026-08-13,B,Night,jam,13
+2026-08-13,B,Night,material wait,18
+2026-08-14,A,Day,changeover,19
+2026-08-14,A,Night,changeover,21
+2026-08-14,A,Night,jam,20
+2026-08-14,A,Night,material wait,31
+2026-08-14,B,Day,changeover,13
+2026-08-14,B,Day,material wait,23
+2026-08-14,B,Night,changeover,19
+2026-08-14,B,Night,material wait,23
+2026-08-15,A,Night,changeover,22
+2026-08-15,A,Night,breakdown,144
+2026-08-16,A,Day,changeover,22
+2026-08-16,A,Night,changeover,25
+2026-08-16,B,Day,changeover,19
+2026-08-16,B,Day,breakdown,93
+2026-08-16,B,Day,jam,14
+2026-08-16,B,Night,changeover,37
+2026-08-16,B,Night,jam,18
+2026-08-17,A,Day,changeover,20
+2026-08-17,A,Day,jam,17
+2026-08-17,A,Night,changeover,29
+2026-08-17,A,Night,jam,24
+2026-08-17,A,Night,material wait,48
+2026-08-17,A,Night,quality hold,30
+2026-08-17,B,Day,changeover,56
+2026-08-17,B,Day,jam,23
+2026-08-17,B,Night,changeover,33
+2026-08-17,B,Night,jam,10
+2026-08-18,A,Day,changeover,32
+2026-08-18,A,Day,jam,13
+2026-08-18,A,Night,jam,11
+2026-08-18,B,Day,changeover,37
+2026-08-18,B,Day,breakdown,49
+2026-08-18,B,Night,changeover,28
+2026-08-18,B,Night,jam,16
+2026-08-19,A,Day,jam,30
+2026-08-19,A,Night,changeover,21
+2026-08-19,A,Night,jam,10
+2026-08-19,A,Night,material wait,21
+2026-08-19,B,Day,changeover,22
+2026-08-19,B,Night,changeover,35
+2026-08-20,A,Day,material wait,24
+2026-08-20,A,Night,jam,13
+2026-08-20,A,Night,material wait,25
+2026-08-20,B,Day,changeover,47
+2026-08-20,B,Day,jam,13
+2026-08-20,B,Night,changeover,27
+2026-08-20,B,Night,quality hold,20
+2026-08-21,A,Day,changeover,31
+2026-08-21,A,Night,jam,9
+2026-08-21,B,Day,changeover,27
+2026-08-21,B,Day,jam,21
+2026-08-21,B,Day,quality hold,46
+2026-08-21,B,Night,changeover,16
+2026-08-21,B,Night,jam,18
+2026-08-21,B,Night,material wait,13
+2026-08-22,A,Day,changeover,22
+2026-08-22,A,Day,jam,17
+2026-08-22,A,Day,material wait,20
+2026-08-22,A,Night,changeover,28
+2026-08-22,B,Day,jam,17
+2026-08-23,A,Day,changeover,21
+2026-08-23,A,Night,changeover,45
+2026-08-23,A,Night,breakdown,74
+2026-08-23,B,Day,changeover,21
+2026-08-23,B,Night,changeover,40
+2026-08-23,B,Night,jam,23
+2026-08-24,A,Night,changeover,21
+2026-08-24,B,Night,changeover,30
+2026-08-25,A,Night,changeover,31
+2026-08-25,A,Night,jam,14
+2026-08-25,A,Night,material wait,43
+2026-08-25,B,Day,changeover,35
+2026-08-25,B,Night,changeover,29
+2026-08-25,B,Night,jam,24
+2026-08-26,A,Day,jam,17
+2026-08-26,A,Day,material wait,36
+2026-08-26,A,Night,changeover,24
+2026-08-26,A,Night,jam,15
+2026-08-26,A,Night,material wait,25
+2026-08-26,B,Day,changeover,20
+2026-08-26,B,Day,jam,10
+2026-08-26,B,Day,quality hold,42
+2026-08-26,B,Night,changeover,39
+2026-08-26,B,Night,jam,10
+2026-08-26,B,Night,material wait,27
+2026-08-27,A,Day,changeover,22
+2026-08-27,A,Day,breakdown,172
+2026-08-27,A,Day,jam,13
+2026-08-27,A,Night,changeover,37
+2026-08-27,B,Day,changeover,21
+2026-08-27,B,Night,changeover,36
+2026-08-27,B,Night,material wait,32
+2026-08-28,A,Day,changeover,26
+2026-08-28,A,Day,jam,19
+2026-08-28,A,Day,material wait,18
+2026-08-28,A,Night,jam,8
+2026-08-28,B,Day,changeover,14
+2026-08-28,B,Night,changeover,21
+2026-08-28,B,Night,jam,7
+2026-08-29,A,Day,jam,6
+2026-08-29,A,Night,changeover,18
+2026-08-29,B,Day,changeover,22
+2026-08-29,B,Night,changeover,24
+2026-08-29,B,Night,jam,6
+2026-08-30,A,Day,changeover,19
+2026-08-30,A,Day,jam,30
+2026-08-30,B,Day,changeover,28
+2026-08-30,B,Night,changeover,19
+2026-08-31,A,Day,changeover,44
+2026-08-31,A,Day,quality hold,48
+2026-08-31,B,Day,changeover,35
+2026-08-31,B,Day,jam,22
+2026-08-31,B,Night,changeover,33
+2026-09-01,A,Day,changeover,20
+2026-09-01,A,Day,material wait,28
+2026-09-01,A,Day,quality hold,35
+2026-09-01,A,Night,changeover,29
+2026-09-01,A,Night,jam,14
+2026-09-01,B,Day,changeover,54
+2026-09-01,B,Day,jam,11
+2026-09-01,B,Night,jam,15
+2026-09-02,A,Day,changeover,32
+2026-09-02,A,Day,material wait,29
+2026-09-02,A,Night,changeover,23
+2026-09-02,A,Night,breakdown,93
+2026-09-02,A,Night,jam,19
+2026-09-02,B,Day,changeover,31
+2026-09-02,B,Day,breakdown,90
+2026-09-02,B,Night,changeover,36
+2026-09-03,A,Day,changeover,18
+2026-09-03,A,Night,changeover,35
+2026-09-03,B,Day,changeover,44
+2026-09-03,B,Day,jam,13
+2026-09-04,A,Day,changeover,20
+2026-09-04,A,Night,changeover,38
+2026-09-04,B,Day,changeover,25
+2026-09-04,B,Night,changeover,39
+2026-09-05,A,Day,changeover,25
+2026-09-05,A,Night,changeover,29
+2026-09-05,A,Night,jam,17
+2026-09-05,B,Day,changeover,22
+2026-09-05,B,Night,changeover,15
+2026-09-06,A,Day,changeover,24
+2026-09-06,A,Day,jam,15
+2026-09-06,A,Night,jam,11
+2026-09-06,B,Day,changeover,35
+2026-09-06,B,Night,changeover,73
+2026-09-06,B,Night,material wait,19
+2026-09-07,A,Day,changeover,30
+2026-09-07,A,Night,changeover,36
+2026-09-07,A,Night,jam,16
+2026-09-07,A,Night,material wait,31
+2026-09-07,A,Night,quality hold,22
+2026-09-07,B,Day,changeover,33
+2026-09-07,B,Night,changeover,29
+2026-09-07,B,Night,material wait,12
+2026-09-08,A,Day,changeover,22
+2026-09-08,A,Day,quality hold,25
+2026-09-08,A,Night,changeover,22
+2026-09-08,A,Night,jam,24
+2026-09-08,A,Night,material wait,24
+2026-09-08,B,Day,changeover,33
+2026-09-08,B,Day,breakdown,63
+2026-09-08,B,Night,jam,16
+2026-09-09,A,Day,changeover,30
+2026-09-09,A,Day,breakdown,75
+2026-09-09,A,Day,material wait,25
+2026-09-09,A,Day,quality hold,46
+2026-09-09,A,Night,quality hold,24
+2026-09-09,B,Day,changeover,17
+2026-09-09,B,Night,changeover,32
+2026-09-09,B,Night,jam,15
+2026-09-10,A,Day,changeover,24
+2026-09-10,A,Night,breakdown,88
+2026-09-10,A,Night,jam,19
+2026-09-10,A,Night,material wait,15
+2026-09-10,B,Day,changeover,29
+2026-09-10,B,Day,quality hold,29
+2026-09-10,B,Night,changeover,24
+2026-09-10,B,Night,jam,28
+2026-09-11,A,Day,changeover,20
+2026-09-11,A,Night,changeover,35
+2026-09-11,A,Night,material wait,34
+2026-09-11,B,Day,changeover,41
+2026-09-11,B,Day,jam,9
+2026-09-11,B,Night,jam,13
+2026-09-11,B,Night,material wait,18
+2026-09-12,A,Day,changeover,22
+2026-09-12,A,Day,material wait,36
+2026-09-12,A,Night,changeover,38
+2026-09-12,A,Night,jam,14
+2026-09-12,A,Night,quality hold,28
+2026-09-12,B,Day,changeover,37
+2026-09-12,B,Day,jam,18
+2026-09-12,B,Day,material wait,20
+2026-09-12,B,Night,changeover,17
+2026-09-12,B,Night,jam,17
+2026-09-13,A,Day,changeover,20
+2026-09-13,A,Day,breakdown,111
+2026-09-13,B,Day,changeover,17
+2026-09-13,B,Day,material wait,15
+2026-09-14,A,Day,changeover,29
+2026-09-14,A,Day,jam,15
+2026-09-14,A,Day,material wait,43
+2026-09-14,A,Night,changeover,36
+2026-09-14,A,Night,material wait,23
+2026-09-14,B,Day,breakdown,118
+2026-09-14,B,Day,jam,27
+2026-09-14,B,Night,changeover,38
+2026-09-15,A,Day,changeover,28
+2026-09-15,A,Night,changeover,39
+2026-09-15,B,Day,changeover,34
+2026-09-15,B,Day,jam,10
+2026-09-15,B,Night,changeover,18
+2026-09-16,A,Day,changeover,26
+2026-09-16,A,Night,changeover,29
+2026-09-16,A,Night,material wait,10
+2026-09-16,B,Day,changeover,30
+2026-09-16,B,Night,changeover,32
+2026-09-16,B,Night,jam,11
+2026-09-17,A,Day,jam,24
+2026-09-17,A,Night,changeover,34
+2026-09-17,A,Night,jam,17
+2026-09-17,B,Day,changeover,23
+2026-09-17,B,Day,jam,11
+2026-09-17,B,Night,changeover,21
+2026-09-17,B,Night,breakdown,56
+2026-09-18,A,Day,changeover,19
+2026-09-18,A,Day,material wait,21
+2026-09-18,A,Night,changeover,43
+2026-09-18,A,Night,jam,19
+2026-09-18,A,Night,quality hold,28
+2026-09-18,B,Day,changeover,20
+2026-09-18,B,Day,jam,14
+2026-09-18,B,Day,material wait,21
+2026-09-18,B,Night,changeover,18
+2026-09-19,A,Day,changeover,27
+2026-09-19,A,Night,changeover,47
+2026-09-19,A,Night,jam,20
+2026-09-19,B,Day,changeover,19
+2026-09-19,B,Day,jam,11
+2026-09-19,B,Night,changeover,15
+2026-09-19,B,Night,jam,8
+2026-09-20,A,Day,changeover,30
+2026-09-20,A,Night,changeover,43
+2026-09-20,B,Day,changeover,27
+2026-09-20,B,Day,jam,10
+2026-09-20,B,Night,changeover,42
+2026-09-21,A,Day,changeover,57
+2026-09-21,A,Day,jam,18
+2026-09-21,A,Night,changeover,35
+2026-09-21,B,Day,changeover,29
+2026-09-21,B,Day,jam,19
+2026-09-21,B,Night,changeover,34
+2026-09-22,A,Day,jam,15
+2026-09-22,A,Day,quality hold,36
+2026-09-22,A,Night,changeover,17
+2026-09-22,A,Night,jam,8
+2026-09-22,B,Day,jam,13
+2026-09-22,B,Night,changeover,22
+2026-09-23,A,Day,changeover,18
+2026-09-23,A,Day,jam,10
+2026-09-23,A,Night,changeover,28
+2026-09-23,A,Night,jam,16
+2026-09-23,A,Night,material wait,22
+2026-09-24,A,Day,changeover,38
+2026-09-24,A,Day,material wait,29
+2026-09-24,A,Night,changeover,14
+2026-09-24,B,Day,changeover,25
+2026-09-24,B,Night,changeover,16
+2026-09-25,A,Day,changeover,18
+2026-09-25,A,Night,changeover,12
+2026-09-25,A,Night,breakdown,73
+2026-09-25,A,Night,material wait,28
+2026-09-25,B,Day,changeover,27
+2026-09-25,B,Day,jam,11
+2026-09-26,A,Night,changeover,22
+2026-09-26,B,Day,changeover,31
+2026-09-26,B,Night,changeover,22
+2026-09-26,B,Night,breakdown,122
+2026-09-26,B,Night,jam,11
+2026-09-26,B,Night,material wait,39
+2026-09-27,A,Day,changeover,31
+2026-09-27,A,Night,changeover,35
+2026-09-27,B,Day,changeover,24
+2026-09-27,B,Day,jam,14
+2026-09-27,B,Night,changeover,32
+2026-09-27,B,Night,jam,10
+2026-09-28,A,Day,jam,23
+2026-09-28,A,Night,changeover,40
+2026-09-28,A,Night,material wait,15
+2026-09-28,B,Night,changeover,17
+2026-09-29,A,Day,changeover,39
+2026-09-29,A,Night,changeover,27
+2026-09-29,A,Night,material wait,27
+2026-09-29,B,Day,changeover,21
+2026-09-29,B,Day,jam,14
+2026-09-29,B,Day,material wait,59
+2026-09-29,B,Night,changeover,19
+2026-09-29,B,Night,breakdown,82
+2026-09-30,A,Day,changeover,20
+2026-09-30,A,Night,changeover,52
+2026-09-30,B,Day,changeover,25
+2026-09-30,B,Day,jam,12
+2026-09-30,B,Night,changeover,28
+2026-09-30,B,Night,jam,9
+2026-10-01,A,Day,changeover,23
+2026-10-01,A,Night,changeover,24
+2026-10-01,A,Night,jam,23
+2026-10-01,B,Day,changeover,25
+2026-10-01,B,Night,changeover,21
+2026-10-01,B,Night,breakdown,83
+2026-10-01,B,Night,jam,19
+2026-10-02,A,Day,changeover,24
+2026-10-02,A,Day,jam,11
+2026-10-02,A,Day,material wait,20
+2026-10-02,B,Day,changeover,34
+2026-10-02,B,Night,changeover,60
+2026-10-02,B,Night,jam,10
+2026-10-03,A,Day,changeover,18
+2026-10-03,A,Day,material wait,14
+2026-10-03,A,Night,changeover,37
+2026-10-03,B,Day,changeover,28
+2026-10-03,B,Day,material wait,13
+2026-10-03,B,Night,changeover,22
+2026-10-04,A,Day,changeover,20
+2026-10-04,A,Night,jam,15
+2026-10-04,B,Day,changeover,28
+2026-10-04,B,Day,breakdown,77
+2026-10-04,B,Night,changeover,34
+2026-10-04,B,Night,jam,18
+2026-10-05,A,Day,jam,11
+2026-10-05,A,Day,quality hold,31
+2026-10-05,A,Night,changeover,32
+2026-10-05,A,Night,jam,6
+2026-10-05,B,Day,changeover,23
+2026-10-05,B,Night,changeover,59
+2026-10-05,B,Night,breakdown,113
+2026-10-05,B,Night,jam,20
+2026-10-06,A,Day,changeover,29
+2026-10-06,A,Day,jam,17
+2026-10-06,A,Night,changeover,31
+2026-10-06,B,Day,changeover,19
+2026-10-06,B,Day,jam,19
+2026-10-06,B,Night,changeover,28
+2026-10-06,B,Night,jam,10
+2026-10-07,A,Day,changeover,21
+2026-10-07,A,Day,breakdown,105
+2026-10-07,A,Day,jam,13
+2026-10-07,A,Day,material wait,27
+2026-10-07,A,Night,changeover,14
+2026-10-07,B,Day,changeover,23
+2026-10-07,B,Day,jam,11
+2026-10-07,B,Night,changeover,26
+2026-10-07,B,Night,jam,16
+2026-10-08,A,Day,changeover,28
+2026-10-08,A,Day,jam,10
+2026-10-08,A,Day,quality hold,35
+2026-10-08,A,Night,changeover,43
+2026-10-08,A,Night,jam,15
+2026-10-08,B,Day,material wait,17
+2026-10-08,B,Night,changeover,28
+2026-10-08,B,Night,jam,14
+2026-10-09,A,Day,changeover,22
+2026-10-09,A,Night,changeover,55
+2026-10-09,B,Day,changeover,15
+2026-10-09,B,Day,quality hold,46
+2026-10-09,B,Night,changeover,66
+2026-10-09,B,Night,jam,13
+2026-10-10,A,Day,material wait,25
+2026-10-10,A,Night,changeover,28
+2026-10-10,B,Day,changeover,31
+2026-10-10,B,Day,jam,16
+2026-10-10,B,Night,changeover,32
+2026-10-10,B,Night,breakdown,78
+2026-10-10,B,Night,jam,11
+2026-10-11,A,Day,changeover,30
+2026-10-11,A,Night,changeover,26
+2026-10-11,A,Night,jam,23
+2026-10-11,B,Day,changeover,21
+2026-10-11,B,Day,jam,11
+2026-10-11,B,Day,material wait,23
+2026-10-11,B,Night,changeover,35
+2026-10-11,B,Night,jam,15
+2026-10-12,A,Day,changeover,28
+2026-10-12,A,Night,changeover,17
+2026-10-12,B,Day,changeover,17
+2026-10-12,B,Night,jam,12
+2026-10-12,B,Night,quality hold,30
+2026-10-13,A,Day,changeover,25
+2026-10-13,A,Night,changeover,37
+2026-10-13,B,Day,changeover,28
+2026-10-13,B,Day,material wait,32
+2026-10-13,B,Night,changeover,39
+2026-10-13,B,Night,jam,9
+2026-10-14,A,Day,changeover,21
+2026-10-14,A,Day,material wait,37
+2026-10-14,A,Night,changeover,32
+2026-10-14,A,Night,jam,23
+2026-10-14,B,Day,changeover,25
+2026-10-14,B,Night,jam,14
+2026-10-14,B,Night,material wait,28
+2026-10-15,A,Day,changeover,48
+2026-10-15,A,Day,jam,14
+2026-10-15,A,Day,material wait,26
+2026-10-15,A,Night,changeover,29
+2026-10-15,A,Night,jam,10
+2026-10-15,B,Day,changeover,32
+2026-10-15,B,Day,jam,25
+2026-10-15,B,Night,breakdown,90
+2026-10-15,B,Night,jam,7
+2026-10-15,B,Night,material wait,32
+2026-10-15,B,Night,quality hold,29
+2026-10-16,A,Day,changeover,16
+2026-10-16,A,Day,material wait,20
+2026-10-16,A,Night,changeover,17
+2026-10-16,A,Night,breakdown,103
+2026-10-16,A,Night,material wait,34
+2026-10-16,B,Day,changeover,21
+2026-10-16,B,Day,jam,9
+2026-10-16,B,Day,quality hold,26
+2026-10-16,B,Night,changeover,17
+2026-10-16,B,Night,jam,19
+2026-10-16,B,Night,material wait,21
+2026-10-17,A,Day,changeover,35
+2026-10-17,A,Day,jam,12
+2026-10-17,A,Night,changeover,16
+2026-10-17,A,Night,quality hold,18
+2026-10-17,B,Day,changeover,20
+2026-10-17,B,Day,jam,18
+2026-10-17,B,Night,changeover,41
+2026-10-17,B,Night,jam,15
+2026-10-18,A,Day,changeover,27
+2026-10-18,A,Night,changeover,18
+2026-10-18,A,Night,jam,10
+2026-10-18,A,Night,material wait,26
+2026-10-18,B,Day,changeover,29
+2026-10-18,B,Day,quality hold,34
+2026-10-18,B,Night,changeover,41
+2026-10-18,B,Night,jam,13
+2026-10-19,A,Day,changeover,26
+2026-10-19,A,Day,breakdown,97
+2026-10-19,A,Day,jam,9
+2026-10-19,A,Day,quality hold,24
+2026-10-19,A,Night,changeover,23
+2026-10-19,B,Day,changeover,20
+2026-10-19,B,Day,jam,13
+2026-10-19,B,Night,changeover,24
+2026-10-19,B,Night,jam,16
+2026-10-20,A,Day,jam,12
+2026-10-20,A,Night,changeover,44
+2026-10-20,B,Day,changeover,21
+2026-10-20,B,Day,jam,19
+2026-10-20,B,Day,material wait,27
+2026-10-20,B,Day,quality hold,16
+2026-10-20,B,Night,changeover,19
+2026-10-20,B,Night,jam,35
+2026-10-21,A,Day,changeover,40
+2026-10-21,A,Night,changeover,24
+2026-10-21,A,Night,material wait,18
+2026-10-21,B,Night,changeover,35
+2026-10-21,B,Night,breakdown,53
+2026-10-21,B,Night,jam,14
+2026-10-22,A,Day,changeover,16
+2026-10-22,A,Night,changeover,35
+2026-10-22,B,Day,changeover,22
+2026-10-22,B,Day,material wait,20
+2026-10-22,B,Night,changeover,24
+2026-10-22,B,Night,jam,10
+2026-10-23,A,Day,changeover,33
+2026-10-23,A,Day,jam,14
+2026-10-23,A,Night,changeover,38
+2026-10-23,B,Day,changeover,45
+2026-10-23,B,Day,jam,14
+2026-10-23,B,Night,changeover,21
+2026-10-23,B,Night,jam,16
+2026-10-24,A,Day,changeover,22
+2026-10-24,A,Day,breakdown,51
+2026-10-24,A,Day,quality hold,20
+2026-10-24,A,Night,changeover,17
+2026-10-24,A,Night,jam,11
+2026-10-24,B,Day,changeover,17
+2026-10-24,B,Day,material wait,35
+2026-10-24,B,Night,changeover,41
+2026-10-25,A,Day,changeover,36
+2026-10-25,A,Night,jam,12
+2026-10-25,A,Night,material wait,17
+2026-10-25,B,Day,changeover,34
+2026-10-25,B,Day,jam,14
+2026-10-26,A,Night,changeover,20
+2026-10-26,B,Day,changeover,20
+2026-10-26,B,Day,jam,7
+2026-10-26,B,Night,changeover,21
+2026-10-26,B,Night,breakdown,46
+2026-10-27,A,Day,changeover,28
+2026-10-27,A,Day,jam,11
+2026-10-27,A,Night,changeover,18
+2026-10-27,A,Night,jam,18
+2026-10-27,B,Day,changeover,31
+2026-10-27,B,Day,jam,8
+2026-10-27,B,Day,material wait,22
+2026-10-28,A,Day,changeover,17
+2026-10-28,A,Night,changeover,20
+2026-10-28,A,Night,material wait,16
+2026-10-28,B,Day,changeover,25
+2026-10-28,B,Day,breakdown,146
+2026-10-28,B,Day,material wait,12
+2026-10-28,B,Night,changeover,48
+2026-10-28,B,Night,jam,10

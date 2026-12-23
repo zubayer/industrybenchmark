@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files and the pinned chart library may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Enter assembly tasks, their times and what each one comes after. See the takt time, a balanced set of stations by two rules, line efficiency and a yamazumi chart.">
+<title>Line Balance Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6h4v9H1zM6 4h4v11H6zM11 8h4v7h-4z' fill='%231b64be'/%3E%3Cpath d='M0 2h16' stroke='%23f47230' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Line Balance Lab</h1>
+  <p>Share assembly work between stations so the line keeps up with demand and nobody waits longer than they must.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div role="status">
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+  </div>
+
+  <section class="card settings" aria-label="Your shift">
+    <div class="field">
+      <label for="demand">Units per shift</label>
+      <input id="demand" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="demand-error">
+      <p class="error" id="demand-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="available">Minutes per shift</label>
+      <input id="available" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="available-error">
+      <p class="error" id="available-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="unit">Task times are in</label>
+      <select id="unit"><option value="s">Seconds</option><option value="min">Minutes</option></select>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-balance" aria-controls="panel-balance" aria-selected="true">Balance</button>
+    <button type="button" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" tabindex="-1">Tasks</button>
+  </div>
+
+  <section role="tabpanel" id="panel-balance" aria-labelledby="tab-balance">
+    <p class="notice" id="problem" hidden></p>
+    <div id="results">
+      <dl class="tiles" id="tiles"></dl>
+
+      <section class="card" aria-labelledby="compare-title">
+        <h2 id="compare-title">The two rules compared</h2>
+        <table id="compare-table" class="compare"></table>
+      </section>
+
+      <div class="plans">
+        <section class="card" aria-labelledby="rpw-title">
+          <h2 id="rpw-title">Ranked positional weight</h2>
+          <p class="hint">Tasks with the most work behind them go first.</p>
+          <div class="scroll" id="rpw-scroll" tabindex="0" role="region" aria-label="Chart, ranked positional weight"><div class="chart-box"><canvas id="rpw-chart" role="img" aria-label="Yamazumi chart: task times stacked for each station, with a line at the takt time. The table below has the same figures."></canvas></div></div>
+          <table id="rpw-table" class="stations"></table>
+        </section>
+        <section class="card" aria-labelledby="largest-title">
+          <h2 id="largest-title">Largest candidate</h2>
+          <p class="hint">The longest tasks go first.</p>
+          <div class="scroll" id="largest-scroll" tabindex="0" role="region" aria-label="Chart, largest candidate"><div class="chart-box"><canvas id="largest-chart" role="img" aria-label="Yamazumi chart: task times stacked for each station, with a line at the takt time. The table below has the same figures."></canvas></div></div>
+          <table id="largest-table" class="stations"></table>
+        </section>
+      </div>
+      <p class="hint" id="chart-missing" hidden>The chart library did not load. The tables have the same figures.</p>
+      <div class="actions after-plans"><button type="button" id="export-stations">Download station table (CSV)</button></div>
+
+      <section class="card" aria-labelledby="diagram-title">
+        <h2 id="diagram-title">Precedence diagram</h2>
+        <p class="hint" id="diagram-note"></p>
+        <div class="scroll" id="diagram" tabindex="0" role="region" aria-label="Precedence diagram"></div>
+      </section>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-tasks" aria-labelledby="tab-tasks" hidden>
+    <div class="card">
+      <h2>Tasks</h2>
+      <p class="hint" id="time-hint"></p>
+      <div class="status" id="task-status" role="status" hidden><span id="task-message"></span> <button type="button" id="undo" class="link">Undo</button></div>
+      <div class="task-head" aria-hidden="true"><span>ID</span><span>Work</span><span>Time</span><span>Comes after</span><span></span></div>
+      <ol id="task-list" class="task-list"></ol>
+      <div class="actions">
+        <button type="button" id="add-row" class="primary">Add task</button>
+        <button type="button" id="load-lamp">Load desk lamp example</button>
+        <button type="button" id="load-small">Load 5-task example</button>
+        <button type="button" id="clear-all">Clear all</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bring in a list</h2>
+      <p class="hint">Use the columns id, description, time, predecessors. Copying the cells from a spreadsheet works too. This replaces the list above.</p>
+      <label class="paste" for="paste">Paste here</label>
+      <textarea id="paste" rows="4" autocomplete="off" spellcheck="false" placeholder="A,Fit base,12,&#10;B,Fit arm,20,A"></textarea>
+      <div class="actions">
+        <button type="button" id="use-paste">Use pasted list</button>
+        <label class="file-button">Open a CSV file<input type="file" id="import-file" accept=".csv,.tsv,.txt,text/csv"></label>
+        <button type="button" id="export-tasks">Download my list (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <details class="card">
+    <summary>How it works</summary>
+    <ul>
+      <li><strong>Takt time</strong> = minutes per shift ÷ units per shift. A station that takes longer than this holds up the line.</li>
+      <li><strong>Theoretical minimum stations</strong> = total task time ÷ takt, rounded up.</li>
+      <li><strong>Positional weight</strong> of a task = its own time + the times of every task that comes after it, directly or through others.</li>
+      <li><strong>Filling a station:</strong> go down the rule's list and take the first task that is ready and fits in the time left. Start again from the top. When nothing fits, open the next station. Ties go to the longer task, then to the one listed first.</li>
+      <li><strong>Line efficiency</strong> = total task time ÷ (stations × takt). <strong>Balance delay</strong> = 1 − efficiency.</li>
+      <li><strong>Smoothness index</strong> = √ of the sum of (slowest station − each station)². 0 is perfectly even.</li>
+    </ul>
+    <p>It assumes one product, fixed task times and one person per station. Walking, moving parts between stations, breaks and breakdowns are not included, so take them out of the minutes per shift or add them to the task times.</p>
+  </details>
+</main>
+
+<footer>Runs entirely in your browser. Your tasks are saved on this device only and are not uploaded.</footer>
+</body>
+</html>

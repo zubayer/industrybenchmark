@@ -1,0 +1,6 @@
+{
+  "name": "pfmea-8d-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

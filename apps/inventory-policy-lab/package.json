@@ -1,0 +1,7 @@
+{
+  "name": "inventory-policy-lab",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

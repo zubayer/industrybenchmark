@@ -1,0 +1,12 @@
+{
+  "name": "Industrial Engineering Workbench",
+  "credit": "by Zubayer",
+  "code": "https://github.com/zubayer/industrybenchmark/tree/main/apps/",
+  "links": [
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/zubayer" },
+    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/zubayer" },
+    { "name": "Threads", "icon": "threads", "url": "https://www.threads.com/@zubayer" },
+    { "name": "X", "icon": "x", "url": "https://x.com/aurthohin" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/zubayer/" }
+  ]
+}

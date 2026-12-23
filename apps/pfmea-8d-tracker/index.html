@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Rate process risks with a PFMEA, follow the actions with owners and due dates, rate again, and work through problems with 8D.">
+<title>PFMEA and 8D Tracker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>PFMEA and 8D Tracker</h1>
+  <p>Find what can go wrong in a process, fix the worst of it, and solve the problems that got through.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div class="notice" id="example-note" hidden>
+    <p><strong>This is a made-up example.</strong> Try anything. Changes here aren’t kept.</p>
+    <button type="button" id="leave-example" class="solid">Start my own</button>
+  </div>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" id="tab-pfmea" aria-controls="panel-pfmea" aria-selected="false" tabindex="-1">PFMEA</button>
+    <button type="button" role="tab" id="tab-actions" aria-controls="panel-actions" aria-selected="false" tabindex="-1">Actions</button>
+    <button type="button" role="tab" id="tab-eightd" aria-controls="panel-eightd" aria-selected="false" tabindex="-1">8D</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <form id="form" class="card form" novalidate hidden>
+    <h2 id="form-heading" tabindex="-1"></h2>
+    <p class="hint" id="form-about" hidden></p>
+    <p class="error" id="form-full-error" hidden></p>
+    <div id="form-fields" class="fields"></div>
+    <div class="actions">
+      <button type="submit" class="big primary">Save</button>
+      <button type="button" id="form-cancel">Cancel</button>
+      <button type="button" id="form-delete">Delete</button>
+    </div>
+    <details class="guide" id="guide">
+      <summary>Rating guide</summary>
+      <p class="hint">These words were written for this tool, as a start. If your company or customer has its own scales, use those, and keep to one set.</p>
+      <div id="guide-scales"></div>
+    </details>
+    <datalist id="steps"></datalist>
+    <datalist id="people"></datalist>
+  </form>
+
+  <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <p class="kicker" id="overview-name"></p>
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+    <dl class="tiles" id="tiles"></dl>
+    <div class="columns">
+      <section class="card" id="first-card" aria-labelledby="first-title">
+        <h2 id="first-title">Look at these first</h2>
+        <p class="hint">Severity 9 or 10 always comes first, whatever the RPN. Then the highest RPN.</p>
+        <ul id="first" class="rows"></ul>
+      </section>
+      <section class="card" aria-labelledby="late-title">
+        <h2 id="late-title">Overdue</h2>
+        <p class="hint" id="late-none" hidden>Nothing is overdue.</p>
+        <ul id="late" class="rows"></ul>
+        <p class="hint" id="late-more" hidden></p>
+      </section>
+    </div>
+    <section class="card" id="ranking-card" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Process steps, highest first (Pareto)</h2>
+      <div class="field"><label for="rank-by">Rank by</label><select id="rank-by"><option value="highest">Highest RPN in the step</option><option value="total">RPNs of the step added up</option></select></div>
+      <p class="hint" id="ranking-hint"></p>
+      <table id="ranking"></table>
+    </section>
+    <details class="card">
+      <summary>What the RPN can and can’t tell you</summary>
+      <ul>
+        <li><strong>RPN (risk priority number)</strong> = severity × occurrence × detection, each from 1 to 10. It runs from 1 to 1,000.</li>
+        <li><strong>Equal numbers aren’t equal risks.</strong> A hand caught in a machine (10 × 2 × 3) and a crooked label (3 × 5 × 4) both make 60. So severity 9 and 10 are always flagged here.</li>
+        <li><strong>The ratings are an order, not a measurement.</strong> An 8 isn’t twice as bad as a 4, so RPN 120 isn’t twice the risk of RPN 60.</li>
+        <li><strong>There is no magic limit.</strong> This tool doesn’t mark any RPN as safe. Work from the top down.</li>
+        <li><strong>Adding up RPNs</strong> pushes up steps that simply have more lines. That is why the ranking starts with the highest RPN in each step.</li>
+      </ul>
+    </details>
+    <div class="actions" id="print-overview"><button type="button" class="print">Print this overview</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-pfmea" aria-labelledby="tab-pfmea" hidden>
+    <p class="answer" id="pfmea-answer"></p>
+    <p class="answer-note no-print">A PFMEA (process failure mode and effects analysis) lists what can go wrong at each step, before it does.</p>
+    <div class="bar">
+      <button type="button" id="add-row" class="big primary">Add a line</button>
+      <div class="field"><label for="order">Order</label><select id="order"></select></div>
+      <div class="field"><label for="show">Show</label><select id="show"></select></div>
+    </div>
+    <p class="hint" id="pfmea-empty" hidden></p>
+    <ul id="lines" class="rows card"></ul>
+    <div id="lines-table" class="card scroll"><table></table></div>
+    <section class="card no-print" aria-labelledby="rows-file-title">
+      <h2 id="rows-file-title">The PFMEA as a spreadsheet</h2>
+      <p class="hint">Save it as CSV, edit it in Excel or Google Sheets, and read it back. A row with a number that is already here replaces that line. A row without a number becomes a new one.</p>
+      <div class="actions">
+        <button type="button" id="rows-save">Save as CSV</button>
+        <label class="file-button">Read a CSV<input type="file" id="rows-read" accept=".csv,text/csv"></label>
+        <button type="button" class="print">Print the PFMEA</button>
+      </div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-actions" aria-labelledby="tab-actions" hidden>
+    <p class="answer" id="actions-answer"></p>
+    <p class="answer-note" id="actions-note"></p>
+    <div class="bar">
+      <button type="button" id="add-action" class="big primary">Add an action</button>
+      <div class="field"><label for="show-actions">Show</label><select id="show-actions"><option value="">All</option><option value="open">Open</option><option value="late">Overdue</option><option value="done">Done</option></select></div>
+    </div>
+    <p class="hint" id="actions-empty" hidden></p>
+    <ul id="actions" class="rows card"></ul>
+    <section class="card" aria-labelledby="actions-file-title">
+      <h2 id="actions-file-title">The actions as a spreadsheet</h2>
+      <p class="hint">Works the same way as the PFMEA. Dates like 3/4/2026 are read as March 4.</p>
+      <div class="actions">
+        <button type="button" id="actions-save">Save as CSV</button>
+        <label class="file-button">Read a CSV<input type="file" id="actions-read" accept=".csv,text/csv"></label>
+      </div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="panel-eightd" aria-labelledby="tab-eightd" hidden>
+    <div id="records-view">
+      <p class="answer" id="records-answer"></p>
+      <p class="answer-note">8D (eight disciplines) takes a team from a problem that got through to a fix that stays, in nine steps from D0 to D8.</p>
+      <div class="bar"><button type="button" id="add-record" class="big primary">Start an 8D</button></div>
+      <ul id="records" class="rows card"></ul>
+      <div class="actions"><button type="button" id="records-save">Save all 8Ds as CSV</button></div>
+    </div>
+    <div id="record-view" hidden>
+      <button type="button" id="record-back" class="link no-print">All 8Ds</button>
+      <p class="answer" id="record-title"></p>
+      <p class="answer-note" id="record-facts"></p>
+      <div class="card">
+        <label for="record-progress" id="record-percent"></label>
+        <progress id="record-progress" max="9"></progress>
+        <ul id="record-lines" class="rows"></ul>
+      </div>
+      <ul id="record-steps" class="rows card steps"></ul>
+      <div class="actions">
+        <button type="button" id="record-edit">Change the heading</button>
+        <button type="button" class="print">Print this 8D</button>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+    <section class="card" aria-labelledby="name-title">
+      <h2 id="name-title">Process</h2>
+      <form id="name-form" novalidate>
+        <div class="field"><label for="name">Name of the process or product, shown on the overview</label><input id="name" type="text" autocomplete="off" maxlength="80" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <div class="actions"><button type="submit">Save the name</button></div>
+      </form>
+      <p class="hint">Then add lines under PFMEA, and actions for the ones at the top.</p>
+    </section>
+    <section class="card" aria-labelledby="backup-title">
+      <h2 id="backup-title">Your entries</h2>
+      <p id="where"></p>
+      <div class="actions">
+        <button type="button" id="backup" class="primary">Back up</button>
+        <label class="file-button">Restore a backup<input type="file" id="restore" accept=".json,application/json"></label>
+        <button type="button" id="delete-all">Delete everything</button>
+      </div>
+    </section>
+    <button type="button" id="see-example" class="link">See the made-up example</button>
+  </section>
+</main>
+<footer>
+  <p>The example is made up. This tool sorts and tracks. The ratings and the decisions are the team’s.</p>
+</footer>
+</body>
+</html>

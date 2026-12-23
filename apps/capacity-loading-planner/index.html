@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Study Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<meta name="description" content="Time study, standard time, takt, operator and weekly capacity calculator for industrial engineers.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Time Study Studio</h1>
+    <p class="sub">Time each work element, rate the pace, add allowances, and get standard time, output per hour, takt time and operators needed.</p>
+  </div>
+  <div class="top-actions">
+    <button id="btnSample" type="button">Load sample data</button>
+    <button id="btnNew" type="button" class="ghost">New study</button>
+  </div>
+  <div class="top-actions cp-actions">
+    <button id="cpSample" type="button">Load sample plan</button>
+    <button id="cpNew" type="button" class="ghost">New plan</button>
+  </div>
+</header>
+
+<nav class="tabs no-print" aria-label="Tools">
+  <a id="linkStudy" href="#study" aria-current="page">Time study</a>
+  <a id="linkCapacity" href="#capacity">Capacity</a>
+</nav>
+
+<div id="sampleBanner" class="banner" hidden>Sample data: made-up readings for demonstration, not measured in a real plant.</div>
+
+<main>
+<div id="studyTab">
+  <section class="card" aria-labelledby="h-setup">
+    <h2 id="h-setup">1. Study setup</h2>
+    <div class="grid">
+      <label>Study name <input id="name" type="text"></label>
+      <label>Operation <input id="operation" type="text"></label>
+      <label>Observer <input id="observer" type="text"></label>
+      <label>Date <input id="date" type="date"></label>
+    </div>
+    <h3>Allowances (personal, fatigue, delay)</h3>
+    <div class="grid">
+      <label>Personal % <input id="allowanceP" type="number" min="0" max="50" step="0.5"></label>
+      <label>Fatigue % <input id="allowanceF" type="number" min="0" max="50" step="0.5"></label>
+      <label>Delay % <input id="allowanceD" type="number" min="0" max="50" step="0.5"></label>
+      <label>Allowance based on
+        <select id="basis">
+          <option value="normal">Normal time: ST = NT × (1 + A)</option>
+          <option value="workday">Workday: ST = NT ÷ (1 − A)</option>
+        </select>
+      </label>
+    </div>
+    <h3>Sample-size check</h3>
+    <div class="grid">
+      <label>Confidence
+        <select id="z">
+          <option value="1.645">90 %</option>
+          <option value="1.96">95 %</option>
+          <option value="2.576">99 %</option>
+        </select>
+      </label>
+      <label>Accuracy ± % <input id="accuracy" type="number" min="1" max="20" step="1"></label>
+      <label>Flag readings beyond ± k standard deviations <input id="k" type="number" min="1" max="4" step="0.5"></label>
+      <label class="check"><input id="excludeFlagged" type="checkbox"> Leave flagged readings out of the average</label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-elements">
+    <h2 id="h-elements">2. Work elements and readings (seconds)</h2>
+    <p class="hint">Type readings separated by commas, or use the stopwatch below. Frequency is how often the element happens per unit (0.1 = once every 10 units). Rating is the observed pace: 100 = normal pace, 110 = 10 % faster.</p>
+    <div class="table-wrap">
+      <table id="elTable">
+        <thead><tr>
+          <th>#</th><th>Element</th><th>Freq / unit</th><th>Rating %</th><th>Readings (s)</th>
+          <th>n</th><th>Mean</th><th>Std dev</th><th>Normal</th><th>Standard</th><th>Readings needed</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button id="btnAdd" type="button">Add element</button>
+  </section>
+
+  <section class="card no-print" aria-labelledby="h-watch">
+    <h2 id="h-watch">3. Stopwatch (continuous timing)</h2>
+    <p class="hint">Press Start, then press Lap (or the space bar) at the end of each element. Laps go to the elements with frequency 1, in order, and wrap to the next cycle.</p>
+    <div class="watch">
+      <div class="watch-time" id="watchTime" aria-live="off">0.0 s</div>
+      <div class="watch-next">Next element: <strong id="watchNext">none</strong></div>
+      <div class="watch-btns">
+        <button id="btnStart" type="button" class="big">Start</button>
+        <button id="btnLap" type="button" class="big" disabled>Lap</button>
+        <button id="btnStop" type="button" class="ghost" disabled>Stop</button>
+        <button id="btnUndo" type="button" class="ghost" disabled>Undo last lap</button>
+      </div>
+      <div class="watch-log" id="watchLog"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-results">
+    <h2 id="h-results">4. Results per unit</h2>
+    <div class="kpis" id="kpis"></div>
+    <div id="sampleCheck" class="note"></div>
+    <h3>Element times (seconds per unit)</h3>
+    <div id="barChart" class="chart"></div>
+    <h3>Readings run chart</h3>
+    <label class="inline">Element <select id="runSel"></select></label>
+    <div id="runChart" class="chart"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-cap">
+    <h2 id="h-cap">5. Takt time and staffing</h2>
+    <div class="grid">
+      <label>Shift length (min) <input id="shiftMinutes" type="number" min="0" step="5"></label>
+      <label>Breaks and meetings (min) <input id="breakMinutes" type="number" min="0" step="5"></label>
+      <label>Demand per shift (units) <input id="demandPerShift" type="number" min="0" step="1"></label>
+    </div>
+    <div class="kpis" id="capKpis"></div>
+  </section>
+
+  <section class="card no-print">
+    <h2>6. Save and share</h2>
+    <div class="row-btns">
+      <button id="btnCsv" type="button">Download CSV</button>
+      <button id="btnCopy" type="button" class="ghost">Copy CSV</button>
+      <button id="btnJson" type="button" class="ghost">Download study file</button>
+      <label class="file ghost">Open study file <input id="fileIn" type="file" accept="application/json,.json"></label>
+      <button id="btnPrint" type="button" class="ghost">Print summary</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="hint">Your study is saved in this browser only. Nothing is sent anywhere.</p>
+  </section>
+</div>
+
+<div id="capacityTab" class="cp" hidden>
+  <p id="cpBanner" class="banner" hidden>Sample plan: made-up products, machines and times.</p>
+
+  <section class="card" aria-labelledby="cph-result">
+    <h2 id="cph-result">1. Result for one week</h2>
+    <div role="status">
+      <p id="cpAnswer" class="cp-answer"></p>
+      <p id="cpAnswerNote"></p>
+    </div>
+    <ul id="cpProblems" class="cp-problems" hidden></ul>
+    <div class="cp-field cp-slider no-print">
+      <label for="cp-demandChange">What if demand changes? <strong id="cpChange"></strong></label>
+      <input id="cp-demandChange" type="range" min="-20" max="20" step="1">
+      <button id="cpReset" type="button" class="ghost">Back to 0%</button>
+    </div>
+    <div id="cpResult">
+      <h3>Load by resource (percent of what it can do)</h3>
+      <div id="cpChart" class="chart cp-chart"></div>
+      <div class="kpis" id="cpKpis"></div>
+      <div id="cpWays"></div>
+      <h3>The numbers</h3>
+      <table id="cpTable" class="cp-table">
+        <thead><tr><th scope="col">Resource</th><th scope="col">Work needed (min)</th><th scope="col">Can do (min)</th><th scope="col">Load</th><th scope="col">Overtime (min)</th><th scope="col">People</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">Can do = machines × shifts × minutes × days × efficiency. Load = work needed ÷ can do. The bottleneck has the highest load. Overtime is clock time: the missing minutes ÷ efficiency. People = work needed ÷ (minutes per person × efficiency), rounded up.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="cph-resources">
+    <h2 id="cph-resources">2. Resources: machines and work centers</h2>
+    <p class="hint">Minutes per shift: leave breaks and meetings out. Efficiency: the standard minutes you get from 100 clock minutes. Personal, fatigue and delay time is already in the standard time, so don't take it off again here.</p>
+    <div id="cpResources"></div>
+    <button id="cpAddResource" type="button">Add resource</button>
+    <h3>People</h3>
+    <div class="grid" id="cpPeople"></div>
+  </section>
+
+  <section class="card" aria-labelledby="cph-products">
+    <h2 id="cph-products">3. Products and their times</h2>
+    <p class="hint">Give each product one time for every resource it uses. The time can be typed or come from a time study.</p>
+    <div id="cpProducts"></div>
+    <button id="cpAddProduct" type="button">Add product</button>
+  </section>
+
+  <section class="card no-print" aria-labelledby="cph-studies">
+    <h2 id="cph-studies">4. Time studies</h2>
+    <p class="hint">Studies added here can be picked in section 3. A plan keeps its own copy of the time, so it only changes when you update it.</p>
+    <ul id="cpStudies" class="cp-studies"></ul>
+    <div class="row-btns">
+      <button id="cpAddStudy" type="button">Add the study in the Time study tab</button>
+      <label class="file ghost">Add study files <input id="cpStudyFiles" type="file" accept="application/json,.json" multiple></label>
+    </div>
+    <p class="msg" id="cpStudyMsg" role="status"></p>
+  </section>
+
+  <section class="card no-print" aria-labelledby="cph-save">
+    <h2 id="cph-save">5. Save and share</h2>
+    <div class="cp-field"><label for="cp-name">Plan name</label><input id="cp-name" type="text" maxlength="80"></div>
+    <div class="row-btns">
+      <button id="cpCsv" type="button">Download CSV</button>
+      <button id="cpCopy" type="button" class="ghost">Copy CSV</button>
+      <button id="cpJson" type="button" class="ghost">Download plan file</button>
+      <label class="file ghost">Open plan file <input id="cpFile" type="file" accept="application/json,.json"></label>
+      <button id="cpPrint" type="button" class="ghost">Print plan</button>
+    </div>
+    <p class="msg" id="cpMsg" role="status"></p>
+    <p class="hint">Your plan is saved in this browser only. Nothing is sent anywhere.</p>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <p>Method: standard time from observed mean × performance rating × allowance; sample size n = (z·s ÷ (a·x̄))². Built as a portfolio project; check numbers before using them for real labor standards.</p>
+</footer>
+
+<dialog id="dlg"><p id="dlgText"></p><div class="row-btns"><button id="dlgYes" type="button">Replace</button><button id="dlgNo" type="button" class="ghost">Cancel</button></div></dialog>
+<dialog id="cpDlg" aria-labelledby="cpDlgText"><p id="cpDlgText"></p><div class="row-btns"><button id="cpDlgYes" type="button"></button><button id="cpDlgNo" type="button" class="ghost">Cancel</button></div></dialog>
+
+<script src="calc.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+<script src="capacity.js"></script>
+<script src="capacity-sample.js"></script>
+<script src="capacity-app.js"></script>
+</body>
+</html>

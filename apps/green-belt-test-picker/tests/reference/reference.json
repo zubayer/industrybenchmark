@@ -1,0 +1,257 @@
+{
+ "bottle-fill": [
+  "Average = 498.7 mL",
+  "deviation = 1.31 mL",
+  "1.3 mL below",
+  "t = −3.35 with 11 ",
+  "p = 0.006"
+ ],
+ "standard-time": [
+  "= 0.648 s",
+  "= 2.47 with 19 ",
+  "p = 0.012"
+ ],
+ "steel-strength": [
+  "345.75",
+  "6.04",
+  "t = −1.99 with 7 ",
+  "p = 0.043",
+  "bound is 349.8 MPa"
+ ],
+ "two-adhesives": [
+  "A = 61.04 N",
+  "B = 57.85 N",
+  "1.56 and 1.55 N",
+  "t = 4.10, about 14 ",
+  "p = 0.001"
+ ],
+ "new-fixture": [
+  "= 1.80 s",
+  "= 2.61, about 18 ",
+  "p = 0.018"
+ ],
+ "two-plants": [
+  "= 4.27 kWh",
+  "= 1.64, about 38 ",
+  "p = 0.110"
+ ],
+ "two-gauges": [
+  "= 2.4 ",
+  "= 1.26 ",
+  "= 6.00 with 9 ",
+  "p is below 0.001"
+ ],
+ "training-times": [
+  "= 3.67 ",
+  "= 1.94 ",
+  "= 5.68 with 8 ",
+  "p is below 0.001"
+ ],
+ "coated-panels": [
+  "= 0.95 ",
+  "= 0.59 ",
+  "= 4.57 with 7 ",
+  "p = 0.003"
+ ],
+ "four-machines": [
+  "F = 6.46 with 3 and 36 ",
+  "p = 0.001"
+ ],
+ "three-resins": [
+  "41.9, 44.7 and 42.5",
+  "F = 20.38 with 2 and 15 ",
+  "p is below 0.001"
+ ],
+ "packing-stations": [
+  "F = 0.45 with 4 and 35 ",
+  "p = 0.768"
+ ],
+ "steadier-filler": [
+  "= 2.91 with 24 and 24 ",
+  "p = 0.011"
+ ],
+ "three-saws": [
+  "0.24, 0.89 and 0.18 mm",
+  "F = 13.49 with 2 and 21 ",
+  "p is below 0.001"
+ ],
+ "supplier-promise": [
+  "= 2.27",
+  "p = 0.012",
+  "16 "
+ ],
+ "on-time-goal": [
+  "= −2.75",
+  "p = 0.003",
+  "20 "
+ ],
+ "first-pass-yield": [
+  "= 2.14",
+  "p = 0.016",
+  "30 "
+ ],
+ "two-lines": [
+  "= 4.5%",
+  "= 2.51",
+  "p = 0.012",
+  "6.28, is z squared",
+  "0.01197"
+ ],
+ "new-label": [
+  "= 4.0%",
+  "= 2.17",
+  "p = 0.030"
+ ],
+ "missed-scans": [
+  "= 4.3%",
+  "= 2.70",
+  "p = 0.007"
+ ],
+ "defects-by-shift": [
+  "Chi-square = 16.29 with ",
+  "4 degrees",
+  "p = 0.003",
+  "is 13.2"
+ ],
+ "five-suppliers": [
+  "Chi-square = 10.34 with ",
+  "4 degrees",
+  "p = 0.035",
+  "14 failures",
+  "= 4.7%",
+  "8.0%"
+ ],
+ "carrier-delivery": [
+  "Chi-square = 8.18 with ",
+  "4 degrees",
+  "p = 0.085",
+  "is 18.3"
+ ],
+ "humidity-moisture": [
+  "r = 0.97",
+  "t = 11.63 with 8 ",
+  "p is below 0.001"
+ ],
+ "machine-age": [
+  "r = 0.82 for 12",
+  "p is below 0.001"
+ ],
+ "cutting-speed": [
+  "= 4.70 − 0.0132 × speed",
+  "99%",
+  "about 2.46 µm"
+ ],
+ "order-picking": [
+  "= 1.33 + 0.406 × lines",
+  "99%",
+  "about 7.0 minutes",
+  "about 24 more"
+ ],
+ "pressure-weight": [
+  "= 43.35 + 0.0879 × pressure",
+  "99%",
+  "about 76 bar"
+ ],
+ "batch-viscosity": [
+  "= 71.45",
+  "= 0.816",
+  "69.28 and 73.61",
+  "= 2.67."
+ ],
+ "daily-energy": [
+  "= 413.1 kWh",
+  "= 13.47 kWh",
+  "377.3 and 449.0 kWh"
+ ],
+ "capability-asked": [
+  "= 8.092",
+  "= 0.0267",
+  "8.021 and 8.163",
+  "4 of the 25"
+ ],
+ "shaft-diameter": [
+  "= 24.9984 ",
+  "= 0.0192 ",
+  "24.9874 and 25.0095 ",
+  "= 0.0406 mm"
+ ],
+ "cereal-boxes": [
+  "= 250.76 ",
+  "= 3.110 ",
+  "248.49 and 253.02 ",
+  "samples 16, 17, 18 and 20."
+ ],
+ "final-inspection": [
+  "126 ÷ 4,471 = 2.82%",
+  "Day 14: 19 of 228 = 8.3%",
+  "limit is 6.1%"
+ ],
+ "invoice-errors": [
+  "135 ÷ 2,100 = 6.43%",
+  "= 12.4%",
+  "would be 0.4%",
+  "13 of 150 = 8.7%"
+ ],
+ "late-orders": [
+  "574 ÷ 13,520 = 4.25%",
+  "905 orders: 6.26%",
+  "1,385 orders: 5.87%",
+  "late orders, 62",
+  "share is 5.1%"
+ ],
+ "paint-blemishes": [
+  "95 ÷ 25 = 3.80 ",
+  "9.65"
+ ],
+ "solder-defects": [
+  "152 ÷ 20 = 7.60 ",
+  "15.87"
+ ],
+ "fabric-equal-rolls": [
+  "73 ÷ 20 = 3.65 ",
+  "= 9.38."
+ ],
+ "fabric-mixed-rolls": [
+  "= 4.60 flaws",
+  "0.6) = 12.9",
+  "140 m roll: 10.0",
+  "= 11.7 per",
+  "limit is 10.5"
+ ],
+ "laptop-lots": [
+  "525 faults ÷ 422 laptops = 1.24 ",
+  "22: 1.96",
+  "50: 1.72",
+  "1.15 and 1.14"
+ ],
+ "punch-list": [
+  "209 items ÷ 101 rooms = 2.07 ",
+  "6 rooms: 0.31 to 3.83",
+  "15 rooms: 0.96 to 3.18",
+  "2.2 per room"
+ ],
+ "stable-shafts": [
+  "= 1.11.",
+  "= 1.39."
+ ],
+ "seal-strength": [
+  "= 1.23.",
+  "3.7 standard deviations below"
+ ],
+ "off-center": [
+  "= 1.20.",
+  "= 2.00.",
+  "about 159 parts"
+ ],
+ "complaints": [
+  "44% of all",
+  "it is 67%"
+ ],
+ "downtime-minutes": [
+  "Total = 1,220 minutes",
+  "changeover 420",
+  "missing 310",
+  "breakdown 275",
+  "82%"
+ ]
+}

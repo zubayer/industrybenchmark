@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPC Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5a6170,#9aa3b2);--line:light-dark(#dde1e8,#262c36);--panel:light-dark(#f5f7fa,#161b23);--red:light-dark(#c1121f,#ff5a65);--blue:light-dark(#0b4f8a,#6cb2ff);--ok:light-dark(#1d6b3a,#5fd38a);--warn:light-dark(#8a5a00,#f2b84b);--zone:light-dark(#0b4f8a0f,#6cb2ff14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-block:18px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.badge{font-size:13px;color:var(--mute)}
+main .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding-block:24px}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+aside{display:flex;flex-direction:column;gap:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;background:var(--panel)}
+legend{font-weight:600;padding:0 4px}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 3px}
+select,input[type=number],textarea{width:100%;font:16px/1.3 inherit;font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+button,.file{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.primary{background:var(--blue);color:var(--bg)}
+button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 120px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.err{color:var(--red);font-size:14px;margin:6px 0 0}
+section{margin-bottom:28px}
+.finding{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 4px;font-weight:600}
+.finding.bad{color:var(--red)}.finding.good{color:var(--ok)}
+svg.chart{display:block;width:100%;height:300px;overflow:visible}
+svg.small{height:220px}
+svg text{font:12px Literata,Georgia,serif;fill:var(--mute)}
+svg .tag{font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.good b{color:var(--ok)}.kpi.mid b{color:var(--warn)}.kpi.bad b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.math{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.math p{margin:.35em 0}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;font-size:15px}
+dt{font-weight:600}dd{margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:15px}.check input{width:20px;height:20px;accent-color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:4px 0 0}
+.sw{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-block:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}dl{grid-template-columns:minmax(0,1fr)}}
+.verdict{font-size:18px;line-height:1.35;font-weight:600;margin:10px 0 0;padding-inline-start:12px;border-inline-start:4px solid var(--mute)}
+.verdict.good{border-color:var(--ok)}.verdict.mid{border-color:var(--warn)}.verdict.bad{border-color:var(--red)}
+.caution{border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:15px}.caution b{color:var(--warn)}
+.state{font-weight:600;margin:4px 0}.state.good{color:var(--ok)}.state.bad{color:var(--red)}.state.mid{color:var(--warn)}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:end;justify-content:space-between;margin-top:18px}.head label{margin:0}.head select{width:auto}
+.num{font-variant-numeric:tabular-nums}
+#report{display:none}
+@page{margin:12mm}
+@media print{
+:root,:root[data-theme]{color-scheme:light!important}
+body.has-report>*:not(#report){display:none!important}
+body.has-report #report{display:block;color:#111;background:#fff;font-size:9pt;line-height:1.3}
+#report h1{font-size:18pt}#report h2{font-size:11.5pt;margin:5pt 0 1pt}#report p{margin:2pt 0}
+#report table{font-size:9pt}#report th,#report td{padding:2pt 5pt}
+#report .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 16pt}
+#report svg{display:block;width:100%;height:auto;max-height:50mm}
+#report .caution{border:0;padding:0;margin:2pt 0;font-size:9pt}#report .caution b{color:#111}#report .verdict{font-size:11pt;margin:4pt 0}#report .state{color:#111}
+#report .top{display:flex;justify-content:space-between;gap:12pt;align-items:baseline;border-bottom:1pt solid #999;padding-bottom:3pt;overflow-wrap:anywhere}
+#report .small{font-size:8pt;color:#444}
+#report *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>SPC Studio</h1>
+    <p class="lede">Statistical Process Control (SPC) charts and process capability from a CSV (comma-separated values) file, worked out in your browser.</p>
+  </div>
+  <span class="badge">Your data stays in this browser tab. Prototype, version 0.2.</span>
+</div></header>
+<main><div class="wrap">
+<aside>
+  <fieldset>
+    <legend>1. Data</legend>
+    <div class="row">
+      <button id="sx" type="button">Sample: shaft diameters</button>
+      <button id="sp" type="button">Sample: daily defectives</button>
+    </div>
+    <p class="note">Samples are made-up data for trying the tool.</p>
+    <label class="file" style="margin-top:10px;width:100%">Upload a CSV file<input id="up" type="file" accept=".csv,.txt,text/csv"></label>
+    <label for="paste">Or paste CSV text</label>
+    <textarea id="paste" spellcheck="false" placeholder="subgroup,value&#10;1,25.01&#10;1,24.99"></textarea>
+    <button id="usePaste" type="button" style="margin-top:8px;width:100%">Use pasted data</button>
+    <p id="src" class="note"></p>
+    <p id="err" class="err" role="alert"></p>
+  </fieldset>
+  <fieldset>
+    <legend>2. Chart</legend>
+    <label for="type">Chart type</label>
+    <select id="type">
+      <option value="xbar">X-bar and R (average and range of subgroups)</option>
+      <option value="imr">I-MR (Individuals and Moving Range)</option>
+      <option value="p">p chart (proportion defective)</option>
+    </select>
+    <div id="varBox">
+      <label for="col">Measurement column</label>
+      <select id="col"></select>
+      <div id="grpBox">
+      <label for="grp">How subgroups are formed</label>
+      <select id="grp"></select>
+      <label for="n">Subgroup size (n)</label>
+      <select id="n"></select>
+      <p id="grpNote" class="note"></p>
+      </div>
+    </div>
+    <div id="pBox" hidden>
+      <label for="dcol">Defective count column</label>
+      <select id="dcol"></select>
+      <label for="icol">Inspected count column</label>
+      <select id="icol"></select>
+    </div>
+  </fieldset>
+  <fieldset id="specBox">
+    <legend>3. Specification limits</legend>
+    <div class="two">
+      <div><label for="lsl">LSL (Lower Specification Limit)</label><input id="lsl" type="number" step="any" inputmode="decimal"></div>
+      <div><label for="usl">USL (Upper Specification Limit)</label><input id="usl" type="number" step="any" inputmode="decimal"></div>
+    </div>
+    <label for="tgt">Target (nominal) value, optional</label>
+    <input id="tgt" type="number" step="any" inputmode="decimal" placeholder="Middle of the limits">
+    <p class="note">Leave one limit blank for a one-sided limit. Capability needs at least one. With no target, the middle of the two limits is used.</p>
+  </fieldset>
+  <button id="copy" type="button" class="primary">Copy results summary</button>
+  <p id="copied" class="note" aria-live="polite"></p>
+</aside>
+
+<div id="out">
+  <section>
+    <p id="finding" class="finding"></p>
+    <p id="sub" class="note" style="font-size:15px"></p>
+    <h2 id="t1" style="margin-top:14px"></h2>
+    <svg id="c1" class="chart" role="img" aria-label="Main control chart"></svg>
+    <div class="legend"><span><i class="sw" style="border-color:var(--blue)"></i>Data</span><span><i class="sw" style="border-color:var(--ink)"></i>CL (Centre Line)</span><span><i class="sw" style="border-color:var(--red);border-top-style:dashed"></i>UCL and LCL (Upper and Lower Control Limits)</span><span><i class="sw" style="border-color:var(--red);border-top-width:8px;width:8px;border-radius:4px"></i>Signal (rule broken)</span></div>
+  </section>
+  <section id="sec2">
+    <h2 id="t2"></h2>
+    <svg id="c2" class="chart small" role="img" aria-label="Range control chart"></svg>
+  </section>
+  <section id="capSec">
+    <h2>Process capability</h2>
+    <p class="note" style="font-size:15px">Cp and Cpk use the short-term (within-subgroup) spread; Pp and Ppk use the overall standard deviation of all values. 1.33 or more is the usual target.</p>
+    <p id="verdict" class="verdict" hidden></p>
+    <div id="cautions"></div>
+    <div id="kpis" class="kpis"></div>
+    <div id="ciBox">
+      <div class="head"><h3>How sure are we? Confidence intervals</h3>
+        <div><label for="lvl">Confidence level</label><select id="lvl"><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></div></div>
+      <div id="ciTable"></div>
+      <p class="note" style="font-size:15px">Another sample from the same process would give a somewhat different index. The interval is the range the true value plausibly sits in. More data makes it narrower. The Cp and Cpk intervals are approximate, because a sigma from ranges holds less information (fewer degrees of freedom).</p>
+    </div>
+    <h3 style="margin-top:14px">Capability view: histogram against specification limits</h3>
+    <label class="check"><input id="curve" type="checkbox" checked> Show normal curves</label>
+    <svg id="hist" class="chart small" role="img" aria-label="Histogram with specification limits, target and normal curves"></svg>
+    <div class="legend" id="histLegend"></div>
+    <p id="capNote" class="note" style="font-size:15px"></p>
+    <h3 style="margin-top:18px">Are the data normal enough? Anderson-Darling test</h3>
+    <p id="adState" class="state"></p>
+    <p id="adNote" class="note" style="font-size:15px"></p>
+    <svg id="prob" class="chart" role="img" aria-label="Normal probability plot: sorted values against the percent expected from a normal curve"></svg>
+    <div class="legend" id="probLegend"><span><i class="sw" style="border-color:var(--blue);border-top-width:8px;width:8px;border-radius:4px"></i>One value</span><span><i class="sw" style="border-color:var(--ink)"></i>Where values from a normal curve would sit</span></div>
+    <p class="note" style="font-size:15px">Points close to the line mean the data follow a normal curve. A bend at the ends means skewed data or outliers, and then the expected ppm can be far off.</p>
+    <div id="capActions" class="row" style="margin-top:14px">
+      <button id="print" type="button" class="primary">Print report or save as PDF</button>
+      <button id="csv" type="button">Download capability table (CSV)</button>
+    </div>
+  </section>
+  <section>
+    <h2>Signals</h2>
+    <p class="note" style="font-size:15px">Western Electric rules on the main chart: 1) a point beyond 3 sigma, 2) two of three points beyond 2 sigma on one side, 3) four of five beyond 1 sigma on one side, 4) eight in a row on one side of the centre line. The second chart uses rule 1 only.</p>
+    <div id="sig"></div>
+  </section>
+  <section>
+    <h2>Check the math</h2>
+    <div id="math" class="math"></div>
+  </section>
+  <details>
+    <summary>Glossary of terms</summary>
+    <dl>
+      <dt>SPC</dt><dd>Statistical Process Control: watching a process over time to tell normal variation from a real change.</dd>
+      <dt>X-bar</dt><dd>The average of one subgroup. X-double-bar is the average of all subgroup averages.</dd>
+      <dt>R</dt><dd>Range: largest minus smallest value in a subgroup. R-bar is the average range.</dd>
+      <dt>I-MR</dt><dd>Individuals and Moving Range chart, used when each subgroup has one value (n = 1). The moving range is the gap between neighbouring values.</dd>
+      <dt>p chart</dt><dd>Chart of the proportion of defective units in each sample. Limits widen when fewer units are inspected.</dd>
+      <dt>CL, UCL, LCL</dt><dd>Centre Line, Upper Control Limit and Lower Control Limit. Limits come from the process itself, set 3 sigma from the centre.</dd>
+      <dt>LSL, USL</dt><dd>Lower and Upper Specification Limit: what the customer or drawing allows. They are not control limits.</dd>
+      <dt>sigma (σ)</dt><dd>Standard deviation, the typical spread of the process.</dd>
+      <dt>A2, D3, D4, d2</dt><dd>Published constants that turn the average range into control limits (A2, D3, D4) or into an estimate of sigma (d2 = average range ÷ sigma for normal data).</dd>
+      <dt>Cp, Cpk</dt><dd>Process capability index and its centred version, using within-subgroup sigma.</dd>
+      <dt>Pp, Ppk</dt><dd>Process performance index and its centred version, using overall sigma.</dd>
+      <dt>Cpm</dt><dd>Taguchi capability index. Like Pp, but it also counts how far the mean is from the target, so an off-target process scores lower.</dd>
+      <dt>Target</dt><dd>The nominal value the drawing aims for, usually the middle of the specification.</dd>
+      <dt>z</dt><dd>How many standard deviations a limit sits from the mean. Cpk equals the smaller z divided by 3.</dd>
+      <dt>Confidence interval</dt><dd>A range that would hold the true index in, for example, 95 of 100 repeated studies of the same stable process.</dd>
+      <dt>Anderson-Darling, p-value</dt><dd>A test of how far the data sit from a normal curve, with extra weight on the tails. A p-value below 0.05 means normal data would rarely look this uneven.</dd>
+      <dt>Degrees of freedom (ν)</dt><dd>How much independent information a sigma estimate rests on. Fewer degrees of freedom give a wider interval.</dd>
+      <dt>χ²</dt><dd>Chi-square distribution, which describes how a sample variance scatters around the true one.</dd>
+      <dt>Box-Cox, λ</dt><dd>A power transformation (value to the power λ, or the logarithm when λ is 0) that can make skewed data closer to normal.</dd>
+      <dt>ppm</dt><dd>Parts per million expected outside the specification, if the data follow a normal curve.</dd>
+    </dl>
+  </details>
+</div>
+</div></main>
+<footer><div class="wrap">SPC Studio prototype. Formulas follow Montgomery, Introduction to Statistical Quality Control. Chart constants checked against a numeric derivation from the normal distribution.</div></footer>
+<div id="report" aria-hidden="true"></div>
+
+<script>
+// SPC Studio core statistics. Pure functions, no DOM, so they run in the browser and in Node tests.
+const SPC = (() => {
+  // Control chart constants for subgroup size n (A2, D3, D4, d2), checked against a numeric derivation in test/constants_check.txt
+  const K = {
+    2: [1.880, 0, 3.267, 1.128], 3: [1.023, 0, 2.574, 1.693], 4: [0.729, 0, 2.282, 2.059],
+    5: [0.577, 0, 2.114, 2.326], 6: [0.483, 0, 2.004, 2.534], 7: [0.419, 0.076, 1.924, 2.704],
+    8: [0.373, 0.136, 1.864, 2.847], 9: [0.337, 0.184, 1.816, 2.970], 10: [0.308, 0.223, 1.777, 3.078]
+  };
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const mean = a => sum(a) / a.length;
+  const sd = a => { const m = mean(a); return Math.sqrt(sum(a.map(x => (x - m) ** 2)) / (a.length - 1)); };
+
+  // CSV: returns {headers, rows} with rows as arrays of strings
+  function parseCSV(text) {
+    const lines = text.replace(/\r/g, '').split('\n').filter(l => l.trim() !== '');
+    if (!lines.length) return { headers: [], rows: [] };
+    const delim = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';'
+      : (lines[0].includes('\t') ? '\t' : ',');
+    const split = l => {
+      const out = []; let cur = '', q = false;
+      for (const ch of l) {
+        if (ch === '"') q = !q; else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; } else cur += ch;
+      }
+      out.push(cur.trim()); return out;
+    };
+    let rows = lines.map(split);
+    const first = rows[0];
+    const hasHeader = first.some(c => c !== '' && isNaN(Number(c)));
+    const headers = hasHeader ? first : first.map((_, i) => 'Column ' + (i + 1));
+    if (hasHeader) rows = rows.slice(1);
+    return { headers, rows };
+  }
+  function numericColumns(p) {
+    return p.headers.map((h, i) => ({ h, i, n: p.rows.filter(r => r[i] !== undefined && r[i] !== '' && !isNaN(Number(r[i]))).length }))
+      .filter(c => c.n >= Math.max(2, p.rows.length * 0.8));
+  }
+  const column = (p, i) => p.rows.map(r => Number(r[i])).filter(x => Number.isFinite(x));
+
+  // Western Electric rules on a series with centre line and sigma (zone width). Returns [{i, rule}]
+  function westernElectric(y, cl, s, rules = [1, 2, 3, 4]) {
+    const flags = [];
+    const z = y.map(v => (v - cl) / s);
+    const add = (i, r) => { if (!flags.some(f => f.i === i && f.rule === r)) flags.push({ i, rule: r }); };
+    z.forEach((v, i) => {
+      if (rules.includes(1) && Math.abs(v) > 3) add(i, 1);
+      if (rules.includes(2) && i >= 2) for (const sg of [1, -1]) {
+        const w = z.slice(i - 2, i + 1); if (w.filter(x => x * sg > 2).length >= 2 && v * sg > 2) add(i, 2);
+      }
+      if (rules.includes(3) && i >= 4) for (const sg of [1, -1]) {
+        const w = z.slice(i - 4, i + 1); if (w.filter(x => x * sg > 1).length >= 4 && v * sg > 1) add(i, 3);
+      }
+      if (rules.includes(4) && i >= 7) for (const sg of [1, -1]) {
+        if (z.slice(i - 7, i + 1).every(x => x * sg > 0)) add(i, 4);
+      }
+    });
+    return flags;
+  }
+  // Rule 1 only, against fixed or per-point limits
+  function beyond(y, lcl, ucl) {
+    const f = [];
+    y.forEach((v, i) => { const L = Array.isArray(lcl) ? lcl[i] : lcl, U = Array.isArray(ucl) ? ucl[i] : ucl; if (v > U || v < L) f.push({ i, rule: 1 }); });
+    return f;
+  }
+
+  // X-bar and R chart from consecutive data split into subgroups of size n (incomplete last subgroup dropped)
+  function xbarR(data, n) {
+    const groups = [];
+    for (let i = 0; i + n <= data.length; i += n) groups.push(data.slice(i, i + n));
+    return xbarRGroups(groups);
+  }
+  // Split values into subgroups by a label column (rows with the same label belong together, in first-seen order)
+  function groupByLabel(values, labels) {
+    const m = new Map();
+    values.forEach((v, i) => { const k = labels[i]; if (!m.has(k)) m.set(k, []); m.get(k).push(v); });
+    return [...m.values()];
+  }
+  function xbarRGroups(groups) {
+    const n = groups[0].length;
+    if (groups.some(g => g.length !== n)) throw new Error('Every subgroup needs the same number of values for an X-bar and R chart. Sizes found: ' + [...new Set(groups.map(g => g.length))].join(', ') + '.');
+    if (!K[n]) throw new Error('Subgroup size must be 2 to 10 for an X-bar and R chart; this data has ' + n + '. Use I-MR for single values.');
+    if (groups.length < 2) throw new Error('Need at least two subgroups.');
+    const [A2, D3, D4, d2] = K[n];
+    const xb = groups.map(mean), r = groups.map(g => Math.max(...g) - Math.min(...g));
+    const xbb = mean(xb), rb = mean(r);
+    const X = { y: xb, cl: xbb, ucl: xbb + A2 * rb, lcl: xbb - A2 * rb };
+    const R = { y: r, cl: rb, ucl: D4 * rb, lcl: D3 * rb };
+    X.flags = westernElectric(xb, xbb, A2 * rb / 3);
+    R.flags = beyond(r, R.lcl, R.ucl);
+    return { kind: 'xbar', n, k: groups.length, used: groups.flat(), A2, D3, D4, d2, X, R, sigmaWithin: rb / d2 };
+  }
+  // Individuals and moving range (n = 1), moving range of 2: d2 = 1.128, D4 = 3.267
+  function imr(data) {
+    const mr = data.slice(1).map((x, i) => Math.abs(x - data[i]));
+    const xb = mean(data), mrb = mean(mr), s = mrb / 1.128;
+    const I = { y: data, cl: xb, ucl: xb + 3 * s, lcl: xb - 3 * s };
+    const M = { y: mr, cl: mrb, ucl: 3.267 * mrb, lcl: 0, offset: 1 };
+    I.flags = westernElectric(data, xb, s);
+    M.flags = beyond(mr, 0, M.ucl);
+    return { kind: 'imr', n: 1, k: data.length, used: data, d2: 1.128, X: I, R: M, sigmaWithin: s };
+  }
+  // p chart: proportion defective with per-sample limits
+  function pChart(defective, inspected) {
+    const p = defective.map((d, i) => d / inspected[i]);
+    const pb = sum(defective) / sum(inspected);
+    const se = inspected.map(n => Math.sqrt(pb * (1 - pb) / n));
+    const P = { y: p, cl: pb, ucl: se.map(s => Math.min(1, pb + 3 * s)), lcl: se.map(s => Math.max(0, pb - 3 * s)) };
+    P.flags = beyond(p, P.lcl, P.ucl);
+    return { kind: 'p', k: p.length, P, pbar: pb };
+  }
+
+  // standard normal cumulative distribution, from the complementary error function
+  // (Numerical Recipes erfcc, fractional error below 1.2e-7 everywhere, so small tails stay accurate)
+  const erfc = z => {
+    const a = Math.abs(z), t = 1 / (1 + 0.5 * a);
+    const r = t * Math.exp(-a * a - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return z >= 0 ? r : 2 - r;
+  };
+  const Phi = x => 0.5 * erfc(-x / Math.SQRT2);
+  // Capability. Cp, Cpk use within-subgroup sigma; Pp, Ppk use overall sample standard deviation.
+  // target defaults to the middle of the specification when both limits are given.
+  function capability(data, sigmaWithin, lsl, usl, target) {
+    const m = mean(data), so = sd(data);
+    const has = v => v !== null && v !== undefined && Number.isFinite(v);
+    const both = has(lsl) && has(usl);
+    const T = has(target) ? target : both ? (lsl + usl) / 2 : null;
+    const c = { mean: m, sigmaWithin, sigmaOverall: so, n: data.length, target: T, targetGiven: has(target) };
+    c.Cp = both ? (usl - lsl) / (6 * sigmaWithin) : null;
+    c.Pp = both ? (usl - lsl) / (6 * so) : null;
+    const k = s => Math.min(has(usl) ? (usl - m) / (3 * s) : Infinity, has(lsl) ? (m - lsl) / (3 * s) : Infinity);
+    c.Cpk = has(lsl) || has(usl) ? k(sigmaWithin) : null;
+    c.Ppk = has(lsl) || has(usl) ? k(so) : null;
+    // Taguchi index: penalises distance from target as well as spread (overall sigma)
+    c.tau = T === null ? null : Math.sqrt(so * so + (m - T) ** 2);
+    c.Cpm = both && T !== null ? (usl - lsl) / (6 * c.tau) : null;
+    // z distances from the mean to each limit, in units of each sigma
+    c.zL = has(lsl) ? { w: (m - lsl) / sigmaWithin, o: (m - lsl) / so } : null;
+    c.zU = has(usl) ? { w: (usl - m) / sigmaWithin, o: (usl - m) / so } : null;
+    // expected parts per million outside specification under a normal model, for each sigma
+    const tail = s => ({ below: has(lsl) ? 1e6 * Phi((lsl - m) / s) : 0, above: has(usl) ? 1e6 * (1 - Phi((usl - m) / s)) : 0 });
+    c.ppmW = tail(sigmaWithin); c.ppmO = tail(so);
+    c.ppmW.total = c.ppmW.below + c.ppmW.above; c.ppmO.total = c.ppmO.below + c.ppmO.above;
+    c.ppm = (has(lsl) || has(usl)) ? c.ppmO.total : null;
+    c.observedBelow = has(lsl) ? data.filter(x => x < lsl).length : 0;
+    c.observedAbove = has(usl) ? data.filter(x => x > usl).length : 0;
+    c.observedOut = c.observedBelow + c.observedAbove;
+    return c;
+  }
+  function histogram(data, bins) {
+    const lo = Math.min(...data), hi = Math.max(...data);
+    const b = bins || Math.max(5, Math.min(20, Math.ceil(Math.sqrt(data.length))));
+    const w = (hi - lo) / b || 1, counts = Array(b).fill(0);
+    data.forEach(x => counts[Math.min(b - 1, Math.floor((x - lo) / w))]++);
+    return { lo, hi, w, counts };
+  }
+  // ---------- Capability Check: normality test, confidence intervals, sample size, verdict ----------
+  // Natural log of the standard normal cumulative distribution, accurate to about 1e-13 in both tails.
+  // Middle: Marsaglia (2004) series. Tails: Laplace continued fraction for the Mills ratio.
+  function logPhi(x) {
+    const logpdf = -x * x / 2 - 0.5 * Math.log(2 * Math.PI);
+    if (Math.abs(x) < 2.5) {
+      let term = x, s = x;
+      for (let k = 3; Math.abs(term) > 1e-17 * Math.abs(s) && k < 200; k += 2) { term *= x * x / k; s += term; }
+      return Math.log(0.5 + Math.exp(logpdf) * s);
+    }
+    const a = Math.abs(x); let f = a;
+    for (let k = 120; k >= 1; k--) f = a + k / f;
+    const logTail = logpdf - Math.log(f);
+    return x < 0 ? logTail : Math.log1p(-Math.exp(logTail));
+  }
+  // Inverse of the standard normal distribution: Acklam's rational approximation, then one Halley step
+  function normalQuantile(p) {
+    if (!(p > 0 && p < 1)) return p === 0 ? -Infinity : p === 1 ? Infinity : NaN;
+    if (p > 0.5) return -normalQuantile(1 - p);
+    const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    let x;
+    if (p < 0.02425) {
+      const q = Math.sqrt(-2 * Math.log(p));
+      x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    } else {
+      const q = p - 0.5, r = q * q;
+      x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    const u = (Math.exp(logPhi(x)) - p) * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2);
+    return x - u / (1 + x * u / 2);
+  }
+  // log gamma, Lanczos approximation (g = 7, 9 terms)
+  function lgamma(x) {
+    const g = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    x -= 1; const t = x + 7.5; let s = g[0];
+    for (let i = 1; i < 9; i++) s += g[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(s);
+  }
+  // Chi-square cumulative distribution: series below the mean, Lentz continued fraction above it
+  function chiSquareCDF(x, nu) {
+    if (!(x > 0)) return 0;
+    const a = nu / 2, h = x / 2, front = Math.exp(-h + a * Math.log(h) - lgamma(a));
+    if (h < a + 1) {
+      let term = 1 / a, s = term;
+      for (let k = 1; k < 100000 && term > s * 1e-16; k++) { term *= h / (a + k); s += term; }
+      return front * s;
+    }
+    let b = h + 1 - a, c = 1e300, d = 1 / b, f = d;
+    for (let i = 1; i < 100000; i++) {
+      const an = -i * (i - a); b += 2;
+      d = 1 / (an * d + b); c = b + an / c;
+      const m = d * c; f *= m; if (Math.abs(m - 1) < 1e-15) break;
+    }
+    return 1 - front * f;
+  }
+  // Chi-square quantile: Wilson-Hilferty (1931) as the first guess, then Newton steps on the exact distribution.
+  // The guess alone is about 2% off for 8 values and worse below that; from 20 values on it is within 0.2%.
+  const wilsonHilferty = (p, nu) => nu * (1 - 2 / (9 * nu) + normalQuantile(p) * Math.sqrt(2 / (9 * nu))) ** 3;
+  function chiSquareQuantile(p, nu) {
+    if (!(p > 0 && p < 1) || !(nu > 0)) return NaN;
+    let x = Math.max(wilsonHilferty(p, nu), 1e-6 * nu);
+    const a = nu / 2;
+    for (let i = 0; i < 60; i++) {
+      const pdf = Math.exp((a - 1) * Math.log(x / 2) - x / 2 - lgamma(a)) / 2;
+      let next = x - (chiSquareCDF(x, nu) - p) / pdf;
+      if (!(next > 0)) next = x / 2;
+      const done = Math.abs(next - x) < 1e-13 * x; x = next; if (done) break;
+    }
+    return x;
+  }
+
+  // Anderson-Darling normality test, mean and standard deviation estimated from the data.
+  // Small-sample adjustment and p-value: D'Agostino and Stephens (1986), Goodness-of-Fit Techniques, Table 4.9.
+  // Returns null when it can't be worked out (fewer than 8 values, or all values the same).
+  function andersonDarling(data) {
+    const n = data.length;
+    if (n < 8) return null;
+    const m = mean(data), s = sd(data);
+    if (!(s > 1e-12 * Math.max(1, Math.abs(m)))) return null;
+    const z = [...data].sort((a, b) => a - b).map(x => (x - m) / s);
+    let S = 0;
+    for (let i = 0; i < n; i++) S += (2 * i + 1) * (logPhi(z[i]) + logPhi(-z[n - 1 - i]));
+    const A2 = -n - S / n, adj = A2 * (1 + 0.75 / n + 2.25 / (n * n));
+    // the fitted curve for the upper tail is only valid up to about 10, where p is already near zero
+    const band = adj >= 10 ? 4 : adj >= 0.6 ? 3 : adj >= 0.34 ? 2 : adj >= 0.2 ? 1 : 0;
+    const p = band === 4 ? 3.7e-24
+      : band === 3 ? Math.exp(1.2937 - 5.709 * adj + 0.0186 * adj * adj)
+      : band === 2 ? Math.exp(0.9177 - 4.279 * adj - 1.38 * adj * adj)
+      : band === 1 ? 1 - Math.exp(-8.318 + 42.796 * adj - 59.938 * adj * adj)
+      : 1 - Math.exp(-13.436 + 101.14 * adj - 223.73 * adj * adj);
+    return { n, mean: m, sd: s, sum: S, A2, A2adj: adj, p, band, zMin: z[0], zMax: z[n - 1], normal: p >= 0.05 };
+  }
+  // Normal probability plot: sorted values against normal quantiles at Blom positions (i - 0.375)/(n + 0.25)
+  function probPlotPoints(data) {
+    const n = data.length;
+    return [...data].sort((a, b) => a - b).map((x, i) => { const p = (i + 1 - 0.375) / (n + 0.25); return { x, p, z: normalQuantile(p) }; });
+  }
+
+  // Degrees of freedom behind the within-subgroup sigma. A sigma from ranges carries less information than
+  // n - 1 would suggest, so its interval has to be wider: 0.9 k (n - 1) for R-bar, 0.62 (N - 1) for a moving range of 2.
+  const withinDf = r => r.kind === 'imr' ? 0.62 * (r.k - 1) : 0.9 * r.k * (r.n - 1);
+  // Two-sided confidence intervals. Cp and Pp: chi-square interval. Cpk and Ppk: Bissell (1990) normal approximation.
+  function capabilityCI(cap, dfWithin, level = 0.95) {
+    const a = 1 - level, z = normalQuantile(1 - a / 2), n = cap.n;
+    const ok = v => v !== null && Number.isFinite(v);
+    const spread = nu => ({ nu, chiLo: chiSquareQuantile(a / 2, nu), chiHi: chiSquareQuantile(1 - a / 2, nu) });
+    const W = spread(dfWithin), O = spread(n - 1);
+    const potential = (v, q) => ok(v) ? { lo: v * Math.sqrt(q.chiLo / q.nu), hi: v * Math.sqrt(q.chiHi / q.nu) } : null;
+    const actual = (v, q) => { if (!ok(v)) return null; const se = Math.sqrt(1 / (9 * n) + v * v / (2 * q.nu)); return { lo: v - z * se, hi: v + z * se, se }; };
+    return { level, z, n, within: W, overall: O, Cp: potential(cap.Cp, W), Cpk: actual(cap.Cpk, W), Pp: potential(cap.Pp, O), Ppk: actual(cap.Ppk, O) };
+  }
+  // Usual minimums: 30 single values, or 25 subgroups for X-bar and R
+  function sampleSizeCheck(r) {
+    return r.kind === 'xbar' ? { small: r.k < 25 || r.k * r.n < 30, have: r.k, need: 25, unit: 'subgroups' }
+      : { small: r.k < 30, have: r.k, need: 30, unit: 'values' };
+  }
+  // Which specification limit is closer to the mean, so sets Cpk and Ppk
+  function limitingSide(cap) {
+    if (!cap.zL && !cap.zU) return null;
+    if (!cap.zL) return 'USL';
+    if (!cap.zU) return 'LSL';
+    return Math.abs(cap.zU.o - cap.zL.o) < 1e-6 ? 'both' : cap.zU.o < cap.zL.o ? 'USL' : 'LSL';
+  }
+  // One plain-words line on Ppk against the common 1.33 benchmark
+  function capabilityVerdict(cap, ci, goal = 1.33) {
+    if (!ci.Ppk) return { level: 'none', side: limitingSide(cap), text: 'Ppk is not defined for this data, because the values do not vary.' };
+    const f = v => v.toFixed(2), side = limitingSide(cap), v = cap.Ppk, { lo, hi } = ci.Ppk;
+    const head = `Ppk ${f(v)} (${Math.round(ci.level * 100)}% interval ${f(lo)} to ${f(hi)}).`;
+    const near = side === 'both' ? 'The mean sits midway between LSL and USL.'
+      : `The limiting side is the ${side === 'USL' ? 'upper limit (USL)' : 'lower limit (LSL)'}.`;
+    const fix = v < 0 ? 'the mean is outside the specification and has to move first'
+      : cap.Pp === null ? `the process needs less variation or a mean further from the ${side}`
+      : cap.Pp >= goal ? 'the process needs centering'
+      : cap.Pp - v > 0.1 * cap.Pp ? 'the process needs less variation and better centering'
+      : 'the process needs less variation';
+    let level, body;
+    if (lo >= goal) { level = 'good'; body = `Meets the common ${goal} benchmark, even at the low end of the interval.`; }
+    else if (v >= goal) { level = 'mid'; body = `Meets the common ${goal} benchmark, but the interval reaches below it, so more data is needed to be sure.`; }
+    else if (hi >= goal) { level = 'mid'; body = `Below the common ${goal} benchmark, so ${fix}. The interval still reaches ${goal}, so more data would settle it.`; }
+    else { level = 'bad'; body = v < 0 ? `Below the common ${goal} benchmark: ${fix}.` : `Below the common ${goal} benchmark, so ${fix}.`; }
+    return { level, side, text: `${head} ${body} ${near}` };
+  }
+  // Box-Cox power transformation: the lambda in [-5, 5] with the highest normal likelihood, positive data only.
+  // A suggestion for skewed data; the capability figures are never changed by it.
+  function boxCox(data) {
+    if (data.length < 8 || data.some(x => !(x > 0))) return null;
+    const n = data.length, logs = data.map(Math.log), g = mean(logs), u = logs.map(v => v - g);
+    if (!(sd(u) > 0)) return null;
+    const tr = l => u.map(v => Math.abs(l) < 1e-9 ? v : Math.expm1(l * v) / l);
+    const ll = l => { const y = tr(l), m = mean(y); return -n / 2 * Math.log(sum(y.map(v => (v - m) ** 2)) / n); };
+    let best = -5; for (let l = -5; l <= 5.0001; l += 0.1) if (ll(l) > ll(best)) best = l;
+    let a = Math.max(-5, best - 0.1), b = Math.min(5, best + 0.1); const r = (Math.sqrt(5) - 1) / 2;
+    while (b - a > 1e-7) { const c = b - r * (b - a), d = a + r * (b - a); if (ll(c) > ll(d)) b = d; else a = c; }
+    const lambda = (a + b) / 2, after = andersonDarling(tr(lambda));
+    return { lambda, atEdge: Math.abs(lambda) > 4.99, after };
+  }
+  return { K, mean, sd, parseCSV, numericColumns, column, westernElectric, beyond, xbarR, xbarRGroups, groupByLabel, imr, pChart, capability, histogram, Phi, erfc,
+    logPhi, normalQuantile, chiSquareCDF, wilsonHilferty, chiSquareQuantile, andersonDarling, probPlotPoints, withinDf, capabilityCI, sampleSizeCheck, limitingSide, capabilityVerdict, boxCox };
+})();
+if (typeof module !== 'undefined') module.exports = SPC;
+
+</script>
+<script>
+{
+const SAMPLE_X = `subgroup,diameter_mm
+1,25.016
+1,25.014
+1,24.964
+1,24.997
+1,25.010
+2,25.008
+2,24.982
+2,24.986
+2,25.005
+2,24.978
+3,24.996
+3,24.969
+3,25.000
+3,24.976
+3,25.002
+4,25.025
+4,25.025
+4,25.021
+4,24.969
+4,25.010
+5,24.989
+5,24.975
+5,25.003
+5,25.013
+5,25.041
+6,24.995
+6,25.024
+6,24.932
+6,24.993
+6,24.999
+7,24.988
+7,25.019
+7,24.995
+7,25.019
+7,25.020
+8,24.980
+8,24.996
+8,24.998
+8,24.996
+8,24.983
+9,24.984
+9,25.009
+9,24.982
+9,24.989
+9,25.016
+10,25.014
+10,25.000
+10,24.976
+10,24.960
+10,25.002
+11,24.999
+11,25.019
+11,25.018
+11,24.991
+11,24.996
+12,25.000
+12,25.002
+12,25.009
+12,25.027
+12,25.009
+13,25.006
+13,24.995
+13,24.985
+13,24.986
+13,24.987
+14,25.001
+14,25.019
+14,24.983
+14,24.980
+14,25.005
+15,25.048
+15,24.977
+15,24.978
+15,24.993
+15,24.993
+16,24.986
+16,25.007
+16,24.980
+16,24.963
+16,25.005
+17,24.986
+17,25.006
+17,24.999
+17,25.005
+17,24.986
+18,24.980
+18,24.979
+18,25.006
+18,24.959
+18,25.003
+19,25.021
+19,25.043
+19,24.988
+19,25.020
+19,25.030
+20,25.001
+20,25.050
+20,25.003
+20,25.006
+20,25.059
+21,25.044
+21,25.038
+21,25.027
+21,25.001
+21,24.977
+22,25.036
+22,25.056
+22,25.015
+22,25.015
+22,25.023
+23,25.020
+23,25.043
+23,25.047
+23,25.039
+23,25.005
+24,25.032
+24,25.022
+24,25.022
+24,24.985
+24,25.002
+25,25.050
+25,25.038
+25,25.022
+25,25.047
+25,25.023`;
+const SAMPLE_P = `day,inspected,defective
+1,200,7
+2,200,9
+3,200,9
+4,200,11
+5,200,6
+6,200,2
+7,200,13
+8,200,7
+9,200,8
+10,200,5
+11,200,9
+12,200,3
+13,200,10
+14,200,23
+15,200,10
+16,200,10
+17,200,7
+18,200,6
+19,200,5
+20,200,7`;
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hot = window.claude?.hot;
+let S = {csv: SAMPLE_X, srcName: 'Sample: shaft diameters (mm), 25 subgroups of 5', type: 'xbar', col: 1, grp: 'auto', n: 5, dcol: 2, icol: 1, lsl: '24.94', usl: '25.06', tgt: '25.00', curve: true, level: 95};
+let parsed = null, result = null;
+const fmt = (v, d = 4) => v === null || v === undefined || !Number.isFinite(v) ? '–' : Number(v.toFixed(d)).toString();
+
+function opts(sel, cols, val) {
+  sel.innerHTML = cols.map(c => `<option value="${c.i}">${esc(c.h)}</option>`).join('');
+  if (cols.some(c => c.i === val)) sel.value = String(val);
+  return Number(sel.value);
+}
+function load(csv, name, preset) {
+  const p = SPC.parseCSV(csv);
+  const nums = SPC.numericColumns(p);
+  if (!nums.length) { $('err').textContent = 'No column of numbers was found. Check that the file has one value per row.'; return; }
+  $('err').textContent = '';
+  S.csv = csv; S.srcName = name; Object.assign(S, preset || {});
+  parsed = p; setup(); run();
+}
+function setup() {
+  const nums = SPC.numericColumns(parsed);
+  // default measurement column: last numeric column
+  if (!nums.some(c => c.i === S.col)) S.col = nums[nums.length - 1].i;
+  S.col = opts($('col'), nums, S.col);
+  S.dcol = opts($('dcol'), nums, S.dcol);
+  S.icol = opts($('icol'), nums, S.icol);
+  const all = parsed.headers.map((h, i) => ({h: 'By the column ' + h, i}));
+  $('grp').innerHTML = '<option value="-1">In row order, n rows each</option>' + all.map(c => `<option value="${c.i}">${esc(c.h)}</option>`).join('');
+  if (S.grp === undefined || S.grp === 'auto') { const g = parsed.headers.findIndex(h => /subgroup|sample|batch|lot|group/i.test(h)); S.grp = g >= 0 && g !== S.col ? g : -1; }
+  $('grp').value = String(S.grp); if ($('grp').value === '') { S.grp = -1; $('grp').value = '-1'; }
+  $('n').innerHTML = [2,3,4,5,6,7,8,9,10].map(k => `<option value="${k}">${k}</option>`).join('');
+  $('n').value = String(S.n); $('type').value = S.type;
+  $('lsl').value = S.lsl; $('usl').value = S.usl; $('tgt').value = S.tgt ?? ''; $('curve').checked = S.curve !== false; $('lvl').value = String(S.level || 95);
+  $('src').textContent = `Loaded: ${S.srcName}. ${parsed.rows.length} rows, columns: ${parsed.headers.join(', ')}.`;
+}
+function read() {
+  S.type = $('type').value; S.col = Number($('col').value); S.n = Number($('n').value);
+  S.grp = Number($('grp').value);
+  S.dcol = Number($('dcol').value); S.icol = Number($('icol').value);
+  S.lsl = $('lsl').value; S.usl = $('usl').value; S.tgt = $('tgt').value; S.curve = $('curve').checked; S.level = Number($('lvl').value) || 95;
+}
+const num = v => v === '' || v === null ? null : Number(v);
+
+function run() {
+  read();
+  $('varBox').hidden = S.type === 'p'; $('pBox').hidden = S.type !== 'p';
+  $('grpBox').hidden = S.type !== 'xbar';
+  $('n').disabled = S.grp >= 0;
+  $('grpNote').textContent = S.grp >= 0 ? 'Rows with the same label form one subgroup; the size comes from the data.' : 'Rows 1 to n form subgroup 1, and so on. Leftover rows at the end are skipped.';
+  $('specBox').hidden = S.type === 'p'; $('capSec').hidden = S.type === 'p';
+  $('sec2').hidden = S.type === 'p';
+  $('err').textContent = '';
+  try {
+    if (S.type === 'p') {
+      const d = SPC.column(parsed, S.dcol), i = SPC.column(parsed, S.icol);
+      if (d.length !== i.length || d.some((x, k) => x > i[k] || i[k] <= 0)) throw new Error('Each defective count must be 0 or more and no larger than the inspected count on the same row.');
+      result = SPC.pChart(d, i);
+    } else {
+      const data = SPC.column(parsed, S.col);
+      if (S.type === 'xbar') {
+        if (S.grp >= 0) {
+          const ok = parsed.rows.filter(r => r[S.col] !== '' && Number.isFinite(Number(r[S.col])));
+          result = SPC.xbarRGroups(SPC.groupByLabel(ok.map(r => Number(r[S.col])), ok.map(r => r[S.grp])));
+          $('n').value = String(result.n);
+        } else {
+          if (data.length < S.n * 2) throw new Error(`Need at least two full subgroups of ${S.n}; this column has ${data.length} values.`);
+          result = SPC.xbarR(data, S.n);
+        }
+      } else {
+        if (data.length < 3) throw new Error('Need at least 3 values.');
+        result = SPC.imr(data);
+      }
+      const L = num(S.lsl), U = num(S.usl);
+      const T = num(S.tgt);
+      if (L !== null && U !== null && L >= U) throw new Error('The lower specification limit must be below the upper one.');
+      if (T !== null && ((L !== null && T < L) || (U !== null && T > U))) throw new Error('The target should sit between the specification limits.');
+      result.cap = (L !== null || U !== null) ? SPC.capability(result.used, result.sigmaWithin, L, U, T) : null;
+      result.ad = SPC.andersonDarling(result.used);
+      result.bc = result.ad && !result.ad.normal ? SPC.boxCox(result.used) : null;
+      result.size = SPC.sampleSizeCheck(result);
+      if (result.cap) {
+        result.ci = SPC.capabilityCI(result.cap, SPC.withinDf(result), S.level / 100);
+        result.verdict = SPC.capabilityVerdict(result.cap, result.ci);
+      }
+    }
+  } catch (e) { $('err').textContent = e.message; return; }
+  render();
+  hot?.snapshot(() => S);
+}
+
+// ---------- drawing ----------
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent && parent.appendChild(e); return e; }
+// resolve a colour variable to rgb() through a hidden probe, so light-dark() follows the current theme in every browser
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color || getComputedStyle(document.documentElement).getPropertyValue(v).trim() || v; };
+
+function drawControl(svg, c, opt) {
+  svg.innerHTML = '';
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 300, m = {l: 64, r: 74, t: 12, b: 34};
+  const y = c.y, N = y.length, off = c.offset || 0;
+  const arr = v => Array.isArray(v) ? v : y.map(() => v);
+  const U = arr(c.ucl), L = arr(c.lcl);
+  let lo = Math.min(...y, ...L), hi = Math.max(...y, ...U);
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  if (opt.floor0 && lo < 0) lo = 0;
+  const X = i => m.l + (N === 1 ? 0.5 : (i) / (N - 1)) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const red = css('--red'), blue = css('--blue'), ink = css('--ink'), line = css('--line');
+  // zones for sigma bands (only when limits are constant and sigma given)
+  if (opt.sigma) for (const k of [1, 2]) {
+    el('rect', {x: m.l, y: Y(c.cl + k * opt.sigma), width: W - m.l - m.r, height: Math.max(0, Y(c.cl - k * opt.sigma) - Y(c.cl + k * opt.sigma)), fill: css('--zone')}, svg);
+  }
+  // y ticks
+  for (let k = 0; k <= 4; k++) {
+    const v = lo + (hi - lo) * k / 4;
+    el('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: line, 'stroke-width': 1}, svg);
+    el('text', {x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end'}, svg).textContent = opt.fmt(v);
+  }
+  // x ticks
+  const step = Math.max(1, Math.ceil(N / Math.max(2, Math.floor((W - m.l - m.r) / 40))));
+  for (let i = 0; i < N; i += step) el('text', {x: X(i), y: H - m.b + 18, 'text-anchor': 'middle'}, svg).textContent = i + 1 + off;
+  el('text', {x: (m.l + W - m.r) / 2, y: H - 2, 'text-anchor': 'middle'}, svg).textContent = opt.xlabel;
+  // limits
+  const path = arr2 => arr2.map((v, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(' ');
+  const stepPath = arr2 => { if (!Array.isArray(arr2) || N < 2) return path(arr(arr2)); const h = (X(1) - X(0)) / 2; return arr2.map((v, i) => (i ? 'L' : 'M') + (X(i) - (i ? h : 0)) + ' ' + Y(v) + ' L' + (X(i) + (i < N - 1 ? h : 0)) + ' ' + Y(v)).join(' '); };
+  el('path', {d: stepPath(Array.isArray(c.ucl) ? c.ucl : U), fill: 'none', stroke: red, 'stroke-dasharray': '6 4', 'stroke-width': 1.5}, svg);
+  el('path', {d: stepPath(Array.isArray(c.lcl) ? c.lcl : L), fill: 'none', stroke: red, 'stroke-dasharray': '6 4', 'stroke-width': 1.5}, svg);
+  el('line', {x1: m.l, x2: W - m.r, y1: Y(c.cl), y2: Y(c.cl), stroke: ink, 'stroke-width': 1.2}, svg);
+  const tag = (v, t, col) => { const e = el('text', {x: W - m.r + 6, y: Y(v) + 4, class: 'tag', style: `fill:${col}`}, svg); e.textContent = `${t} ${opt.fmt(v)}`; };
+  tag(U[N - 1], 'UCL', red); tag(c.cl, 'CL', ink); if (!(opt.floor0 && L[N - 1] <= 0 && !Array.isArray(c.lcl))) tag(L[N - 1], 'LCL', red); else tag(0, 'LCL', red);
+  // data
+  el('path', {d: path(y), fill: 'none', stroke: blue, 'stroke-width': 1.8}, svg);
+  const flagged = new Map(); (c.flags || []).forEach(f => flagged.set(f.i, [...(flagged.get(f.i) || []), f.rule]));
+  y.forEach((v, i) => {
+    const f = flagged.get(i);
+    const d = el('circle', {cx: X(i), cy: Y(v), r: f ? 5.5 : 3.2, fill: f ? red : blue}, svg);
+    el('title', {}, d).textContent = `${opt.xlabel} ${i + 1 + off}: ${opt.fmt(v)}` + (f ? ` · broke rule ${f.join(', ')}` : '');
+  });
+}
+function drawHist(svg, data, cap, L, U, curves) {
+  svg.innerHTML = '';
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 220, m = {l: 40, r: 14, t: 30, b: 34};
+  const h = SPC.histogram(data);
+  const sw = cap.sigmaWithin, so = cap.sigmaOverall, sMax = Math.max(sw, so);
+  if (!(sw > 0 && so > 0)) curves = false; // values that never vary have no normal curve
+  let lo = Math.min(h.lo, L ?? Infinity, cap.mean - 3.5 * sMax), hi = Math.max(h.hi, U ?? -Infinity, cap.mean + 3.5 * sMax);
+  const pd = (hi - lo) * 0.03; lo -= pd; hi += pd;
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const dens = h.counts.map(c => c / (data.length * h.w));
+  const pdf = (x, s) => Math.exp(-(((x - cap.mean) / s) ** 2) / 2) / (s * Math.sqrt(2 * Math.PI));
+  const top = Math.max(...dens, curves ? pdf(cap.mean, Math.min(sw, so)) : 0) * 1.12;
+  const Y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  const blue = css('--blue'), red = css('--red'), ink = css('--ink'), line = css('--line'), ok = css('--ok'), mute = css('--mute');
+  // shade the region outside the specification
+  if (L !== null) el('rect', {x: m.l, y: m.t, width: Math.max(0, X(L) - m.l), height: Y(0) - m.t, fill: red, opacity: 0.07}, svg);
+  if (U !== null) el('rect', {x: X(U), y: m.t, width: Math.max(0, W - m.r - X(U)), height: Y(0) - m.t, fill: red, opacity: 0.07}, svg);
+  el('line', {x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: line}, svg);
+  h.counts.forEach((c, i) => {
+    const x0 = h.lo + i * h.w, out = (L !== null && x0 + h.w <= L) || (U !== null && x0 >= U);
+    const r = el('rect', {x: X(x0) + 1, y: Y(dens[i]), width: Math.max(1, X(x0 + h.w) - X(x0) - 2), height: Y(0) - Y(dens[i]), fill: out ? red : blue, opacity: 0.75}, svg);
+    el('title', {}, r).textContent = `${fmt(x0)} to ${fmt(x0 + h.w)}: ${c} value${c === 1 ? '' : 's'}`;
+  });
+  if (curves) {
+    const curve = (s, attrs) => { let d = ''; for (let k = 0; k <= 120; k++) { const x = lo + (hi - lo) * k / 120; d += (k ? 'L' : 'M') + X(x) + ' ' + Y(pdf(x, s)); } el('path', Object.assign({d, fill: 'none', 'stroke-width': 1.8}, attrs), svg); };
+    curve(so, {stroke: ink});
+    curve(sw, {stroke: ink, 'stroke-dasharray': '5 4', opacity: 0.8});
+  }
+  // labels sit on two rows so nearby lines don't overlap
+  const mark = (v, t, col, dash, row) => {
+    if (v === null || v === undefined) return;
+    el('line', {x1: X(v), x2: X(v), y1: m.t - 4, y2: Y(0), stroke: col, 'stroke-width': 2, 'stroke-dasharray': dash || ''}, svg);
+    const ax = X(v) < m.l + 40 ? 'start' : X(v) > W - m.r - 40 ? 'end' : 'middle';
+    const e = el('text', {x: X(v), y: row ? m.t - 18 : m.t - 6, 'text-anchor': ax, class: 'tag', style: `fill:${col}`}, svg); e.textContent = `${t} ${fmt(v)}`;
+  };
+  mark(L, 'LSL', red, '', 0); mark(U, 'USL', red, '', 0);
+  mark(cap.target, 'Target', ok, '2 3', 1);
+  mark(cap.mean, 'Mean', mute, '6 3', cap.target === null ? 1 : 0);
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; el('text', {x: X(v), y: H - m.b + 18, 'text-anchor': k === 4 ? 'end' : 'middle'}, svg).textContent = fmt(v, 3); }
+  el('text', {x: (m.l + W - m.r) / 2, y: H - 2, 'text-anchor': 'middle'}, svg).textContent = 'Measured value';
+}
+
+// normal probability plot: value across, percent up on a normal scale, straight line = normal curve with the same mean and sigma
+function drawProb(svg, data, ad) {
+  svg.innerHTML = '';
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 220, m = {l: 52, r: 14, t: 10, b: 34};
+  if (!ad) return;
+  const pts = SPC.probPlotPoints(data), N = pts.length;
+  const zr = Math.max(2.4, pts[N - 1].z) * 1.06;
+  let lo = Math.min(pts[0].x, ad.mean - zr * ad.sd), hi = Math.max(pts[N - 1].x, ad.mean + zr * ad.sd);
+  const pd = (hi - lo) * 0.02; lo -= pd; hi += pd;
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), Y = z => m.t + (1 - (z + zr) / (2 * zr)) * (H - m.t - m.b);
+  const line = css('--line'), ink = css('--ink'), blue = css('--blue');
+  for (const p of [0.1, 1, 5, 20, 50, 80, 95, 99, 99.9]) {
+    const z = SPC.normalQuantile(p / 100); if (Math.abs(z) > zr) continue;
+    el('line', {x1: m.l, x2: W - m.r, y1: Y(z), y2: Y(z), stroke: line}, svg);
+    el('text', {x: m.l - 6, y: Y(z) + 4, 'text-anchor': 'end'}, svg).textContent = p + '%';
+  }
+  el('line', {x1: X(ad.mean - zr * ad.sd), y1: Y(-zr), x2: X(ad.mean + zr * ad.sd), y2: Y(zr), stroke: ink, 'stroke-width': 1.5}, svg);
+  // very long files: keep every point in the tails and thin the middle, so phones stay quick
+  const skip = Math.ceil(N / 600);
+  pts.forEach((q, i) => {
+    if (skip > 1 && i >= 50 && i < N - 50 && i % skip) return;
+    const d = el('circle', {cx: X(q.x), cy: Y(q.z), r: 3, fill: blue, opacity: 0.8}, svg);
+    el('title', {}, d).textContent = `${fmt(q.x)}: expected at ${fmt(q.p * 100, 1)}%`;
+  });
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; el('text', {x: X(v), y: H - m.b + 18, 'text-anchor': k === 4 ? 'end' : 'middle'}, svg).textContent = fmt(v, 3); }
+  el('text', {x: (m.l + W - m.r) / 2, y: H - 2, 'text-anchor': 'middle'}, svg).textContent = 'Measured value';
+}
+
+const RULE = {1: 'Point beyond 3 sigma from the centre line', 2: 'Two of three points beyond 2 sigma on one side', 3: 'Four of five points beyond 1 sigma on one side', 4: 'Eight points in a row on one side of the centre line'};
+
+// when overall sigma is much larger than within sigma, the process drifts between subgroups
+const so_gap = c => c.sigmaOverall > 1.2 * c.sigmaWithin ? `Overall sigma is ${fmt(c.sigmaOverall / c.sigmaWithin, 2)} times the within-subgroup sigma, so the process shifts between subgroups; that is why Ppk is lower than Cpk.` : '';
+const pText = p => p < 0.001 ? 'less than 0.001' : fmt(p, 3);
+const span = (q, d = 2) => q ? `${q.lo.toFixed(d)} to ${q.hi.toFixed(d)}` : 'not defined';
+const idx = v => v === null || !Number.isFinite(v) ? 'not defined' : v.toFixed(2);
+const unstable = r => (r.X.flags.length + r.R.flags.length) > 0;
+const STAB = 'The control chart shows signals, so the process is not stable yet. Find and fix the cause first, then repeat the study; until then these figures describe the past, not the future.';
+function normalText(r) {
+  const a = r.ad;
+  if (!a) return ['mid', r.used.length < 8 ? `Not tested: the test needs at least 8 values and there are ${r.used.length}.` : 'Not tested: all values are the same.'];
+  return a.normal ? ['good', `Data look normal (p = ${pText(a.p)}, 0.05 or more).`]
+    : ['bad', `Data may not be normal (p ${a.p < 0.001 ? '' : '= '}${pText(a.p)}, below 0.05): treat Cpk and ppm with caution.`];
+}
+function sizeText(r) {
+  const z = r.size; if (!z.small) return '';
+  const range = r.ci?.Ppk ? ` Here the true Ppk could be anywhere from ${span(r.ci.Ppk)}, a width of ${(r.ci.Ppk.hi - r.ci.Ppk.lo).toFixed(2)}.` : '';
+  return `${z.have} ${z.unit}${r.kind === 'xbar' ? ` (${r.used.length} values)` : ''}, and ${z.need} or more is usual${r.kind === 'xbar' && z.have >= z.need ? ', with at least 30 values' : ''}, so the indices are uncertain.${range}`;
+}
+// everything that limits how far the indices can be trusted, shown under the verdict and in the report
+const cautions = r => [
+  unstable(r) && ['Not stable', STAB],
+  r.ad && !r.ad.normal && ['Not normal', 'The normality test below suggests the data do not follow a normal curve, so treat Cpk and ppm with caution.'],
+  r.size.small && ['Small sample', sizeText(r)]].filter(Boolean).map(([a, b]) => `<p class="caution"><b>${a}:</b> ${esc(b)}</p>`).join('');
+const ciRows = r => [['Cp', r.cap.Cp, r.ci.Cp, r.ci.within], ['Cpk', r.cap.Cpk, r.ci.Cpk, r.ci.within], ['Pp', r.cap.Pp, r.ci.Pp, r.ci.overall], ['Ppk', r.cap.Ppk, r.ci.Ppk, r.ci.overall]];
+function renderCheck(r) {
+  const has = !!r.cap, [cls, txt] = normalText(r);
+  $('verdict').hidden = !has; $('ciBox').hidden = !has; $('capActions').hidden = !has;
+  $('adState').className = 'state ' + cls; $('adState').textContent = txt;
+  let note = r.ad ? `A² = ${fmt(r.ad.A2, 3)}, adjusted for ${r.ad.n} values = ${fmt(r.ad.A2adj, 3)}.` : '';
+  if (r.ad && r.ad.normal && r.ad.n < 30) note += ' With this few values the test misses all but large departures, so look at the plot too.';
+  if (r.ad && !r.ad.normal && r.ad.n > 1000) note += ' With this many values the test picks up tiny departures that may not matter, so judge by the plot.';
+  if (r.bc) note += r.bc.atEdge || !r.bc.after || !r.bc.after.normal ? ' No Box-Cox power between -5 and 5 makes this data look normal.'
+    : ` Box-Cox suggestion: λ = ${fmt(r.bc.lambda, 2)}. After that change of scale, p would be ${pText(r.bc.after.p)}. The figures above are not changed.`;
+  $('adNote').textContent = note;
+  $('prob').style.display = $('probLegend').style.display = r.ad ? '' : 'none';
+  drawP = () => drawProb($('prob'), r.used, r.ad);
+  drawP();
+  $('cautions').innerHTML = has ? cautions(r) : '';
+  document.body.classList.toggle('has-report', has);
+  if (!has) { $('report').innerHTML = ''; return; }
+  $('verdict').className = 'verdict ' + (unstable(r) && r.verdict.level === 'good' ? 'mid' : r.verdict.level);
+  $('verdict').textContent = r.verdict.text;
+  $('ciTable').innerHTML = `<table class="num"><thead><tr><th>Index</th><th>Estimate</th><th>${S.level}% interval</th><th>Degrees of freedom</th></tr></thead><tbody>`
+    + ciRows(r).map(([n, v, q, w]) => `<tr><td>${n}</td><td>${idx(v)}</td><td>${span(q)}</td><td>${fmt(w.nu, 1)}</td></tr>`).join('') + '</tbody></table>';
+  report(r);
+}
+// one-page report, hidden on screen and shown alone when printing
+function report(r) {
+  const c = r.cap, L = num(S.lsl), U = num(S.usl), box = $('report'), show = v => v === null ? 'none' : esc(fmt(v, 6));
+  const chart = r.kind === 'xbar' ? `X-bar and R, ${r.k} subgroups of ${r.n}` : `I-MR, ${r.k} single values`;
+  const sig = new Set(r.X.flags.map(x => x.i)).size + r.R.flags.length;
+  const row = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+  box.innerHTML = `<div class="top"><h1>Process capability report</h1><span>${esc(new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}))}</span></div>
+    <p>${esc(S.srcName.slice(0, 140))}. Column: ${esc(parsed.headers[S.col].slice(0, 60))}.</p>
+    <p class="verdict ${$('verdict').className.replace('verdict ', '')}">${esc(r.verdict.text)}</p>
+    ${cautions(r)}
+    <div class="cols num"><div><h2>Data</h2><table>${row('Chart', chart)}${row('Values', c.n)}${row('LSL', show(L))}${row('USL', show(U))}${row('Target', show(c.target))}${row('Mean', fmt(c.mean, 5))}${row('Sigma, within', fmt(c.sigmaWithin, 5))}${row('Sigma, overall', fmt(c.sigmaOverall, 5))}</table></div>
+    <div><h2>Capability, ${S.level}% confidence intervals</h2><table><tr><th>Index</th><th>Estimate</th><th>Interval</th></tr>${ciRows(r).map(([n, v, q]) => `<tr><td>${n}</td><td>${idx(v)}</td><td>${span(q)}</td></tr>`).join('')}${c.Cpm === null ? '' : `<tr><td>Cpm</td><td>${idx(c.Cpm)}</td><td>not calculated</td></tr>`}</table>
+    <p>Expected out of spec: <b>${c.ppm === null ? '–' : Math.round(c.ppm).toLocaleString()} ppm</b> (overall sigma, normal curve). Observed: ${c.observedOut} of ${c.n}.</p>
+    <p>Control chart: ${sig ? `${sig} signal${sig > 1 ? 's' : ''}` : 'no signals'}.</p></div></div>
+    <h2>Histogram against the specification limits</h2><svg id="rHist" viewBox="0 0 600 220"></svg>
+    <h2>Normal probability plot</h2><svg id="rProb" viewBox="0 0 600 220"></svg>
+    <p><b>Anderson-Darling normality test:</b> ${esc(normalText(r)[1])}${r.ad ? ` Adjusted A² = ${fmt(r.ad.A2adj, 3)}.` : ''}</p>
+    <p class="small">Cp and Cpk use within-subgroup sigma, Pp and Ppk overall sigma. Intervals: chi-square for Cp and Pp, Bissell for Cpk and Ppk; the Cp and Cpk intervals are approximate, with ${fmt(r.ci.within.nu, 1)} degrees of freedom. Made with SPC Studio.</p>`;
+  // the page may be in dark mode; paper is not
+  probe.style.colorScheme = 'light';
+  try { drawHist($('rHist'), r.used, c, L, U, true); drawProb($('rProb'), r.used, r.ad); } finally { probe.style.colorScheme = ''; }
+}
+function capabilityMath(r) {
+  const a = r.ad, five = v => fmt(v, 5); let h = '';
+  if (a) {
+    const curve = ['1 − exp(−13.436 + 101.14 × A*² − 223.73 × (A*²)²)', '1 − exp(−8.318 + 42.796 × A*² − 59.938 × (A*²)²)', 'exp(0.9177 − 4.279 × A*² − 1.38 × (A*²)²)', 'exp(1.2937 − 5.709 × A*² + 0.0186 × (A*²)²)', 'close to zero'][a.band];
+    h += `<h3>Normality: Anderson-Darling</h3>
+      <p>Sort the ${a.n} values and turn each into z = (value − mean) ÷ sigma, with mean ${five(a.mean)} and overall sigma ${five(a.sd)}. The smallest z is ${fmt(a.zMin, 3)} and the largest is ${fmt(a.zMax, 3)}.</p>
+      <p>Sum over i = 1 to n of (2i − 1) × [ln Φ(z<sub>i</sub>) + ln(1 − Φ(z<sub>n+1−i</sub>))] = <b>${fmt(a.sum, 3)}</b>.</p>
+      <p>A² = −n − sum ÷ n = −${a.n} + ${fmt(-a.sum, 3)} ÷ ${a.n} = <b>${five(a.A2)}</b>.</p>
+      <p>Small-sample adjustment: A*² = A² × (1 + 0.75 ÷ n + 2.25 ÷ n²) = ${five(a.A2)} × ${fmt(1 + 0.75 / a.n + 2.25 / a.n ** 2, 6)} = <b>${five(a.A2adj)}</b>.</p>
+      <p>p-value for A*² ${['below 0.2', 'from 0.2 to 0.34', 'from 0.34 to 0.6', 'of 0.6 or more', 'of 10 or more'][a.band]}: ${curve} = <b>${a.p < 0.0001 ? a.p.toExponential(1) : fmt(a.p, 4)}</b> (D'Agostino and Stephens, 1986).</p>`;
+  }
+  if (r.ci) {
+    const {ci, cap} = r, pct = S.level, al = fmt((1 - ci.level) / 2, 4), z = fmt(ci.z, 4);
+    const pot = (n, v, q, w) => q ? `<p>${n}: ${fmt(v, 3)} × √(χ² ÷ ν) with ν = ${fmt(w.nu, 1)}. χ² at ${al} is ${fmt(w.chiLo, 2)} and at ${fmt(1 - (1 - ci.level) / 2, 4)} is ${fmt(w.chiHi, 2)}, so the interval is ${fmt(v, 3)} × ${fmt(Math.sqrt(w.chiLo / w.nu), 4)} to ${fmt(v, 3)} × ${fmt(Math.sqrt(w.chiHi / w.nu), 4)} = <b>${span(q, 3)}</b>.</p>` : `<p>${n}: not defined with only one specification limit.</p>`;
+    const act = (n, v, q, w) => q ? `<p>${n}: ${fmt(v, 3)} ± ${z} × √(1 ÷ (9 × ${ci.n}) + ${fmt(v, 3)}² ÷ (2 × ${fmt(w.nu, 1)})) = ${fmt(v, 3)} ± ${z} × ${fmt(q.se, 4)} = <b>${span(q, 3)}</b>.</p>` : '';
+    h += `<h3>Confidence intervals, ${pct}%</h3>
+      <p>Degrees of freedom: overall sigma has n − 1 = ${ci.overall.nu}. Within sigma comes from ranges, which carry less information: ${r.kind === 'imr' ? `0.62 × (n − 1) = 0.62 × ${r.k - 1}` : `0.9 × subgroups × (subgroup size − 1) = 0.9 × ${r.k} × ${r.n - 1}`} = ${fmt(ci.within.nu, 1)}.</p>`
+      + pot('Pp', cap.Pp, ci.Pp, ci.overall) + act('Ppk', cap.Ppk, ci.Ppk, ci.overall) + pot('Cp', cap.Cp, ci.Cp, ci.within) + act('Cpk', cap.Cpk, ci.Cpk, ci.within)
+      + '<p class="note">Cp and Pp use the chi-square interval. Cpk and Ppk use Bissell’s approximation (1990), which works best from about 25 values up.</p>';
+  }
+  return h;
+}
+function render() {
+  const r = result, T = S.type;
+  const dp = r.kind === 'p' ? 4 : 4;
+  const f = v => fmt(v, dp);
+  if (T === 'p') {
+    $('t1').textContent = 'p chart: proportion defective per sample';
+    draw1 = () => drawControl($('c1'), r.P, {fmt: v => fmt(v, 4), xlabel: 'Sample', floor0: true});
+    draw2 = () => {};
+  } else if (T === 'xbar') {
+    $('t1').textContent = `X-bar chart: subgroup averages (n = ${r.n}, ${r.k} subgroups)`;
+    $('t2').textContent = 'R chart: subgroup ranges';
+    draw1 = () => drawControl($('c1'), r.X, {fmt: f, xlabel: 'Subgroup', sigma: r.A2 * r.R.cl / 3});
+    draw2 = () => drawControl($('c2'), r.R, {fmt: f, xlabel: 'Subgroup', floor0: true});
+  } else {
+    $('t1').textContent = `I chart: individual values (${r.k} values)`;
+    $('t2').textContent = 'MR chart: moving ranges of two neighbouring values';
+    draw1 = () => drawControl($('c1'), r.X, {fmt: f, xlabel: 'Observation', sigma: r.sigmaWithin});
+    draw2 = () => drawControl($('c2'), r.R, {fmt: f, xlabel: 'Observation', floor0: true});
+  }
+  draw1(); draw2();
+  // signals
+  const main = T === 'p' ? r.P : r.X, sec = T === 'p' ? null : r.R;
+  const rows = [];
+  const unit = T === 'xbar' ? 'Subgroup' : T === 'imr' ? 'Observation' : 'Sample';
+  const g = new Map(); main.flags.forEach(x => g.set(x.i, [...(g.get(x.i) || []), x.rule]));
+  [...g].sort((a, b) => a[0] - b[0]).forEach(([i, rs]) => rows.push([T === 'p' ? 'p chart' : T === 'xbar' ? 'X-bar' : 'I', i + 1, f(main.y[i]), rs.map(x => `Rule ${x}: ${RULE[x]}`).join('; ')]));
+  if (sec) sec.flags.forEach(x => rows.push([T === 'xbar' ? 'R' : 'MR', x.i + 1 + (sec.offset || 0), f(sec.y[x.i]), `Rule 1: ${RULE[1]}`]));
+  $('sig').innerHTML = rows.length ? `<table class="stack"><thead><tr><th>Chart</th><th>${unit}</th><th>Value</th><th>What it means</th></tr></thead><tbody>${rows.map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : '<p>No rule was broken. The process looks stable over this data.</p>';
+  // finding
+  const nSig = new Set(rows.map(rw => rw[0] + rw[1])).size;
+  const first = rows.length ? Math.min(...rows.map(rw => rw[1])) : null;
+  const fd = $('finding');
+  if (rows.length) { fd.className = 'finding bad'; fd.textContent = `Out of control: ${nSig} signal${nSig > 1 ? 's' : ''}, the first at ${unit.toLowerCase()} ${first}.`; }
+  else { fd.className = 'finding good'; fd.textContent = 'In statistical control: no rule broken.'; }
+  let sub = `${S.srcName}.`;
+  if (r.cap) sub += ` Cpk (capability index) is ${fmt(r.cap.Cpk, 2)}` + (r.cap.Cpk >= 1.33 ? ', which meets the usual 1.33 target.' : r.cap.Cpk >= 1 ? ', below the usual 1.33 target.' : ', so the process cannot reliably meet the specification.');
+  if (r.cap && rows.length) sub += ' Capability figures are only trustworthy once the process is stable.';
+  if (T === 'p') sub += ` Average proportion defective p-bar = ${fmt(r.pbar, 4)} (${fmt(r.pbar * 100, 2)}%).`;
+  $('sub').textContent = sub;
+  // KPIs
+  if (r.cap) {
+    const c = r.cap, cls = v => v === null ? '' : v >= 1.33 ? 'good' : v >= 1 ? 'mid' : 'bad';
+    const k = [['Cp', c.Cp, 'potential, within sigma'], ['Cpk', c.Cpk, 'actual, within sigma'], ['Pp', c.Pp, 'potential, overall sigma'], ['Ppk', c.Ppk, 'actual, overall sigma'], ['Cpm', c.Cpm, 'on target, overall sigma']];
+    $('kpis').innerHTML = k.map(([n, v, d]) => `<div class="kpi ${cls(v)}"><b>${fmt(v, 2)}</b><span>${n} · ${d}</span></div>`).join('')
+      + `<div class="kpi"><b>${c.ppm === null ? '–' : Math.round(c.ppm).toLocaleString()}</b><span>ppm expected out of spec (${c.observedOut} of ${c.n} observed)</span></div>`;
+    drawH = () => drawHist($('hist'), result.used, c, num(S.lsl), num(S.usl), S.curve);
+    const sw = (st, t) => `<span><i class="sw" style="${st}"></i>${t}</span>`;
+    $('histLegend').innerHTML = sw('border-color:var(--blue);border-top-width:8px', 'Values inside spec') + sw('border-color:var(--red);border-top-width:8px', 'Values outside spec')
+      + sw('border-color:var(--red)', 'LSL and USL (specification limits)') + sw('border-color:var(--ok);border-top-style:dotted', c.targetGiven ? 'Target' : 'Target (middle of the limits)') + sw('border-color:var(--mute);border-top-style:dashed', 'Process mean')
+      + (S.curve ? sw('border-color:var(--ink)', 'Normal curve, overall sigma') + sw('border-color:var(--ink);border-top-style:dashed', 'Normal curve, within sigma') : '');
+    const off = c.target === null ? null : (c.mean - c.target) / c.sigmaOverall;
+    let note = off === null ? '' : `The mean sits ${fmt(Math.abs(c.mean - c.target), 4)} ${c.mean >= c.target ? 'above' : 'below'} the target, which is ${fmt(Math.abs(off), 2)} overall sigma. `;
+    note += c.Cp !== null && c.Cpk !== null ? (c.Cp - c.Cpk > 0.1 * c.Cp ? 'Cpk is well below Cp, so centring the process would gain more than reducing spread. ' : 'Cpk is close to Cp, so the process is fairly well centred; reducing spread is the main lever. ') : '';
+    note += so_gap(c);
+    $('capNote').textContent = note.trim();
+  } else {
+    $('kpis').innerHTML = S.type === 'p' ? '' : '<p class="note">Enter a specification limit to see capability.</p>';
+    drawH = () => { $('hist').innerHTML = ''; }; $('histLegend').innerHTML = ''; $('capNote').textContent = '';
+  }
+  drawH();
+  if (T === 'p') { document.body.classList.remove('has-report'); drawP = () => {}; } else renderCheck(r);
+  // math
+  let mh = '';
+  if (T === 'xbar') {
+    mh = `<p>X-double-bar (average of the ${r.k} subgroup averages) = <b>${f(r.X.cl)}</b>; R-bar (average range) = <b>${f(r.R.cl)}</b>.</p>
+      <p>For n = ${r.n}: A2 = ${r.A2}, D3 = ${r.D3}, D4 = ${r.D4}, d2 = ${r.d2}.</p>
+      <p>X-bar chart: UCL = X-double-bar + A2 × R-bar = ${f(r.X.cl)} + ${r.A2} × ${f(r.R.cl)} = <b>${f(r.X.ucl)}</b>; LCL = ${f(r.X.cl)} − ${r.A2} × ${f(r.R.cl)} = <b>${f(r.X.lcl)}</b>.</p>
+      <p>R chart: UCL = D4 × R-bar = ${r.D4} × ${f(r.R.cl)} = <b>${f(r.R.ucl)}</b>; LCL = D3 × R-bar = <b>${f(r.R.lcl)}</b>.</p>
+      <p>Within-subgroup sigma = R-bar ÷ d2 = ${f(r.R.cl)} ÷ ${r.d2} = <b>${fmt(r.sigmaWithin, 5)}</b>.</p>`;
+  } else if (T === 'imr') {
+    mh = `<p>X-bar (mean of the ${r.k} values) = <b>${f(r.X.cl)}</b>; MR-bar (average moving range) = <b>${f(r.R.cl)}</b>.</p>
+      <p>Sigma = MR-bar ÷ d2 = ${f(r.R.cl)} ÷ 1.128 = <b>${fmt(r.sigmaWithin, 5)}</b> (d2 for a moving range of 2).</p>
+      <p>I chart: UCL = ${f(r.X.cl)} + 3 × ${fmt(r.sigmaWithin, 5)} = <b>${f(r.X.ucl)}</b>; LCL = <b>${f(r.X.lcl)}</b>.</p>
+      <p>MR chart: UCL = D4 × MR-bar = 3.267 × ${f(r.R.cl)} = <b>${f(r.R.ucl)}</b>; LCL = 0.</p>`;
+  } else {
+    const n0 = SPC.column(parsed, S.icol)[0];
+    mh = `<p>p-bar = total defective ÷ total inspected = <b>${fmt(r.pbar, 5)}</b>.</p>
+      <p>Limits for each sample of size n<sub>i</sub>: p-bar ± 3 × √(p-bar × (1 − p-bar) ÷ n<sub>i</sub>). For the first sample, n = ${n0}: UCL = <b>${fmt(r.P.ucl[0], 5)}</b>, LCL = <b>${fmt(r.P.lcl[0], 5)}</b> (a negative LCL is set to 0).</p>`;
+  }
+  if (r.cap) {
+    const c = r.cap, L = num(S.lsl), U = num(S.usl), w5 = fmt(c.sigmaWithin, 5), o5 = fmt(c.sigmaOverall, 5), m5 = fmt(c.mean, 5);
+    mh += `<h3>Capability</h3><p>Mean of all ${c.n} values = <b>${m5}</b>. Overall standard deviation (n − 1 divisor) = <b>${o5}</b>. Within-subgroup sigma (from the chart above) = <b>${w5}</b>.</p>`;
+    if (L !== null && U !== null) mh += `<p>Cp = (USL − LSL) ÷ (6 × within sigma) = (${U} − ${L}) ÷ (6 × ${w5}) = <b>${fmt(c.Cp, 3)}</b>. Pp = (${U} − ${L}) ÷ (6 × ${o5}) = <b>${fmt(c.Pp, 3)}</b>.</p>`;
+    const sides = (s, sv) => [U !== null ? `(USL − mean) ÷ (3 × sigma) = (${U} − ${m5}) ÷ (3 × ${s}) = ${fmt((U - c.mean) / (3 * sv), 3)}` : null, L !== null ? `(mean − LSL) ÷ (3 × sigma) = (${m5} − ${L}) ÷ (3 × ${s}) = ${fmt((c.mean - L) / (3 * sv), 3)}` : null].filter(Boolean);
+    mh += `<p>Cpk = the smaller of ${sides(w5, c.sigmaWithin).join(' and ')}, so Cpk = <b>${fmt(c.Cpk, 3)}</b>.</p>`;
+    mh += `<p>Ppk = the smaller of ${sides(o5, c.sigmaOverall).join(' and ')}, so Ppk = <b>${fmt(c.Ppk, 3)}</b>.</p>`;
+    if (c.Cpm !== null) mh += `<p>Cpm (Taguchi index) = (USL − LSL) ÷ (6 × √(overall sigma² + (mean − target)²)) = (${U} − ${L}) ÷ (6 × √(${o5}² + (${m5} − ${fmt(c.target, 5)})²)) = (${fmt(U - L, 5)}) ÷ (6 × ${fmt(c.tau, 5)}) = <b>${fmt(c.Cpm, 3)}</b>. It drops when the mean drifts off target, even if the spread is small.</p>`;
+    const zrow = (lab, z, pw, po, obs) => `<tr><td>${lab}</td><td>${fmt(z.w, 3)}</td><td>${fmt(z.o, 3)}</td><td>${fmt(pw, 1)}</td><td>${fmt(po, 1)}</td><td>${obs}</td></tr>`;
+    mh += `<p>Expected out of spec uses the normal curve: the share below LSL is Φ((LSL − mean) ÷ sigma) and above USL is 1 − Φ((USL − mean) ÷ sigma), where Φ is the standard normal cumulative distribution. z is the distance from the mean to the limit in sigmas.</p>
+      <table class="stack"><thead><tr><th>Side</th><th>z, within</th><th>z, overall</th><th>ppm, within</th><th>ppm, overall</th><th>Observed</th></tr></thead><tbody>`
+      + (c.zL ? zrow('Below LSL', c.zL, c.ppmW.below, c.ppmO.below, c.observedBelow) : '')
+      + (c.zU ? zrow('Above USL', c.zU, c.ppmW.above, c.ppmO.above, c.observedAbove) : '')
+      + zrow('Total', {w: NaN, o: NaN}, c.ppmW.total, c.ppmO.total, c.observedOut)
+      + `</tbody></table><p class="note">The ppm on the tile uses overall sigma (the long-term view). Cpk 1.33 is about 63 ppm and Cpk 1.00 is about 2,700 ppm for a centred process.</p>`;
+  }
+  if (T !== 'p') mh += capabilityMath(r);
+  mh += `<p class="note">These formulas were checked: the browser results on both samples match an independent Python calculation to 9 decimal places, and the A2, D3, D4 and d2 tables match a numeric derivation from the normal distribution for n = 2 to 10. The normality test and intervals match a second Python calculation, and A² reproduces the published 0.129 for a 195-value reference data set from the US National Institute of Standards and Technology (NIST), once its older small-sample adjustment is used.</p>`;
+  $('math').innerHTML = mh;
+}
+let draw1 = () => {}, draw2 = () => {}, drawH = () => {}, drawP = () => {};
+const ro = new ResizeObserver(() => { draw1(); draw2(); drawH(); drawP(); });
+ro.observe($('c1'));
+window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', () => { draw1(); draw2(); drawH(); drawP(); });
+new MutationObserver(() => { draw1(); draw2(); drawH(); drawP(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+// ---------- events ----------
+$('sx').onclick = () => load(SAMPLE_X, 'Sample: shaft diameters (mm), 25 subgroups of 5', {type: 'xbar', n: 5, col: 1, grp: 'auto', lsl: '24.94', usl: '25.06', tgt: '25.00'});
+$('sp').onclick = () => load(SAMPLE_P, 'Sample: daily defectives, 20 days of 200 parts', {type: 'p', dcol: 2, icol: 1, lsl: '', usl: '', tgt: ''});
+$('up').onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  if (file.size > 5e6) { $('err').textContent = 'That file is over 5 MB. Try a smaller extract.'; return; }
+  file.text().then(t => load(t, `Uploaded file ${file.name}`, {type: 'xbar', col: -1, grp: 'auto', lsl: '', usl: '', tgt: ''}));
+};
+$('usePaste').onclick = () => { const t = $('paste').value; if (t.trim()) load(t, 'Pasted data', {col: -1, grp: 'auto'}); };
+['type', 'col', 'grp', 'n', 'dcol', 'icol'].forEach(i => $(i).onchange = run);
+['lsl', 'usl', 'tgt'].forEach(i => $(i).oninput = run);
+$('curve').onchange = run; $('lvl').onchange = run;
+$('print').onclick = () => window.print();
+$('csv').onclick = () => {
+  const r = result; if (!r?.cap) return;
+  const n = v => v === null || !Number.isFinite(v) ? '' : Number(v.toPrecision(8));
+  const L = [['Item', 'Estimate', `Lower ${S.level}%`, `Upper ${S.level}%`, 'Degrees of freedom'], ...ciRows(r).map(([k, v, q, w]) => [k, n(v), n(q ? q.lo : null), n(q ? q.hi : null), n(w.nu)]),
+    ['Cpm', n(r.cap.Cpm)], ['Mean', n(r.cap.mean)], ['Sigma within', n(r.cap.sigmaWithin)], ['Sigma overall', n(r.cap.sigmaOverall)], ['Values', r.cap.n], ['LSL', n(num(S.lsl))], ['USL', n(num(S.usl))],
+    ['Expected ppm out of spec', n(r.cap.ppm)], ['Observed out of spec', r.cap.observedOut], ['Anderson-Darling adjusted', n(r.ad ? r.ad.A2adj : null)], ['Normality p-value', n(r.ad ? r.ad.p : null)]];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([L.map(x => [...x, '', '', '', ''].slice(0, 5).join(',')).join('\n') + '\n'], {type: 'text/csv'}));
+  a.download = 'capability-table.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('copy').onclick = () => {
+  const r = result; if (!r) return;
+  const L = [`SPC Studio results: ${S.srcName}`, $('finding').textContent];
+  if (r.kind === 'p') L.push(`p chart: p-bar ${fmt(r.pbar, 5)}, UCL ${fmt(r.P.ucl[0], 5)}, LCL ${fmt(r.P.lcl[0], 5)}`);
+  else L.push(`${r.kind === 'xbar' ? 'X-bar' : 'I'} chart: CL ${fmt(r.X.cl)}, UCL ${fmt(r.X.ucl)}, LCL ${fmt(r.X.lcl)}`, `${r.kind === 'xbar' ? 'R' : 'MR'} chart: CL ${fmt(r.R.cl)}, UCL ${fmt(r.R.ucl)}, LCL ${fmt(r.R.lcl)}`);
+  if (r.cap) L.push(`Cp ${fmt(r.cap.Cp, 2)}, Cpk ${fmt(r.cap.Cpk, 2)}, Pp ${fmt(r.cap.Pp, 2)}, Ppk ${fmt(r.cap.Ppk, 2)}${r.cap.Cpm === null ? '' : `, Cpm ${fmt(r.cap.Cpm, 2)}`}, expected ppm out of spec ${r.cap.ppm === null ? '–' : Math.round(r.cap.ppm)}`);
+  if (r.cap) L.push(r.verdict.text, normalText(r)[1]);
+  navigator.clipboard.writeText(L.join('\n')).then(() => $('copied').textContent = 'Copied.', () => $('copied').textContent = 'Copy was blocked here. Select the text on the page instead.');
+};
+
+// ---------- start, restoring state after a page update ----------
+const start = d => {
+  if (d && d.csv) S = Object.assign(S, d);
+  parsed = SPC.parseCSV(S.csv); setup(); run();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

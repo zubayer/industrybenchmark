@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Work out whether an equipment purchase pays off, with NPV, IRR and payback, and print a one-page capital request.">
+<title>Capital Request Builder</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Capital Request Builder</h1>
+  <p>Does this equipment pay off? Enter its cost and savings, and get NPV, IRR, payback and a one-page request.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div class="notice" id="example-note" hidden>
+    <p><strong>This is a made-up request.</strong> Try anything. Changes here aren’t kept.</p>
+    <button type="button" id="leave-example" class="solid">Start my own request</button>
+  </div>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-numbers" aria-controls="panel-numbers" aria-selected="false" tabindex="-1">1. Numbers</button>
+    <button type="button" role="tab" id="tab-result" aria-controls="panel-result" aria-selected="true">2. Result</button>
+    <button type="button" role="tab" id="tab-request" aria-controls="panel-request" aria-selected="false" tabindex="-1">3. Request</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <section role="tabpanel" id="panel-numbers" aria-labelledby="tab-numbers" hidden>
+    <form id="numbers" novalidate>
+      <section class="card"><div class="fields" id="fields-title"></div></section>
+      <div class="columns">
+        <section class="card" aria-labelledby="cost-title">
+          <h2 id="cost-title">What it costs</h2>
+          <div class="fields" id="fields-cost"></div>
+          <dl class="sum" id="sum-cost"></dl>
+        </section>
+        <section class="card" aria-labelledby="life-title">
+          <h2 id="life-title">How long, and at what rate</h2>
+          <div class="fields" id="fields-life"></div>
+        </section>
+        <section class="card" aria-labelledby="save-title">
+          <h2 id="save-title">What it saves each year</h2>
+          <p class="hint">Count only money that will really stop being spent, or hours that will go to other paid work. Don’t count the same loss twice, such as idle labor under both hours and downtime.</p>
+          <div class="fields" id="fields-save"></div>
+          <dl class="sum" id="sum-save"></dl>
+        </section>
+        <section class="card">
+          <details id="tax">
+            <summary>Income tax (optional)</summary>
+            <p class="hint">Leave the rate blank for a result before tax. With a rate, use a MARR after tax. Your company’s tax department knows both the rate and the property class.</p>
+            <div class="fields" id="fields-tax"></div>
+            <p class="hint">Price, installation and other costs are depreciated. Training is deducted in year 1.</p>
+          </details>
+        </section>
+      </div>
+      <p class="hint" id="live" role="status"></p>
+      <button type="submit" class="big primary">See the result</button>
+    </form>
+    <section class="card" aria-labelledby="keep-title" id="keep">
+      <h2 id="keep-title">Your entries</h2>
+      <p id="where"></p>
+      <div class="actions">
+        <button type="button" id="backup">Save to a file</button>
+        <label class="file-button">Open a saved file<input type="file" id="restore" accept=".json,application/json"></label>
+        <button type="button" id="delete-all">Delete everything</button>
+      </div>
+    </section>
+    <button type="button" id="see-example" class="link">See the made-up example</button>
+  </section>
+
+  <section role="tabpanel" id="panel-result" aria-labelledby="tab-result">
+    <p class="kicker" id="result-title"></p>
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+    <div id="ready">
+      <dl class="tiles" id="tiles"></dl>
+      <section class="card" id="risk-card" aria-labelledby="risk-title">
+        <h2 id="risk-title">What if the savings are off?</h2>
+        <p id="risk-words"></p>
+        <table class="bars" id="risk-bars"></table>
+        <p class="hint">NPV when labor, scrap and downtime savings are lower or higher. Costs and maintenance stay as entered.</p>
+      </section>
+      <section class="card" aria-labelledby="flow-title">
+        <h2 id="flow-title">Cash flow by year</h2>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="flow-title"><table id="flows"></table></div>
+        <div class="actions"><button type="button" id="save-csv">Save as CSV</button></div>
+      </section>
+      <details class="card">
+        <summary>How the numbers are worked out</summary>
+        <ul>
+          <li><strong>MARR (minimum attractive rate of return):</strong> the lowest yearly return the company accepts for its money.</li>
+          <li><strong>NPV (net present value),</strong> also called present worth: all cash flows brought back to today at the MARR and added up. Above zero, the project earns more than the MARR.</li>
+          <li><strong>IRR (internal rate of return):</strong> the rate at which NPV is zero. If the cash flow changes direction more than once, there can be several such rates or none. The page then says so, and NPV decides.</li>
+          <li><strong>Simple payback:</strong> how long until the savings add up to the first cost, without interest. It ignores what comes after.</li>
+          <li><strong>Discounted payback:</strong> the same with each year’s cash flow at its present value.</li>
+          <li><strong>Timing:</strong> the purchase is today, year 0. NPV and IRR count each year’s savings at the end of the year. Both paybacks assume that savings arrive evenly through the year. Salvage comes at the end of the last year.</li>
+          <li><strong>With a tax rate,</strong> tax is the rate times savings minus depreciation. MACRS (modified accelerated cost recovery system) sets the depreciation, with half a year’s amount in the year of a sale. The sale is then taxed on salvage minus the remaining book value.</li>
+        </ul>
+      </details>
+      <button type="button" id="to-request" class="big primary">Write the request</button>
+    </div>
+    <button type="button" id="to-numbers" class="big primary" hidden>Go to the numbers</button>
+  </section>
+
+  <section role="tabpanel" id="panel-request" aria-labelledby="tab-request" hidden>
+    <section class="card" aria-labelledby="words-title">
+      <h2 id="words-title">In your words</h2>
+      <div class="fields" id="fields-words"></div>
+    </section>
+    <p class="notice" id="not-ready" hidden></p>
+    <div class="actions" id="print-row"><button type="button" id="print" class="primary">Print or save as PDF</button></div>
+    <p class="hint" id="preview-hint">This is the page that prints:</p>
+    <article class="paper" id="paper" aria-label="The request"></article>
+  </section>
+</main>
+<footer><p>The example is made up. This is a planning tool, not tax or accounting advice.</p></footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this site's own files may load, and nothing can be sent out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Keep a project's RFI, submittal and change order logs and punch list, and track cost and schedule with earned value.">
+<title>Project Controls Tracker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="vendor/chart-4.6.3.umd.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Project Controls Tracker</h1>
+  <p>RFIs, submittals, change orders and punch list in one place, with cost and schedule by earned value.</p>
+</header>
+
+<main>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+  <div class="notice" id="example-note" hidden>
+    <p><strong>This is a made-up project.</strong> Try anything. Changes here aren’t kept.</p>
+    <button type="button" id="leave-example" class="solid">Start my own project</button>
+  </div>
+  <p class="notice" id="storage-problem" role="alert" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="true">Report</button>
+    <button type="button" role="tab" id="tab-rfis" aria-controls="panel-log" aria-selected="false" tabindex="-1">RFIs</button>
+    <button type="button" role="tab" id="tab-submittals" aria-controls="panel-log" aria-selected="false" tabindex="-1">Submittals</button>
+    <button type="button" role="tab" id="tab-changes" aria-controls="panel-log" aria-selected="false" tabindex="-1">Change orders</button>
+    <button type="button" role="tab" id="tab-punch" aria-controls="panel-log" aria-selected="false" tabindex="-1">Punch list</button>
+    <button type="button" role="tab" id="tab-value" aria-controls="panel-value" aria-selected="false" tabindex="-1">Earned value</button>
+    <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">Setup</button>
+  </div>
+  <div class="status" id="status" role="status" hidden><span id="status-text"></span> <button type="button" id="undo" class="link" hidden>Undo</button></div>
+
+  <section role="tabpanel" id="panel-report" aria-labelledby="tab-report">
+    <p class="kicker" id="report-name"></p>
+    <p class="answer" id="answer"></p>
+    <p class="answer-note" id="answer-note"></p>
+    <p class="notice" id="report-check" hidden></p>
+    <dl class="tiles" id="tiles"></dl>
+    <div class="columns">
+      <section class="card" id="curve-card" aria-labelledby="curve-title">
+        <h2 id="curve-title">Planned, earned and actual cost</h2>
+        <p class="hint" id="curve-hint"></p>
+        <div class="chart-box"><canvas id="curve" role="img" aria-labelledby="curve-title" aria-describedby="curve-hint"></canvas></div>
+      </section>
+      <section class="card" aria-labelledby="late-title">
+        <h2 id="late-title">Overdue</h2>
+        <p class="hint" id="late-none" hidden>Nothing is overdue.</p>
+        <ul id="late" class="rows"></ul>
+        <p class="hint" id="late-more" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="counts-title">
+        <h2 id="counts-title">Logs</h2>
+        <div class="scroll"><table id="counts"></table></div>
+      </section>
+      <section class="card" aria-labelledby="waiting-title">
+        <h2 id="waiting-title">Who has to act</h2>
+        <p class="hint" id="waiting-hint">Open RFIs, submittals and change orders, by ball in court.</p>
+        <div class="scroll"><table id="waiting"></table></div>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="money-title">
+      <h2 id="money-title">Change orders and the budget</h2>
+      <div class="scroll"><table id="change-table"></table></div>
+      <p class="hint" id="change-hint"></p>
+    </section>
+    <div class="actions" id="print-row"><button type="button" id="print">Print this report</button></div>
+  </section>
+
+  <section role="tabpanel" id="panel-log" aria-labelledby="tab-rfis" hidden>
+    <div id="log-view">
+      <p class="answer" id="log-answer"></p>
+      <p class="answer-note" id="log-about"></p>
+      <div class="bar">
+        <button type="button" id="add" class="big primary"></button>
+        <div class="field"><label for="filter">Show</label><select id="filter"></select></div>
+      </div>
+      <p class="hint" id="log-empty" hidden></p>
+      <ul id="items" class="rows card" hidden></ul>
+      <button type="button" id="more" class="link" hidden>Show more</button>
+      <section class="card" aria-labelledby="log-file-title">
+        <h2 id="log-file-title">This log as a spreadsheet</h2>
+        <p class="hint">Save it as CSV, edit it in Excel or Google Sheets, and read it back. A row with a number that is already here replaces that item, and new numbers are added. Dates like 3/4/2026 are read as March 4.</p>
+        <div class="actions">
+          <button type="button" id="log-save">Save as CSV</button>
+          <label class="file-button">Read a CSV<input type="file" id="log-read" accept=".csv,text/csv"></label>
+        </div>
+      </section>
+    </div>
+    <form id="item-form" class="card form" novalidate hidden>
+      <h2 id="item-heading" tabindex="-1"></h2>
+      <div id="item-fields" class="fields"></div>
+      <div class="actions">
+        <button type="submit" class="big primary">Save</button>
+        <button type="button" id="item-cancel">Cancel</button>
+        <button type="button" id="item-delete">Delete</button>
+      </div>
+    </form>
+    <datalist id="parties"><option>Architect</option><option>Engineer</option><option>Owner</option><option>General contractor</option><option>Subcontractor</option><option>Supplier</option></datalist>
+    <datalist id="trades"><option>Carpentry</option><option>Ceilings</option><option>Electrical</option><option>Flooring</option><option>HVAC</option><option>Painting</option><option>Plumbing</option></datalist>
+  </section>
+
+  <section role="tabpanel" id="panel-value" aria-labelledby="tab-value" hidden>
+    <div id="value-view">
+      <p class="answer" id="value-answer"></p>
+      <p class="answer-note" id="value-note"></p>
+      <p class="notice" id="value-check" hidden></p>
+      <div class="columns">
+        <section class="card" aria-labelledby="budget-title">
+          <h2 id="budget-title">Budget at completion (BAC)</h2>
+          <form id="budget-form" novalidate>
+            <div class="field"><label for="budget">Original budget ($), before change orders</label><input id="budget" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="budget-error"><p class="error" id="budget-error" hidden></p></div>
+            <div class="actions"><button type="submit">Save the budget</button></div>
+          </form>
+          <dl class="sum" id="budget-sum"></dl>
+        </section>
+        <section class="card" id="forecast-card" aria-labelledby="forecast-title">
+          <h2 id="forecast-title">Where the cost could end</h2>
+          <p class="hint">Three common formulas for the estimate at completion (EAC). Each makes its own assumption about the work that is left. This tool’s EAC, ETC and VAC use the first.</p>
+          <div class="scroll"><table id="forecasts" class="wrap"></table></div>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="periods-title">
+        <h2 id="periods-title">Status dates</h2>
+        <p class="hint">PV, EV and AC are <strong>running totals since the project began</strong>, not one month’s amounts. Tap a date to change it.</p>
+        <button type="button" id="add-period" class="solid">Add a status date</button>
+        <div class="scroll"><table id="periods"></table></div>
+        <div class="actions">
+          <button type="button" id="periods-save">Save as CSV</button>
+          <label class="file-button">Read a CSV<input type="file" id="periods-read" accept=".csv,text/csv"></label>
+        </div>
+      </section>
+      <details class="card">
+        <summary>How the numbers are worked out</summary>
+        <ul>
+          <li><strong>PV (planned value):</strong> the budget of all work planned to be done by this date.</li>
+          <li><strong>EV (earned value):</strong> the budget of the work really done by this date.</li>
+          <li><strong>AC (actual cost):</strong> what that work has cost so far.</li>
+          <li><strong>BAC (budget at completion):</strong> the original budget plus the change orders approved by this date. Pending ones never count.</li>
+          <li><strong>CV (cost variance)</strong> = EV − AC. <strong>SV (schedule variance)</strong> = EV − PV. Below zero is over budget, or behind schedule.</li>
+          <li><strong>CPI (cost performance index)</strong> = EV ÷ AC. <strong>SPI (schedule performance index)</strong> = EV ÷ PV. Below 1 is over budget, or behind schedule.</li>
+          <li><strong>EAC (estimate at completion)</strong> = BAC ÷ CPI. It assumes the rest of the work costs as much per unit of value as the work so far.</li>
+          <li><strong>ETC (estimate to complete)</strong> = EAC − AC. <strong>VAC (variance at completion)</strong> = BAC − EAC.</li>
+          <li><strong>SV is money, not days.</strong> It doesn’t know the critical path, and SPI always ends at 1, even on a project that finishes late. Use a schedule for dates.</li>
+          <li><strong>After a change order is approved,</strong> add its work to PV from then on. EV grows only when that work is done.</li>
+        </ul>
+      </details>
+    </div>
+    <form id="period-form" class="card form" novalidate hidden>
+      <h2 id="period-heading" tabindex="-1"></h2>
+      <p class="hint">Enter running totals since the project began. For a future date, leave EV and AC blank.</p>
+      <div class="field"><label for="period-date">Status date</label><input id="period-date" type="date" aria-describedby="period-date-error"><p class="error" id="period-date-error" hidden></p></div>
+      <div class="field"><label for="period-pv">PV: planned value to date ($)</label><input id="period-pv" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="period-pv-part period-pv-error"><p class="hint" id="period-pv-part"></p><p class="error" id="period-pv-error" hidden></p></div>
+      <div class="field"><label for="period-ev">EV: earned value to date ($)</label><input id="period-ev" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="period-ev-part period-ev-error"><p class="hint" id="period-ev-part"></p><p class="error" id="period-ev-error" hidden></p></div>
+      <div class="field"><label for="period-ac">AC: actual cost to date ($)</label><input id="period-ac" type="text" inputmode="decimal" autocomplete="off" maxlength="24" aria-describedby="period-ac-part period-ac-error"><p class="hint" id="period-ac-part"></p><p class="error" id="period-ac-error" hidden></p></div>
+      <label class="check" id="period-fell-row" hidden><input type="checkbox" id="period-fell"> <span>A total really went down, for example after a correction or a credit</span></label>
+      <div class="actions">
+        <button type="submit" class="big primary">Save</button>
+        <button type="button" id="period-cancel">Cancel</button>
+        <button type="button" id="period-delete">Delete</button>
+      </div>
+    </form>
+  </section>
+
+  <section role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+    <section class="card" aria-labelledby="name-title">
+      <h2 id="name-title">Project</h2>
+      <form id="name-form" novalidate>
+        <div class="field"><label for="name">Project name, shown on the report</label><input id="name" type="text" autocomplete="off" maxlength="80" aria-describedby="name-error"><p class="error" id="name-error" hidden></p></div>
+        <div class="actions"><button type="submit">Save the name</button></div>
+      </form>
+      <p class="hint">Then enter the original budget and a first status date under Earned value, and add items to the logs.</p>
+    </section>
+    <section class="card" aria-labelledby="backup-title">
+      <h2 id="backup-title">Your entries</h2>
+      <p id="where"></p>
+      <div class="actions">
+        <button type="button" id="backup" class="primary">Back up</button>
+        <label class="file-button">Restore a backup<input type="file" id="restore" accept=".json,application/json"></label>
+        <button type="button" id="delete-all">Delete everything</button>
+      </div>
+    </section>
+    <button type="button" id="see-example" class="link">See the made-up example</button>
+  </section>
+</main>
+<footer>
+  <p>Charts by <a href="https://www.chartjs.org">Chart.js</a>. The example project is made up.</p>
+</footer>
+</body>
+</html>
